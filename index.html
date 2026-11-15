@@ -1779,6 +1779,247 @@ html[data-skin="night"] #frac2App{--fr-accent-ink:#0B1530}
 #frac2App .choice .fr{font-size:.95em}
 
 
+/* ================= FRACTIONS NEW PRACTICE (Chapter 3 topic test prep, copy of the Fractions Trainer; scoped; follows the Quest Log theme) ================= */
+#frac3App{
+  --fr-accent:var(--s-math); --fr-accent-ink:#FFFFFF; --fr-soft:color-mix(in srgb,var(--s-math) 12%,var(--surface));
+  background:var(--bg); color:var(--ink); font:17px/1.55 var(--body);
+  margin-inline:-16px; padding-inline:16px; padding-block:6px 56px; min-height:100vh;
+}
+html[data-skin="night"] #frac3App{--fr-accent-ink:#0B1530}
+#frac3App .fr-wrap{max-width:820px;margin:0 auto}
+#frac3App h1,#frac3App h2,#frac3App h3,#frac3App .fbh{font-family:var(--display);text-wrap:balance;margin:0}
+#frac3App :focus-visible{outline:3px solid var(--fr-accent);outline-offset:2px;border-radius:6px}
+#frac3App .eyebrow{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+#frac3App .fr-back{font-weight:600;text-decoration:none;font-size:14px;color:var(--fr-accent);display:inline-block;margin-bottom:6px}
+#frac3App .hero{display:grid;gap:10px;padding-block:6px 14px}
+#frac3App .hero h1{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+#frac3App .hl{background:linear-gradient(transparent 58%,var(--gold) 58%,var(--gold) 92%,transparent 92%);padding-inline:.06em}
+#frac3App .lede{margin:0;max-width:64ch;color:var(--muted)}
+#frac3App .btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+#frac3App .btn:hover:not(:disabled){border-color:var(--fr-accent)}
+#frac3App .btn.primary{background:var(--fr-accent);border-color:var(--fr-accent);color:var(--fr-accent-ink)}
+#frac3App .btn.primary:hover{filter:brightness(1.07)}
+#frac3App .btn.ghost{background:transparent}
+#frac3App .btn.small{padding:6px 12px;min-height:34px;font-size:13.5px}
+#frac3App .btn:disabled{opacity:.45;cursor:default}
+#frac3App .link{appearance:none;background:none;border:0;color:var(--fr-accent);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+#frac3App .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#frac3App .cta{display:flex;flex-wrap:wrap;gap:10px}
+/* stats strip */
+#frac3App .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#frac3App .st{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+#frac3App .st b{font-family:var(--mono);font-size:1.25rem;line-height:1.1}
+#frac3App .st span{font-size:.78rem;color:var(--muted);font-weight:600}
+#frac3App .xpbar{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+#frac3App .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--fr-accent))}
+/* warm-up card */
+#frac3App .warm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;margin-top:14px}
+#frac3App .warm .ico{font-size:2rem}
+#frac3App .warm h2{font-size:1.2rem}
+#frac3App .warm p{margin:2px 0 0;font-size:.9rem;opacity:.85}
+#frac3App .warm .btn{background:var(--gold);border-color:var(--gold);color:#1B1B1B}
+#frac3App .sec{font-size:1.25rem;font-weight:800;margin:22px 0 10px}
+/* section cards */
+#frac3App .secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+#frac3App .scard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;appearance:none}
+#frac3App .scard:hover{border-color:var(--fr-accent)}
+#frac3App .scard.done{border-color:var(--good);box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 25%,transparent)}
+#frac3App .scard .top{display:flex;gap:10px;align-items:center}
+#frac3App .scard .badge{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--fr-soft);color:var(--fr-accent);flex:none}
+#frac3App .scard.done .badge{background:var(--good);color:#fff}
+#frac3App .scard .nm{font-family:var(--display);font-weight:800;font-size:1.02rem;line-height:1.2}
+#frac3App .scard .ls{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+#frac3App .pips{display:flex;gap:6px;flex-wrap:wrap}
+#frac3App .pip{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+#frac3App .pip.on{background:var(--good-soft);color:var(--good)}
+#frac3App .meter{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+#frac3App .meter i{display:block;height:100%;background:var(--fr-accent)}
+/* exams */
+#frac3App .exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#frac3App .ecard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none}
+#frac3App .ecard:hover:not(:disabled){border-color:var(--fr-accent)}
+#frac3App .ecard:disabled{opacity:.55;cursor:default}
+#frac3App .ecard.final{grid-column:1/-1;background:linear-gradient(135deg,var(--gold-soft),var(--surface));border-color:var(--gold)}
+#frac3App .ecard b{font-family:var(--display);font-size:1.05rem}
+#frac3App .ecard small{color:var(--muted);font-size:.8rem}
+#frac3App .ecard .sc{font-family:var(--mono);font-size:.82rem}
+#frac3App .ecard .sc.pass{color:var(--good);font-weight:700}
+#frac3App .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#frac3App .bdg{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;background:var(--surface);font-size:.85rem}
+#frac3App .bdg.off{opacity:.45}
+#frac3App .bdg .e{font-size:1.5rem}
+#frac3App .bdg b{font-size:.92rem}
+#frac3App .foot{color:var(--muted);font-size:.85rem;margin-top:16px}
+/* section page + refresher */
+#frac3App .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#frac3App .step{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+#frac3App .step.ok{border-color:var(--good)}
+#frac3App .step .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-weight:700}
+#frac3App .step b{font-family:var(--display)}
+#frac3App .card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:var(--shadow)}
+#frac3App .ideas{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#frac3App .ideas li{border-left:4px solid var(--fr-accent);background:var(--fr-soft);border-radius:0 10px 10px 0;padding:8px 12px}
+#frac3App .ideas li.warn{border-left-color:var(--gold);background:var(--gold-soft)}
+#frac3App .ex{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:.97rem}
+#frac3App .ex .t{font-weight:700}
+#frac3App .ex code,#frac3App .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#frac3App .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+#frac3App .flip{appearance:none;font:inherit;color:inherit;text-align:left;border:1.5px dashed var(--fr-accent);background:var(--surface);border-radius:12px;padding:12px;min-height:84px;cursor:pointer;display:grid;gap:6px;align-content:start}
+#frac3App .flip .q{font-weight:700}
+#frac3App .flip .a{display:none;color:var(--good);font-weight:700}
+#frac3App .flip.open{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+#frac3App .flip.open .a{display:block}
+#frac3App .flip .tap{font-size:.78rem;color:var(--muted)}
+#frac3App .flip.open .tap{display:none}
+#frac3App table.pfx{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+#frac3App table.pfx td,#frac3App table.pfx th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+#frac3App table.pfx th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#frac3App table.pfx tr.hi td{background:var(--gold-soft);font-weight:700}
+#frac3App .tbl{overflow-x:auto}
+/* quiz */
+#frac3App .qbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#frac3App .prog{flex:1;min-width:160px;display:grid;gap:4px;font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+#frac3App .pbar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+#frac3App .pbar i{display:block;height:100%;background:var(--fr-accent);transition:width .3s}
+#frac3App .score{font-family:var(--mono);font-size:.86rem}
+#frac3App .streak{background:var(--gold);color:#1B1B1B;padding:1px 6px;border-radius:4px;font-weight:700}
+#frac3App .qcard{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:grid;gap:14px;min-width:0}
+#frac3App .qcard .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--gold-soft);color:var(--ink);margin-left:6px}
+#frac3App .prompt{font-size:1.15rem;line-height:1.6;min-width:0}
+#frac3App .big{display:block;margin-top:8px;font-family:var(--mono);font-weight:700;font-size:1.45rem;overflow-wrap:anywhere}
+#frac3App .rad{white-space:nowrap}
+#frac3App .ov{border-top:2px solid currentColor;padding:0 2px}
+#frac3App sup{font-size:.72em}
+#frac3App .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#frac3App .choice{appearance:none;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;font-size:1.02rem;text-align:left;min-height:50px}
+#frac3App .choice.sym{text-align:center;font-family:var(--mono);font-size:1.5rem;font-weight:700}
+#frac3App .choice:hover:not(:disabled){border-color:var(--fr-accent);background:var(--fr-soft)}
+#frac3App .choice.sel{border-color:var(--fr-accent);background:var(--fr-soft)}
+#frac3App .choice.picked-ok{border-color:var(--good);background:var(--good-soft)}
+#frac3App .choice.picked-no{border-color:var(--danger);background:var(--danger-soft)}
+#frac3App .choice.right{border-color:var(--good);border-width:2.5px}
+#frac3App .choice:disabled{cursor:default}
+#frac3App .ansrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#frac3App .nb{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+#frac3App .nb:focus-within{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft)}
+#frac3App .pm{appearance:none;border:0;border-right:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);width:42px;font-family:var(--mono);font-size:1.15rem;cursor:pointer}
+#frac3App .num{border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:1.2rem;font-weight:700;padding:10px 12px;width:12ch;min-width:0;outline:none}
+#frac3App .num.wide{width:18ch}
+#frac3App .num.exp{width:5ch}
+#frac3App .sciin{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;font-family:var(--mono);font-size:1.2rem;font-weight:700}
+#frac3App .num.coef{width:8ch}
+#frac3App .foot{text-align:left}
+#frac3App .sciin .ten{display:inline-flex;align-items:flex-start;gap:2px}
+#frac3App .sciin .ten .nb{transform:translateY(-10px)}
+#frac3App .unit{font-family:var(--mono);color:var(--muted)}
+#frac3App .tray{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;padding:8px;border:1.5px dashed var(--line);border-radius:12px}
+#frac3App .tray.ans{border-color:var(--fr-accent);background:var(--fr-soft)}
+#frac3App .chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-family:var(--mono);font-weight:700;cursor:pointer}
+#frac3App .chip:hover:not(:disabled){border-color:var(--fr-accent)}
+#frac3App .chip .ix{font-size:.7rem;color:var(--muted);margin-right:4px}
+#frac3App .lt{align-self:center;color:var(--muted);font-family:var(--mono)}
+#frac3App .hint{background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:.97rem}
+#frac3App .msg{color:var(--danger);font-size:.92rem;min-height:1.2em;margin:0}
+#frac3App .fb{border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+#frac3App .fb p{margin:0}
+#frac3App .fb.ok{background:var(--good-soft)}
+#frac3App .fb.no{background:var(--danger-soft)}
+#frac3App .fbh{font-size:1.2rem;font-weight:800}
+#frac3App .fb.ok .fbh{color:var(--good)} #frac3App .fb.no .fbh{color:var(--danger)}
+#frac3App .watch{background:var(--gold-soft);border-radius:8px;padding:8px 12px}
+#frac3App ol.steps{margin:0;padding:0 0 0 22px;display:grid;gap:6px}
+#frac3App details summary{cursor:pointer;font-weight:700}
+#frac3App details[open] summary{margin-bottom:8px}
+#frac3App .added{font-size:.9rem;color:var(--muted);font-style:italic}
+#frac3App mark{background:var(--gold);color:#1B1B1B;padding:0 3px;border-radius:3px}
+#frac3App .xpf{font-family:var(--mono);font-weight:700;color:var(--fr-accent)}
+/* results */
+#frac3App .end{display:grid;gap:14px}
+#frac3App .bigscore{font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,4.6rem);line-height:1}
+#frac3App .bkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+#frac3App .bkrow span:last-child{font-family:var(--mono)}
+#frac3App .rv{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--surface)}
+#frac3App .rv.no{border-color:var(--danger)}
+#frac3App .rv .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#frac3App .rv .qn{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:700}
+#frac3App .timer{font-family:var(--mono);font-size:.86rem;color:var(--muted)}
+#frac3App .lock{font-size:.78rem;color:var(--muted)}
+@media (max-width:560px){#frac3App{font-size:16px}#frac3App .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#frac3App .steps3{grid-template-columns:1fr}#frac3App .warm{grid-template-columns:auto minmax(0,1fr)}#frac3App .warm .btn{grid-column:1/-1}#frac3App .qcard{padding:16px}}
+@media (prefers-reduced-motion:no-preference){#frac3App .fb{animation:frRise .25s ease-out}@keyframes frRise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}}
+/* ---------- calmer navigation: compact top bar, tabs, rows, collapsible refreshers, pinned actions ---------- */
+#frac3App .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:4px 6px}
+#frac3App .topbar .fr-back{margin:0}
+#frac3App .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#frac3App .chipx{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+#frac3App .chipx.warn{background:var(--gold-soft);border-color:var(--gold)}
+#frac3App .fr-title{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:2px 0 0}
+#frac3App .fr-title.sm{font-size:clamp(1.35rem,4.2vw,1.8rem)}
+#frac3App .sub1{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+#frac3App .muted{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+#frac3App .mtabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:14px;overflow-x:auto}
+#frac3App .mtab{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:.92rem;color:var(--muted);padding:8px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+#frac3App .mtab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+#frac3App .tabbody{display:grid;gap:10px}
+#frac3App .next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--fr-accent);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+#frac3App .next .ico{font-size:2rem}
+#frac3App .next h2{font-size:1.15rem;margin-top:2px}
+#frac3App .next p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+#frac3App .row-btn,#frac3App .lrow{appearance:none;width:100%;text-align:left;font:inherit;color:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+#frac3App .row-btn:hover,#frac3App .lrow:hover:not(:disabled){border-color:var(--fr-accent)}
+#frac3App .row-btn small,#frac3App .lrow small{display:block;color:var(--muted);font-size:.82rem;font-weight:500}
+#frac3App .row-btn>span:first-child{font-size:1.4rem}
+#frac3App .chev{color:var(--muted);font-size:1.3rem;line-height:1}
+#frac3App .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#frac3App .path>div{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+#frac3App .path b{font-family:var(--mono);font-size:1.15rem}
+#frac3App .path span{font-size:.78rem;color:var(--muted);font-weight:600}
+#frac3App .list{display:grid;gap:8px}
+#frac3App .lrow{grid-template-columns:auto minmax(0,1fr) auto auto}
+#frac3App .lrow:disabled{opacity:.55;cursor:default}
+#frac3App .lrow.done{border-color:var(--good)}
+#frac3App .lrow.final{background:linear-gradient(135deg,var(--gold-soft),var(--surface));border-color:var(--gold)}
+#frac3App .lno{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.9rem;background:var(--fr-soft);color:var(--fr-accent)}
+#frac3App .lrow.done .lno{background:var(--good);color:#fff}
+#frac3App .lname b{font-family:var(--display);font-size:1rem;line-height:1.25}
+#frac3App .dots{display:flex;gap:4px}
+#frac3App .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#fff}
+#frac3App .dot.on{background:var(--good);border-color:var(--good)}
+#frac3App .stepline{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+#frac3App .stepline span{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+#frac3App .stepline span.ok{background:var(--good-soft);color:var(--good)}
+#frac3App details.acc{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+#frac3App details.acc>summary{font-family:var(--display);font-weight:800;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#frac3App details.acc>summary::-webkit-details-marker{display:none}
+#frac3App details.acc>summary::after{content:"＋";color:var(--muted);font-weight:700}
+#frac3App details.acc[open]>summary::after{content:"−"}
+#frac3App details.acc[open]>summary{margin-bottom:10px}
+#frac3App details.acc .ex{margin-bottom:8px}
+#frac3App .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:6px;background:linear-gradient(to top,var(--bg) 75%,transparent)}
+#frac3App .dock .btn{flex:1;min-width:140px}
+#frac3App .qcard #f3-actions{position:sticky;bottom:0;z-index:3;background:var(--surface);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-block:-8px}
+#frac3App .multi{display:flex;flex-wrap:wrap;gap:8px}
+#frac3App .mchip{appearance:none;font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer}
+#frac3App .mchip[aria-pressed="true"]{background:var(--fr-accent);border-color:var(--fr-accent);color:var(--fr-accent-ink)}
+#frac3App .mchip[aria-pressed="true"]::before{content:"✓ "}
+#frac3App .mchip:disabled{cursor:default}
+@media (max-width:560px){#frac3App .next{grid-template-columns:auto minmax(0,1fr)}#frac3App .next .btn{grid-column:1/-1}#frac3App .path{grid-template-columns:repeat(3,minmax(0,1fr))}#frac3App .path span{font-size:.7rem}#frac3App .dots{display:none}}
+/* ---------- fractions: stacked display and the whole / numerator / denominator answer boxes ---------- */
+#frac3App .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em;font-variant-numeric:tabular-nums;font-size:.92em}
+#frac3App .fr>span{padding:0 .18em}
+#frac3App .fr>span:first-child{border-bottom:2px solid currentColor}
+#frac3App .mxn{white-space:nowrap;display:inline-flex;align-items:center;gap:.06em;vertical-align:middle}
+#frac3App .big{line-height:1.3}
+#frac3App .ideas .fr,#frac3App .flip .fr,#frac3App .ex .fr,#frac3App ol.steps .fr{font-size:.85em}
+#frac3App .fin{display:inline-flex;align-items:center;gap:10px}
+#frac3App .fin .num{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);width:5ch;text-align:center;padding:8px 4px}
+#frac3App .fin .num:focus{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft)}
+#frac3App .fin .whole{width:4.5ch;font-size:1.6rem;padding-block:14px}
+#frac3App .fstack{display:inline-flex;flex-direction:column;gap:5px;align-items:stretch}
+#frac3App .fstack i{display:block;height:3px;background:var(--ink);border-radius:2px}
+#frac3App .ansrow .nb .num{width:9ch}
+#frac3App .choice .fr{font-size:.95em}
+
+
 /* ================= MATH MASTERY TRAINER (Ch 1–2; scoped; follows the Quest Log theme) ================= */
 #mathApp{
   --mt-accent:var(--s-math); --mt-accent-ink:#FFFFFF; --mt-soft:color-mix(in srgb,var(--s-math) 12%,var(--surface));
@@ -2151,6 +2392,7 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
         <div class="theme-menu" id="practiceMenu" role="menu" hidden>
           <a class="theme-opt" role="menuitem" href="#math"><span class="pi">➗</span><span>Math Mastery<small>Chapters 1–2 · lessons, exams, daily warm-up</small></span></a>
           <a class="theme-opt" role="menuitem" href="#fractions"><span class="pi">½</span><span>Fractions<small>Chapter 3 recall + Lesson 3.1 · exams</small></span></a>
+          <a class="theme-opt" role="menuitem" href="#fracnew"><span class="pi">🅰️</span><span>Fractions New Practice<small>Topic test prep · Worksheet 3 + 3.1–3.4</small></span></a>
           <a class="theme-opt" role="menuitem" href="#fractions32"><span class="pi">÷</span><span>Dividing Fractions<small>Lessons 3.2 + 3.3 · due Tue Nov 10</small></span></a>
           <a class="theme-opt" role="menuitem" href="#music"><span class="pi">🎵</span><span>Music Theory<small>Six answer sheets · test Fri Nov 13</small></span></a>
           <a class="theme-opt" role="menuitem" href="#monster"><span class="pi">📖</span><span>Book Notes: Monster<small>Walter Dean Myers · study guide</small></span></a>
@@ -2561,6 +2803,10 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
 
 <div id="fracApp" hidden>
 <div class="fr-wrap"><main id="fr-app"></main></div>
+</div>
+
+<div id="frac3App" hidden>
+<div class="fr-wrap"><main id="f3-app"></main></div>
 </div>
 
 <div id="frac2App" hidden>
@@ -2980,6 +3226,20 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
     note:'“Master” = Expert in practice (9 of the last 10 right) and 80%+ on the topic test. Lesson 3.1 rule: change mixed numbers to improper fractions first, and give answers as whole or mixed numbers in simplest form.'
   });
   if(typeof NEWS!=='undefined' && Array.isArray(NEWS) && !NEWS.some(n=>n.id==='n-frac-trainer')) NEWS.unshift({id:'n-frac-trainer', date:'2026-10-24', kind:'assignment', title:'Math: Chapter 3 Fractions Trainer (Recall + Lesson 3.1)', detail:'Refresher, practice and a test for each topic, then five practice exams and the Final. Every wrong answer explains what went wrong.', open:'math-ch3-frac'});
+})();
+/* ---------- Fractions New Practice (Chapter 3 topic test prep) ----------
+   Added by the app; steps tick themselves from the Fractions New Practice trainer. */
+(function(){
+  if(typeof BUILT_IN==='undefined' || BUILT_IN.some(t=>t.id==='math-ch3-test-prep')) return;
+  BUILT_IN.push({
+    id:'math-ch3-test-prep', title:'Math · Fractions New Practice: Chapter 3 topic test prep (6 topics, 5 practice exams, final)', subject:'math', teacher:(BUILT_IN.find(t=>t.id==='math-3-2')||BUILT_IN.find(t=>t.id==='math-1-1')||{}).teacher||'', due:null, xp:0,
+    turnIn:'Practice in Fractions New Practice',
+    desc:'Built from Worksheet 3 (Real-World Problems: Fractions) and the class notes for Lessons 3.1–3.4: renaming and adding mixed numbers, multiplying, dividing by whole numbers and by fractions, multi-step problems with the unit model, and spotting common mistakes. Each topic has a refresher, adaptive practice and a topic test; then five practice exams and a Final Exam that rehearses the topic test.',
+    steps:['Master: adding & subtracting (rename carefully)','Master 3.1 Multiplying fractions & mixed numbers','Master 3.2 Dividing by whole numbers','Master 3.3 Dividing by fractions & mixed numbers','Master 3.4 Real-world problems (parts, remainders, units)','Master: spot the mistake','Practice Exam 1: 80%+','Practice Exam 2: 80%+','Practice Exam 3: 80%+','Practice Exam 4: 80%+','Practice Exam 5: 80%+','Final Exam: 90%+ (A-level)'],
+    links:[{label:'Fractions New Practice: topic test prep', url:'#fracnew', kind:'STUDY'}],
+    note:'Aim for an A: master every topic, pass all five practice exams, then get 90%+ on the Final Exam. Do the Daily Warm-up each day before the test: it brings back your mistakes.'
+  });
+  if(typeof NEWS!=='undefined' && Array.isArray(NEWS) && !NEWS.some(n=>n.id==='n-fracnew-trainer')) NEWS.unshift({id:'n-fracnew-trainer', date:'2026-11-15', kind:'assignment', title:'Math: Fractions New Practice (topic test prep)', detail:'Worksheet 3 word problems, Lessons 3.1–3.4 and spot-the-mistake practice, with five practice exams and a final.', open:'math-ch3-test-prep'});
 })();
 /* ---------- Dividing Fractions practice (Lessons 3.2 + 3.3) ----------
    Added by the app; steps tick themselves from the Dividing Fractions Trainer. */
@@ -3589,6 +3849,11 @@ window.QL={
     marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
     if(changed){ save(); renderAll(); }
   },
+  fracNewProgress(marks){
+    const s=st('math-ch3-test-prep'); s.steps=s.steps||[]; let changed=false;
+    marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
+    if(changed){ save(); renderAll(); }
+  },
   frac32Progress(marks){
     const s=st('math-3-2-3-3-practice'); s.steps=s.steps||[]; let changed=false;
     marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
@@ -3603,7 +3868,7 @@ window.QL={
 
 /* ---------- Screens: Quest Log <-> French Trainer ---------- */
 function showScreen(name){
-  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#reviewApp').hidden=!name.startsWith('papa-');
+  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#frac3App').hidden=name!=='fracnew'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#reviewApp').hidden=!name.startsWith('papa-');
   if(modal.open) modal.close();
   if(name==='quest') renderAll();
   if(name.startsWith('papa-')) renderReview(name.slice(5));
@@ -3614,11 +3879,12 @@ function showScreen(name){
   if(name==='math' && window.MATH) MATH.show();
   if(name==='fractions' && window.FRAC) FRAC.show();
   if(name==='fractions32' && window.FRAC2) FRAC2.show();
+  if(name==='fracnew' && window.FRAC3) FRAC3.show();
   if(name==='music' && window.MUS) MUS.show();
   window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#music"],a[href="#monster"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
+  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#fracnew"],a[href="#music"],a[href="#monster"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
   e.preventDefault(); showScreen(a.getAttribute('href').slice(1));
 });
 
@@ -7105,10 +7371,178 @@ const SECTIONS2=[
   {id:'H',no:'3.3a',lesson:'Lesson 3.3',name:'Dividing by a fraction: keep · change · flip',gens:{div:H33.div,whole:H33.whole,howMany:H33.howMany,commonDen:H33.commonDen,same:H33.same,bigger:H33.bigger,book:H33.book}},
   {id:'I',no:'3.3b',lesson:'Lesson 3.3',name:'Dividing improper fractions & mixed numbers',gens:{mixProper:I33.mixProper,properMix:I33.properMix,impProper:I33.impProper,mixMix:I33.mixMix,wholeMix:I33.wholeMix,book:I33.book}},
   {id:'J',no:'3.3c',lesson:'Lesson 3.3',name:'Word problems, order & checking',gens:{swap:J33.swap,pieces:J33.pieces,share:J33.share,check:J33.check}}];
-const ALLSEC=[...SECTIONS,...SECTIONS2];
+/* ---------- Fractions New Practice (topic test prep): Worksheet 3 + Lessons 3.1–3.4 ----------
+   New generators: renaming and adding/subtracting mixed numbers, multi-step real-world problems
+   with the unit model, and "spot the mistake" questions built from common worksheet errors. */
+/* whole-number answer whose mistake check stays quiet on the right answer */
+const IN=o=>{const d=o.diag;if(d)o.diag=v=>+v===o.ans?'':d(v);return INT(o)};
+const nmOf=d=>({2:'halves',3:'thirds',4:'quarters',5:'fifths',6:'sixths',8:'eighths',9:'ninths',10:'tenths',12:'twelfths'}[d]||'pieces');
+const famD=l=>pick(l===1?[[2,4],[3,6],[4,8],[2,6]]:l===2?[[3,4],[4,6],[6,9],[8,4],[5,2],[3,9]]:[[6,4],[9,6],[8,6],[10,4],[12,8],[9,12]]);
+function coprimeN(d){let n;do n=R(1,d-1);while(gcd(n,d)!==1);return n}
+const lcdWork=(x,y)=>{const L=lcm(x[1],y[1]);return {L,a:x[0]*L/x[1],b:y[0]*L/y[1]}};
+const RENAME=(n,d,L)=>`${L} ÷ ${d} = ${L/d}, so ${fr(n,d)} = ${fr(`${n} × ${L/d}`,`${d} × ${L/d}`)} = ${fr(n*L/d,L)}.`;
+const K3={
+  rename(l){const d=pick(l===1?[2,3,4,5]:l===2?[3,4,5,6,8]:[4,6,8,9,12]),k=R(2,l===1?4:l===2?5:6),n=coprimeN(d),D_=d*k;
+    return IN({sec:'K',prompt:`Rename so it has the new denominator.<span class="big">${fr(n,d)} = ${fr('?',D_)}</span>`,ans:n*k,
+      diag:v=>{v=+v;if(v===n*k)return '';if(v===n+(D_-d))return 'You added the same number to the top and bottom. To rename, <b>multiply</b> the top and bottom by the same number.';
+        return `First find what the bottom was multiplied by: ${D_} ÷ ${d} = ${k}. Then multiply the top by the <b>same</b> number: ${n} × ${k} = ${n*k}. (Worksheet slip: ${fr(3,4)} = ${fr(12,16)}, not ${fr(9,16)}.)`},
+      hint:`${D_} ÷ ${d} = ?`,why:[`${D_} ÷ ${d} = ${k}.`,`${n} × ${k} = ${n*k}.`,`${fr(n,d)} = ${fr(n*k,D_)}`]})},
+  addMix(l){const [d1,d2]=famD(l),a=[R(1,l===1?3:6),coprimeN(d1),d1],b=[R(1,l===1?3:5),coprimeN(d2),d2],A_=M(...a),B_=M(...b),ans=add(A_,B_);
+    const {L,a:na,b:nb}=lcdWork([a[1],a[2]],[b[1],b[2]]),fs=na+nb;
+    return FRAC({sec:'K',prompt:`Add. Give your answer as a mixed number in simplest form.<span class="big">${mx(...a)} + ${mx(...b)}</span>`,ans,
+      traps:[[add(W(a[0]+b[0]),[a[1]+b[1],a[2]+b[2]]),MSG.addAll],[add(W(a[0]+b[0]),[a[1]+b[1],L]),MSG.noRename]],
+      fallback:`Check your renaming: ${RENAME(a[1],a[2],L)} ${RENAME(b[1],b[2],L)}`,
+      hint:`Add the whole numbers. Rename the fraction parts with denominator ${L}, then add them.`,
+      why:[`Wholes: ${a[0]} + ${b[0]} = ${a[0]+b[0]}.`,`Fractions with denominator ${L}: ${fr(na,L)} + ${fr(nb,L)} = ${fr(fs,L)}.`,fs>=L?`${fr(fs,L)} is 1 or more: ${fr(fs,L)} = ${simp([fs,L])}, so carry it over to the whole number.`:'',`Total: ${simp(ans)}`]})},
+  subMix(l){let a,b,A_,B_;do{const [d1,d2]=famD(l);a=[R(2,l===1?4:7),coprimeN(d1),d1];b=[R(1,a[0]-1),coprimeN(d2),d2];A_=M(...a);B_=M(...b)}while(l>1&&a[1]/a[2]>=b[1]/b[2]&&coin(.8));
+    const ans=sub(A_,B_),{L,a:na,b:nb}=lcdWork([a[1],a[2]],[b[1],b[2]]),borrow=na<nb;
+    return FRAC({sec:'K',prompt:`Subtract. Give your answer in simplest form.<span class="big">${mx(...a)} − ${mx(...b)}</span>`,ans,
+      traps:[borrow?[add(W(a[0]-b[0]),[nb-na,L]),`You took the smaller fraction from the bigger one. ${fr(na,L)} is less than ${fr(nb,L)}, so <b>borrow 1 whole</b>: ${a[0]}${fr(na,L)} = ${a[0]-1}${fr(na+L,L)}.`]:null],
+      fallback:`Check your renaming: ${RENAME(a[1],a[2],L)} ${RENAME(b[1],b[2],L)}`,
+      hint:borrow?'The first fraction part is smaller, so borrow 1 whole (or change both to improper fractions).':`Rename both fraction parts with denominator ${L}.`,
+      why:[`Rename: ${mx(a[0],na,L)} − ${mx(b[0],nb,L)}.`,borrow?`${fr(na,L)} < ${fr(nb,L)}: borrow 1 whole → ${mx(a[0]-1,na+L,L)}.`:'',`Wholes: ${borrow?a[0]-1:a[0]} − ${b[0]} = ${(borrow?a[0]-1:a[0])-b[0]}. Fractions: ${fr(borrow?na+L:na,L)} − ${fr(nb,L)} = ${fr((borrow?na+L:na)-nb,L)}.`,`Answer: ${simp(ans)}`]})},
+  _three(l){const fam=pick([[9,3,6],[4,2,8],[3,4,6],[5,2,10],[6,4,12],[8,4,2]]);const p=[[R(1,3),coprimeN(fam[0]),fam[0]],[0,coprimeN(fam[1]),fam[1]],[R(1,3),coprimeN(fam[2]),fam[2]]];
+    const tot=p.reduce((s,x)=>add(s,M(...x)),[0,1]),L=p.reduce((s,x)=>lcm(s,x[2]),1);return {p,tot,L}},
+  three(l){const {p,tot,L}=K3._three(l),[u1,u2,u3]=pick([['round buttons','square buttons','designed buttons'],['red paint','blue paint','white paint'],['flour','sugar','oats']]);
+    const unit=u1.includes('paint')?'L':'cups';
+    return FRAC({sec:'K',prompt:`Collected: ${mx(...p[0])} ${unit} of ${u1}, ${mx(...p[1])} ${unit} of ${u2} and ${mx(...p[2])} ${unit} of ${u3}. How many ${unit} altogether? Give a mixed number in simplest form.`,ans:tot,
+      fallback:`Rename every fraction part with denominator ${L}: ${p.map(x=>`${fr(x[1],x[2])} = ${fr(x[1]*L/x[2],L)}`).join(', ')}.`,
+      hint:`Common denominator for ${p.map(x=>x[2]).join(', ')}: ${L}.`,
+      why:[`Rename with denominator ${L}: ${p.map(x=>mx(x[0],x[1]*L/x[2],L)).join(' + ')}.`,`Wholes: ${p.map(x=>x[0]).join(' + ')} = ${p.reduce((s,x)=>s+x[0],0)}. Fractions: ${fr(p.reduce((s,x)=>s+x[1]*L/x[2],0),L)}.`,`Regroup and simplify: ${simp(tot)}`]})},
+  target(l){const {p,tot,L}=K3._three(l),T=Math.floor(tot[0]/tot[1])+R(1,2),ans=sub(W(T),tot);
+    return FRAC({sec:'K',prompt:`Carol needs ${T} cups of buttons. She collected ${mx(...p[0])} cups of round buttons, ${mx(...p[1])} cups of square buttons and ${mx(...p[2])} cups of designed buttons. How many <b>more</b> cups does she need to reach ${T} cups?`,ans,
+      traps:[[tot,`That is how much she collected. Subtract it from the target: ${T} − ${simp(tot)}.`]],fallback:`Check the total first (rename with denominator ${L}), then subtract it from ${T}.`,
+      hint:'Step 1: total collected. Step 2: target − total.',
+      why:[`Total: ${p.map(x=>mx(x[0],x[1]*L/x[2],L)).join(' + ')} = ${simp(tot)}.`,`${T} − ${simp(tot)} = ${simp(ans)}.`,`She did not reach ${T} cups; she needs ${simp(ans)} more.`]})},
+  giveAway(l){let a,b,s;do{const [d1,d2]=famD(l);a=[R(1,3),coprimeN(d1),d1];b=[R(1,3),coprimeN(d2),d2];s=add(M(...a),M(...b))}while(s[0]/s[1]<2);
+    const G=Math.floor(s[0]/s[1]-(s[1]===1?1:0)),ans=sub(s,W(G));if(G<1||ans[0]<=0)return K3.giveAway(l);
+    return FRAC({sec:'K',prompt:`Roger has ${mx(...a)} bags of white rice and ${mx(...b)} bags of brown rice. He mixes them and gives away ${G} bags. How many bags of mixed rice are left?`,ans,
+      traps:[[s,`That is the total before giving any away. Subtract the ${G} bags.`]],hint:'Add the two amounts, then subtract what he gave away.',
+      why:[`${mx(...a)} + ${mx(...b)} = ${simp(s)}.`,`${simp(s)} − ${G} = ${simp(ans)}.`]})},
+  book(){const b=pick(['q1','q2','q3','q10','q10b','q11']);let q;
+    if(b==='q1')q=FRAC({sec:'K',prompt:`Sam spent ${fr(1,3)} of an afternoon playing soccer and ${fr(4,9)} of the afternoon doing homework. He spent the rest playing computer games. How much of the afternoon did he spend playing computer games?`,ans:[2,9],traps:[[[7,9],'That is soccer + homework. The rest = 1 − that.']],hint:`${fr(1,3)} = ${fr(3,9)}.`,why:[`${fr(1,3)} + ${fr(4,9)} = ${fr(3,9)} + ${fr(4,9)} = ${fr(7,9)}`,`1 − ${fr(7,9)} = ${fr(9,9)} − ${fr(7,9)} = ${fr(2,9)}`]});
+    if(b==='q2')q=FRAC({sec:'K',prompt:`Latoya ate ${fr(1,6)} of a pizza and gave ${fr(1,3)} of it to her sister. She kept the rest for her grandmother. How much of the pizza did she keep?`,ans:[1,2],traps:[[[1,2],''],[[2,9],MSG.addAll]],hint:`${fr(1,3)} = ${fr(2,6)}.`,why:[`${fr(1,6)} + ${fr(2,6)} = ${fr(3,6)}`,`1 − ${fr(3,6)} = ${fr(3,6)} = ${fr(1,2)}`]});
+    if(b==='q3')q=FRAC({sec:'K',prompt:`Pavarti filled a jug with ${fr(7,8)} of a bottle of strawberry juice and ${fr(3,4)} of a bottle of mango juice. Then she drank ${fr(3,8)} of a bottle of the mixed juice. How much juice was left in the jug?`,ans:[5,4],
+      traps:[[[17,16],`${fr(3,4)} was renamed wrong. ${fr(3,4)} = ${fr(6,8)} (or ${fr(12,16)}), not ${fr(9,16)}.`],[[13,8],'That is the juice before she drank. Subtract the ${fr(3,8)}.'.replace('${fr(3,8)}',fr(3,8))]],
+      hint:`${fr(3,4)} = ${fr(6,8)}.`,why:[`${fr(7,8)} + ${fr(6,8)} = ${fr(13,8)}`,`${fr(13,8)} − ${fr(3,8)} = ${fr(10,8)}`,`= ${mx(1,1,4)} bottles`]});
+    if(b==='q10')q=FRAC({sec:'K',prompt:`Carol collected ${mx(2,4,9)} cups of round buttons, ${fr(2,3)} cups of square buttons and ${mx(2,5,6)} cups of designed buttons. How many cups did she collect altogether?`,ans:[107,18],
+      traps:[[[95,18],`${fr(5,6)} was renamed wrong: ${fr(5,6)} = ${fr(15,18)}, not ${fr(3,18)}.`]],hint:'Common denominator for 9, 3 and 6: 18.',
+      why:[`${mx(2,8,18)} + ${fr(12,18)} + ${mx(2,15,18)}`,`Wholes: 4. Fractions: ${fr(35,18)} = ${mx(1,17,18)}`,`Total: ${mx(5,17,18)} cups`]});
+    if(b==='q10b')q=FRAC({sec:'K',prompt:`Carol needs 6 cups of buttons. She collected ${mx(5,17,18)} cups. How many more cups does she need to reach 6 cups?`,ans:[1,18],traps:[[[13,18],`Check the total first: it is ${mx(5,17,18)}, so 6 − ${mx(5,17,18)} = ${fr(1,18)}.`]],hint:`6 = ${mx(5,18,18)}.`,why:[`6 − ${mx(5,17,18)} = ${mx(5,18,18)} − ${mx(5,17,18)} = ${fr(1,18)}`,'She did not reach 6 cups: she is short by 1/18 cup.'.replace('1/18',fr(1,18))]});
+    if(b==='q11')q=FRAC({sec:'K',prompt:`Roger has ${mx(1,3,5)} bags of white rice and ${mx(1,1,2)} bags of brown rice. He mixes them and gives away 3 bags. How many bags of mixed rice are left?`,ans:[1,10],traps:[[[31,10],'That is the total. Subtract the 3 bags he gave away.']],hint:`${fr(3,5)} = ${fr(6,10)} and ${fr(1,2)} = ${fr(5,10)}.`,why:[`${mx(1,6,10)} + ${mx(1,5,10)} = ${mx(2,11,10)} = ${mx(3,1,10)}`,`${mx(3,1,10)} − 3 = ${fr(1,10)} bag`]});
+    q.book=true;return q}
+};
+/* real-world multi-step problems (Lesson 3.4, Worksheet 3) */
+const unitFrac=l=>pick(l===1?[[1,2],[1,3],[1,4],[1,5]]:l===2?[[1,3],[2,5],[1,4],[3,8],[1,6]]:[[3,8],[2,5],[2,7],[3,10],[5,12],[4,9]]);
+const UNITS=(f,count,what)=>[`${fr(...f)} of the ${what} → ${count}`,`1 unit (${fr(1,f[1])}) → ${count} ÷ ${f[0]} = ${count/f[0]}`,`Whole (${f[1]} units) → ${f[1]} × ${count/f[0]} = ${count/f[0]*f[1]}`];
+const O3={
+  restFrac(l){let a,b;do{a=unitFrac(l);b=unitFrac(l)}while(a[1]===b[1]&&l>1||a[0]*b[1]+b[0]*a[1]>=a[1]*b[1]);const used=add(a,b),ans=sub(W(1),used);
+    const [w,x,y,z]=pick([['an afternoon','playing soccer','doing homework','playing games'],['a pizza','was eaten','went to a sister','was kept for grandma'],['a garden','has carrots','has beans','has flowers'],['his money','was spent on food','was spent on a book','was saved']]);
+    return FRAC({sec:'O',prompt:`Of ${w}, ${fr(...a)} ${x} and ${fr(...b)} ${y}. The rest ${z}. What fraction ${z.startsWith('was')||z.startsWith('has')?'is that':'is that'}?`,ans,
+      traps:[[used,'That is the part already used. The rest = 1 − (the parts used).'],[[a[0]+b[0],a[1]+b[1]],MSG.addAll]],hint:'1 whole − the two parts.',
+      why:[`Parts used: ${fr(...a)} + ${fr(...b)} = ${simp(used)}`,`Rest: 1 − ${simp(used)} = ${simp(ans)}`]})},
+  restCount(l){let a,b;do{a=unitFrac(l);b=unitFrac(l)}while(a[1]===b[1]&&l>1||a[0]*b[1]+b[0]*a[1]>=a[1]*b[1]);const L=lcm(a[1],b[1]),N=L*R(2,l===1?6:12),rest=N-N*a[0]/a[1]-N*b[0]/b[1];
+    const C_=pick([{things:'beads',t:`There are ${N} beads in a box. ${fr(...a)} are red and ${fr(...b)} are green. The rest are orange. How many orange beads are there?`},
+      {things:'rolls',t:`A bakery had ${N} rolls. ${fr(...a)} were sold in the morning and ${fr(...b)} were sold in the evening. How many rolls were <b>not</b> sold?`},
+      {things:'students',t:`A school has ${N} students. ${fr(...a)} take the bus and ${fr(...b)} walk. The rest come by car. How many students come by car?`},
+      {things:'stickers',t:`There are ${N} stickers. ${fr(...a)} are stars and ${fr(...b)} are hearts. The rest are smiley faces. How many smiley faces are there?`}]),things=C_.things;
+    return IN({sec:'O',prompt:C_.t,ans:rest,
+      diag:v=>{v=+v;if(v===N-rest)return 'That is how many are in the first two groups. The question asks for the rest.';if(v===N*a[0]/a[1]||v===N*b[0]/b[1])return 'That is only one of the groups. Find the fraction for the rest first: 1 − both fractions.';return `Find the fraction for the rest first (1 − ${fr(...a)} − ${fr(...b)}), then take that fraction of ${N}.`},
+      hint:'Fraction for the rest = 1 − the two fractions. Then find that fraction of the total.',
+      why:[`Fraction for the rest: 1 − ${fr(...a)} − ${fr(...b)} = ${simp(sub(W(1),add(a,b)))}`,`${simp(sub(W(1),add(a,b)))} of ${N} = ${N} ÷ ${sub(W(1),add(a,b))[1]} × ${sub(W(1),add(a,b))[0]} = ${rest}`,`Answer as a number: ${rest} ${things}.`]})},
+  ofRem(l){const a=unitFrac(l),b=unitFrac(Math.max(1,l-1)),N=a[1]*b[1]*R(1,l===1?3:5),rem=N-N*a[0]/a[1],g2=rem*b[0]/b[1],ans=rem-g2;
+    const [things,x,y,z]=pick([['fruits','apples','oranges','pears'],['fish','clown fish','damselfish','other fish'],['books','novels','comics','atlases'],['coins','loonies','toonies','quarters']]);
+    const bad=N-N*a[0]/a[1]-N*b[0]/b[1];
+    return IN({sec:'O',prompt:`A box has ${N} ${things}. ${fr(...a)} of them are ${x}. <b>Of the remainder</b>, ${fr(...b)} are ${y} and the rest are ${z}. How many are ${z}?`,ans,
+      diag:v=>{v=+v;if(v===bad)return `“Of the remainder” means ${fr(...b)} of what is <b>left</b> (${rem}), not ${fr(...b)} of all ${N}.`;if(v===rem)return `${rem} is the whole remainder. ${fr(...b)} of it are ${y}; take those away too.`;if(v===g2)return `${g2} are ${y}. The question asks for the rest.`;return 'Work in steps: first group → remainder → second group (from the remainder) → what is left.'},
+      hint:`Step 1: ${fr(...a)} of ${N}. Step 2: remainder. Step 3: ${fr(...b)} of the remainder.`,
+      why:[`${fr(...a)} of ${N} = ${N*a[0]/a[1]} ${x}.`,`Remainder: ${N} − ${N*a[0]/a[1]} = ${rem}.`,`${fr(...b)} of ${rem} = ${g2} ${y}.`,`Rest: ${rem} − ${g2} = ${ans}.`]})},
+  findTotal(l){const a=unitFrac(l),b=unitFrac(Math.max(1,l-1)),k=R(1,l===1?3:4),T=a[1]*b[1]*k,K=T*(a[1]-a[0])/a[1]*(b[1]-b[0])/b[1];
+    const f=mul(sub(W(1),a),sub(W(1),b)),badF=sub(W(1),add(a,b));
+    const ctx=pick([{t:`Mike has an aquarium. ${fr(...a)} of the fish are clown fish. Of the remaining fish, ${fr(...b)} are damselfish. ${K} fish are neither. How many fish are in the aquarium?`,u:'fish'},
+      {t:`Rebecca used ${fr(...a)} of a ribbon to tie a package. She used ${fr(...b)} of the remainder for a bookmark. She had ${K} cm of ribbon left. How long was the ribbon at first (in cm)?`,u:'cm'},
+      {t:`Len spent ${fr(...a)} of his money on a game. He spent ${fr(...b)} of the remainder on snacks. He had $${K} left. How much money did he have at first (in dollars)?`,u:'dollars'}]);
+    return IN({sec:'O',prompt:ctx.t,ans:T,
+      diag:v=>{v=+v;const wr=badF[0]>0?K*badF[1]/badF[0]:0;if(v===wr)return `“Of the remainder” is ${fr(...b)} of the ${simp(sub(W(1),a))} left, not ${fr(...b)} of the whole. The part left is ${simp(sub(W(1),a))} × ${simp(sub(W(1),b))} = ${simp(f)} of the whole.`;
+        if(v===K)return `${K} is only the part left over. It is ${simp(f)} of the whole, so work back to the whole.`;
+        if(v===Math.round(K*f[0]/f[1]))return 'Multiplying the leftover by its fraction makes it smaller. Here the leftover is a fraction of the whole, so the whole is <b>bigger</b>: leftover ÷ fraction (or find 1 unit, then all the units).';
+        return `Find the leftover fraction: ${simp(f)} of the whole = ${K}. Then 1 unit = ${K} ÷ ${f[0]} and the whole = ${f[1]} units.`},
+      hint:`What fraction of the whole is left? (1 − ${fr(...a)}) × (1 − ${fr(...b)})`,
+      why:[`After the first step, ${simp(sub(W(1),a))} is left.`,`${fr(...b)} of that is used, so ${simp(sub(W(1),b))} of it remains: ${simp(sub(W(1),a))} × ${simp(sub(W(1),b))} = ${simp(f)} of the whole.`,...UNITS(f,K,'whole'),`Answer: ${T} ${ctx.u}. Check: it must be a whole number of ${ctx.u==='fish'?'fish':ctx.u}.`]})},
+  partToPart(l){const a=unitFrac(l),b=pick([[1,3],[2,5],[1,4],[2,3],[3,5]]),k=R(1,l===1?3:6),orng=b[0]*k,remN=b[1]*k,pears=remN-orng;
+    const T=remN*a[1]/(a[1]-a[0]);
+    return IN({sec:'O',prompt:`Barack bought a box of fruit. ${fr(...a)} were apples. <b>Of the remainder</b>, ${fr(...b)} were oranges and the rest were pears. There were ${orng} oranges. How many pears were there?`,ans:pears,
+      diag:v=>{v=+v;if(v===remN)return `${remN} is the whole remainder (oranges + pears). Take away the ${orng} oranges.`;if(Number.isInteger(T)&&v===T)return `${T} is the whole box. The question asks for pears only.`;return `The oranges are ${fr(...b)} of the remainder, so 1 unit = ${orng} ÷ ${b[0]} = ${orng/b[0]}. Pears are the other ${b[1]-b[0]} unit${b[1]-b[0]>1?'s':''}.`},
+      hint:`Split the remainder into ${b[1]} units. Oranges are ${b[0]} of them.`,
+      why:[`Remainder = ${b[1]} units. Oranges = ${b[0]} unit${b[0]>1?'s':''} = ${orng}.`,`1 unit = ${orng} ÷ ${b[0]} = ${orng/b[0]}.`,`Pears = ${b[1]-b[0]} unit${b[1]-b[0]>1?'s':''} = ${b[1]-b[0]} × ${orng/b[0]} = ${pears}.`,'You don’t need the apples to answer this one!']})},
+  unit(l){const f=unitFrac(Math.max(2,l)),k=R(2,l===1?6:15),K=f[0]*k,T=f[1]*k;const [what,part]=pick([['beads','red'],['marbles','blue'],['students','in the band'],['cars','white']]);
+    return IN({sec:'O',prompt:`${fr(...f)} of the ${what} are ${part}. There are ${K} ${part==='in the band'?'students in the band':part+' '+what}. How many ${what} are there altogether?`,ans:T,
+      diag:v=>{v=+v;if(v===K*f[1])return `${K} is ${f[0]} units, not 1 unit. 1 unit = ${K} ÷ ${f[0]} = ${k}.`;return 'Use units: the part is a fraction of the whole, so the whole is bigger than the part.'},
+      hint:`${f[0]} unit${f[0]>1?'s':''} → ${K}. Find 1 unit first.`,why:UNITS(f,K,what)})},
+  share(l){const a=pick([[6,7],[4,5],[5,6],[7,8],[3,4]]),b=pick([[1,3],[1,4],[1,2],[2,5]]),n=pick([2,3,4,6,8]),blue=mul(a,sub(W(1),b)),ans=div(blue,W(n));
+    return FRAC({sec:'O',prompt:`Manu found some marbles. ${fr(...a)} of them are not broken. ${fr(...b)} of the good marbles are red and the rest are blue. He puts the blue marbles equally into ${n} bottles. What fraction of <b>all</b> the marbles is in each bottle?`,ans,
+      traps:[[blue,`That is all the blue marbles. Share them into ${n} bottles: ÷ ${n}.`],[div(mul(a,b),W(n)),'You shared the red marbles. The blue ones are the rest of the good marbles.'],[div(sub(W(1),b),W(n)),`That is a fraction of the <b>good</b> marbles. Multiply by ${fr(...a)} to make it a fraction of all the marbles.`]],
+      hint:`Blue = (1 − ${fr(...b)}) of ${fr(...a)}. Then ÷ ${n}.`,
+      why:[`Blue marbles: ${simp(sub(W(1),b))} × ${fr(...a)} = ${simp(blue)} of all the marbles.`,`Each bottle: ${simp(blue)} ÷ ${n} = ${simp(blue)} × ${fr(1,n)} = ${simp(ans)}.`]})},
+  money(l){const a=unitFrac(l),b=pick([[4,9],[1,3],[2,5],[1,2],[3,4],[2,3]]),rest=sub(W(1),a),spent=mul(rest,b),left=sub(rest,spent),askLeft=coin();
+    return FRAC({sec:'O',prompt:`Len saved ${fr(...a)} of his money. He spent ${fr(...b)} of <b>the rest</b> on a T-shirt. What fraction of <b>all</b> his money ${askLeft?'was left after that':'did he spend on the T-shirt'}?`,ans:askLeft?left:spent,
+      traps:askLeft?[[sub(W(1),add(a,b)),`“Of the rest” is ${fr(...b)} of ${simp(rest)}, not ${fr(...b)} of all his money.`],[rest,'That is what was left before he bought the T-shirt.']]:[[b,`${fr(...b)} is a fraction of the rest. Multiply: ${fr(...b)} × ${simp(rest)}.`]],
+      hint:`Rest after saving: 1 − ${fr(...a)}. Then ${fr(...b)} of that.`,
+      why:[`A. Rest: 1 − ${fr(...a)} = ${simp(rest)}.`,`T-shirt: ${fr(...b)} × ${simp(rest)} = ${simp(spent)} of all his money.`,`B. Left: ${simp(rest)} − ${simp(spent)} = ${simp(left)}.`,askLeft?`Answer: ${simp(left)}`:`Answer: ${simp(spent)}`]})},
+  book(){const b=pick(['q4a','q4b','q5a','q5b','q6','q7','q8','q9']);let q;
+    const I_=(p,ans,why,diag,hint)=>IN({sec:'O',prompt:p,ans,why,diag:diag||(()=>''),hint});
+    if(b==='q4a')q=I_(`There are 144 beads in a box. ${fr(1,8)} are red and ${fr(1,4)} are green. The rest are orange. How many orange beads are there?`,90,[`Red + green: ${fr(1,8)} + ${fr(2,8)} = ${fr(3,8)}. Orange: ${fr(5,8)}.`,'8 units → 144, so 1 unit → 144 ÷ 8 = 18.','5 units → 5 × 18 = 90 orange beads.'],v=>+v===72?`72 is half of the beads. Orange is ${fr(5,8)} of 144: 1 unit = 18, 5 units = 90.`:+v===54?'54 beads are red and green. Orange is the rest: 144 − 54 = 90.':'','Draw 8 units. Red = 1 unit, green = 2 units.');
+    if(b==='q4b')q=Object.assign(FRAC({sec:'O',prompt:`There are 144 beads. ${fr(1,8)} are red and ${fr(1,4)} are green. The rest are orange. What fraction of the beads are orange?`,ans:[5,8],traps:[[[3,8],'That is red + green. Orange = 1 − that.']],hint:`${fr(1,4)} = ${fr(2,8)}.`,why:[`${fr(1,8)} + ${fr(2,8)} = ${fr(3,8)}`,`1 − ${fr(3,8)} = ${fr(5,8)}`]}));
+    if(b==='q5a')q=I_(`A bakery had 54 rolls. ${fr(1,6)} were sold in the morning and ${fr(1,2)} were sold in the evening. How many rolls were sold altogether?`,36,[`${fr(1,6)} + ${fr(3,6)} = ${fr(4,6)} = ${fr(2,3)}`,`${fr(2,3)} of 54 = 54 ÷ 3 × 2 = 36 rolls`]);
+    if(b==='q5b')q=I_(`A bakery had 54 rolls. ${fr(1,6)} were sold in the morning and ${fr(1,2)} were sold in the evening. How many rolls were <b>not</b> sold?`,18,[`Sold: ${fr(2,3)}. Not sold: 1 − ${fr(2,3)} = ${fr(1,3)}.`,`${fr(1,3)} of 54 = 18 rolls`,'The question asks “how many”, so answer with a number of rolls, not a fraction.'],v=>+v===9?`9 rolls is ${fr(1,6)} of 54. Not sold is 1 − ${fr(1,6)} − ${fr(1,2)} = ${fr(1,3)}, which is 18.`:+v===36?'36 were sold. Not sold = 54 − 36 = 18.':'');
+    if(b==='q6')q=I_(`Barack bought a box of fruits. ${fr(3,8)} were apples. Of the remainder, ${fr(2,5)} were oranges and the rest were pears. There were 10 oranges. How many pears were there?`,15,['Remainder = 5 units. Oranges = 2 units = 10.','1 unit = 10 ÷ 2 = 5.','Pears = 3 units = 15.'],v=>+v===25?'25 is the whole remainder. Take away the 10 oranges: 15 pears.':+v===40?'40 is the whole box. Pears are 3 units of the remainder: 15.':'','Split the remainder into 5 equal units.');
+    if(b==='q7')q=I_(`Mike has an aquarium. ${fr(2,5)} of the fish are clown fish. Of the remaining fish, ${fr(1,3)} are damselfish. 12 fish are not clown fish or damselfish. How many fish are in the aquarium?`,30,[`Remaining after clown fish: ${fr(3,5)} (3 units). Damselfish = ${fr(1,3)} of 3 units = 1 unit.`,'The other 12 fish = 2 units → 1 unit = 6.','Total = 5 units = 30 fish. (A number of fish can never be a fraction like 7⅕.)'],v=>+v===20?'20 would be if damselfish were 1/3 of the whole. They are 1/3 of the remainder.':'','Draw 5 units for the whole. Clown fish = 2 units.');
+    if(b==='q8')q=I_(`Rebecca used ${fr(3,8)} of a ribbon to tie a package. She used ${fr(1,5)} of the remainder for a bookmark. She had 24 cm of ribbon left. What was the length of the ribbon at first (in cm)?`,48,[`Remainder after the package: ${fr(5,8)} (5 units of 8).`,`Bookmark: ${fr(1,5)} of 5 units = 1 unit. Left: 4 units = 24 cm.`,'1 unit = 6 cm, so 8 units = 48 cm.'],()=>'Draw 8 units. The package uses 3; the bookmark uses 1 of the other 5; 4 units are left = 24 cm.');
+    if(b==='q9')q=Object.assign(FRAC({sec:'O',prompt:`Manu found some marbles. ${fr(6,7)} are not broken. ${fr(1,3)} of the good marbles are red and the rest are blue. He puts the blue marbles equally into 8 bottles. What fraction of the total marbles is in each bottle?`,ans:[1,14],traps:[[[4,7],'That is all the blue marbles. Share them into 8 bottles.']],hint:`Blue = ${fr(2,3)} of ${fr(6,7)}.`,why:[`Blue: ${fr(2,3)} × ${fr(6,7)} = ${fr(4,7)} of all marbles (14 units: 8 blue).`,`Each bottle: ${fr(4,7)} ÷ 8 = ${fr(4,56)} = ${fr(1,14)}`]}));
+    q.book=true;return q}
+};
+/* spot the mistake: the worked solution is shown; pick what went wrong */
+const WORK=s=>`<span class="big" style="font-size:1.15rem">${s}</span>`;
+const P3={
+  rename(){const [d1,d2]=pick([[8,4],[6,9],[10,4],[6,4],[12,8],[9,6]]),L=lcm(d1,d2)*(coin()?1:2),n1=coprimeN(d1),n2=coprimeN(d2),k=L/d2,wrong=n2*(k-1)||n2*(k+1);
+    return MC({sec:'P',prompt:`A student wrote:${WORK(`${fr(n1,d1)} + ${fr(n2,d2)} = ${fr(n1*L/d1,L)} + ${fr(wrong,L)}`)}What went wrong?`,
+      opts:[[`${fr(n2,d2)} was renamed wrong: ${fr(n2,d2)} = ${fr(n2*k,L)}`,''],[`${fr(n1,d1)} was renamed wrong`,`${fr(n1,d1)} = ${fr(n1*L/d1,L)} is right (${L} ÷ ${d1} = ${L/d1}).`],[`The denominators should be added: ${d1+d2}`,MSG.addAll],['Nothing is wrong',`Check ${fr(n2,d2)}: ${L} ÷ ${d2} = ${k}, so the top must be ${n2} × ${k} = ${n2*k}.`]],
+      hint:'Check each renamed fraction: new bottom ÷ old bottom = what you multiply the top by.',why:[`${L} ÷ ${d2} = ${k}, so ${fr(n2,d2)} = ${fr(n2*k,L)}.`,`Correct work: ${fr(n1*L/d1,L)} + ${fr(n2*k,L)} = ${simp(add([n1,d1],[n2,d2]))}`]})},
+  howMany(){const a=pick([[1,6],[1,4],[1,5]]),b=pick([[1,2],[1,3]]),L=lcm(a[1],b[1]),N=L*R(3,9),f=sub(W(1),add(a,b));
+    return MC({sec:'P',prompt:`A bakery had ${N} rolls. ${fr(...a)} were sold in the morning and ${fr(...b)} in the evening. <b>How many</b> rolls were not sold? A student wrote:${WORK(`${simp(f)} were not sold.`)}What is the best correction?`,
+      opts:[[`The question asks how many: ${simp(f)} of ${N} = ${N*f[0]/f[1]} rolls`,''],[`The fraction should be ${fr(...a)}`,`1 − ${fr(...a)} − ${fr(...b)} = ${simp(f)}, so the fraction was right. But “how many” needs a number of rolls.`],['Nothing is wrong','The fraction is right, but “how many” asks for a number of rolls, not a fraction.'],[`${N} − ${simp(f)} rolls`,'You can’t subtract a fraction of the rolls from the number of rolls. Find the fraction OF the total.']],
+      hint:'Read the question again: does it ask “how many” or “what fraction”?',why:[`Not sold: 1 − ${fr(...a)} − ${fr(...b)} = ${simp(f)}`,`${simp(f)} of ${N} = ${N*f[0]/f[1]} rolls`,'Answer in a sentence with the unit: “… rolls were not sold.”']})},
+  ofWhole(){const a=pick([[3,8],[2,5],[1,4]]),b=pick([[1,5],[1,3],[1,2]]),T=a[1]*b[1]*R(1,3),left=T*(a[1]-a[0])/a[1]*(b[1]-b[0])/b[1];
+    return MC({sec:'P',prompt:`${fr(...a)} of a ribbon was used for a package, then ${fr(...b)} <b>of the remainder</b> for a bookmark. A student wrote:${WORK(`Left = 1 − ${fr(...a)} − ${fr(...b)}`)}What went wrong?`,
+      opts:[[`${fr(...b)} is a fraction of the remainder, not of the whole ribbon`,''],['You should add, not subtract','Using some ribbon makes less: subtracting is right. The problem is what the second fraction is “of”.'],[`${fr(...a)} should be ${fr(a[1]-a[0],a[1])}`,`${fr(...a)} was used; ${fr(a[1]-a[0],a[1])} is the remainder.`],['Nothing is wrong',`${fr(...b)} of the remainder is ${fr(...b)} × ${simp(sub(W(1),a))} = ${simp(mul(b,sub(W(1),a)))} of the whole, not ${fr(...b)}.`]],
+      hint:'“Of the remainder” → multiply by the remainder first.',why:[`Remainder: ${simp(sub(W(1),a))}. Bookmark: ${fr(...b)} × ${simp(sub(W(1),a))} = ${simp(mul(b,sub(W(1),a)))}.`,`Left: ${simp(sub(W(1),a))} − ${simp(mul(b,sub(W(1),a)))} = ${simp(mul(sub(W(1),a),sub(W(1),b)))} of the ribbon.`,`If ${left} cm were left, the ribbon was ${T} cm.`]})},
+  fishCount(){return MC({sec:'P',prompt:`A student’s answer to “How many fish are in the aquarium?” is ${WORK(`${mx(7,1,5)} fish`)}What does this tell you?`,
+      opts:[['Something is wrong: a number of fish must be a whole number','' ],['It is fine if the fraction is simplified','A count of fish, beads or rolls can never be a fraction. Go back and find 1 unit.'],['Round it to 7 fish','Rounding hides the mistake. The real answer comes from the unit model and is a whole number.'],['Write it as an improper fraction instead',`${fr(36,5)} fish is still not a whole number of fish.`]],
+      hint:'Can you have part of a fish?',why:['Counts must be whole numbers. A fraction means a step went wrong.','Find what fraction of the whole the known count is, then 1 unit = count ÷ number of units.']})},
+  divWhole(){const w=R(2,6),n=pick([2,3,4,5]);
+    return MC({sec:'P',prompt:`A student wrote:${WORK(`${w} ÷ ${fr(1,n)} = ${fr(w*n,1)} × ${fr(n,1)} = ${w*n*n}`)}What went wrong?`,
+      opts:[[`${w} should stay ${fr(w,1)}: ${w} × ${fr(n,1)} = ${w*n}`,''],[`The ${fr(1,n)} should not be flipped`,'Flipping the divisor is right: ÷ '+fr(1,n)+' = × '+n+'.'],[`The answer should be ${fr(w,n)}`,`That is multiplying by ${fr(1,n)}. Dividing by ${fr(1,n)} gives more, not less.`],['Nothing is wrong',MSG.wholeAsDen]],
+      hint:'A whole number n is n over 1.',why:[`${w} = ${fr(w,1)}.`,`${fr(w,1)} × ${fr(n,1)} = ${w*n}.`,`Check: ${w*n} × ${fr(1,n)} = ${w} ✓`]})},
+  caution(){const w=R(1,3),[n,d]=pick([[1,5],[1,4],[2,3],[1,2]]),[c,e]=pick([[3,4],[2,5],[5,6],[1,3]]),right=mul(M(w,n,d),[c,e]);
+    return MC({sec:'P',prompt:`A student wrote:${WORK(`${mx(w,n,d)} × ${fr(c,e)} = ${w}${fr(n+' × '+c,d+' × '+e)} = ${simp(add(W(w),mul([n,d],[c,e])))}`)}What went wrong?`,
+      opts:[[`The whole number wasn’t multiplied. Change ${mx(w,n,d)} to ${fr(w*d+n,d)} first`,''],['The fractions should be added','It is a multiplication question. The mistake is leaving the whole number out.'],[`${fr(c,e)} should be flipped`,'Only flip when dividing.'],['Nothing is wrong',MSG.caution]],
+      hint:'Look at the whole number part.',why:[`${mx(w,n,d)} = ${fr(w*d+n,d)}.`,`${fr(w*d+n,d)} × ${fr(c,e)} = ${simp(right)}.`]})},
+  flip(){const x=[coprimeN(5),5],y=pick([[2,3],[3,4],[1,6],[5,8]]),ans=div(x,y);
+    return MC({sec:'P',prompt:`A student wrote:${WORK(`${fr(...x)} ÷ ${fr(...y)} = ${fr(x[1],x[0])} × ${fr(...y)} = ${simp(mul([x[1],x[0]],y))}`)}What went wrong?`,
+      opts:[[`The wrong fraction was flipped: keep ${fr(...x)}, flip ${fr(...y)}`,''],['Nothing is wrong',MSG.flipFirst],['Both fractions should be flipped',MSG.flipBoth],['You should not flip anything',MSG.noFlip]],
+      hint:'Keep · change · flip: which one gets flipped?',why:[`${fr(...x)} ÷ ${fr(...y)} = ${fr(...x)} × ${fr(y[1],y[0])}`,`= ${simp(ans)}`]})}
+};
+const SECTIONS3=[
+  {id:'K',no:'+−',lesson:'Skill 1',name:'Adding & subtracting: rename carefully',gens:{rename:K3.rename,addMix:K3.addMix,subMix:K3.subMix,three:K3.three,target:K3.target,giveAway:K3.giveAway,book:K3.book}},
+  {id:'L',no:'3.1',lesson:'Lesson 3.1',name:'Multiplying fractions & mixed numbers',gens:{impProper:F.impProper,mixProper:F.mixProper,mixMix:F.mixMix,cancel:F.cancel,word:F.word,of:E.ofWord}},
+  {id:'M',no:'3.2',lesson:'Lesson 3.2',name:'Dividing fractions by whole numbers',gens:{divW:G32.divW,model:G32.model,word:G32.word,recip:G32.recip,book:G32.book}},
+  {id:'N',no:'3.3',lesson:'Lesson 3.3',name:'Dividing by fractions & mixed numbers',gens:{div:H33.div,whole:H33.whole,mixProper:I33.mixProper,mixMix:I33.mixMix,pieces:J33.pieces,share:J33.share}},
+  {id:'O',no:'3.4',lesson:'Lesson 3.4',name:'Real-world problems: parts, remainders & units',gens:{restFrac:O3.restFrac,restCount:O3.restCount,ofRem:O3.ofRem,findTotal:O3.findTotal,partToPart:O3.partToPart,unit:O3.unit,share:O3.share,money:O3.money,book:O3.book,book2:O3.book}},
+  {id:'P',no:'✓',lesson:'Test prep',name:'Spot the mistake',gens:{rename:P3.rename,howMany:P3.howMany,ofWhole:P3.ofWhole,fishCount:P3.fishCount,divWhole:P3.divWhole,caution:P3.caution,flip:P3.flip}}];
+const ALLSEC=[...SECTIONS,...SECTIONS2,...SECTIONS3];
 function make(key,l){const [s,g]=key.split('.');const q=ALLSEC.find(x=>x.id===s).gens[g](l||1);q.key=key;q.sec=s;return q}
 const keysOf=s=>Object.keys(ALLSEC.find(x=>x.id===s).gens).map(g=>s+'.'+g);
-return {SECTIONS,SECTIONS2,make,keysOf,parse,userHtml,fr,mx,simp,imp,red,eq,mul,div,add,sub,gcd,shuffle,pick,R,esc,ol};
+return {SECTIONS,SECTIONS2,SECTIONS3,make,keysOf,parse,userHtml,fr,mx,simp,imp,red,eq,mul,div,add,sub,gcd,shuffle,pick,R,esc,ol};
 })();
 
 /* ================= FRACTIONS TRAINER · screens, progress and retention =================
@@ -7450,6 +7884,361 @@ document.addEventListener('keydown',ev=>{
 });
 
 window.FRAC={
+  get:()=>M,
+  apply:d=>{M=Object.assign({sec:{},ex:{},rev:[],xp:0,days:[],badges:{},retired:0},d);persist();if(S.view==='home')home();syncQuest()},
+  hasData:()=>M.xp>0||Object.keys(M.sec).length>0,
+  show:()=>{if(S.view!=='quiz')home()},
+  _q:()=>S.view==='quiz'?S.plan[S.i].q:null
+};
+home();
+})();
+
+/* ================= FRACTIONS NEW PRACTICE (Chapter 3 topic test prep) · same screens as the Fractions Trainer =================
+   Same plan as the Math Mastery Trainer: refresher → practice → test for each lesson, then
+   5 practice exams and a final exam. Mistakes come back on a spaced schedule (1, 3, 7, 14 days),
+   the Daily Warm-up mixes topics, and every wrong answer is checked for the usual slip-ups. */
+(function(){
+const root=document.getElementById('frac3App'),app=root.querySelector('#f3-app');
+const $=s=>root.querySelector(s);
+const {SECTIONS3:SECTIONS,make,keysOf,parse,userHtml,fr,mx,shuffle,pick,esc,ol}=FG;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const secOf=id=>SECTIONS.find(s=>s.id===id);
+
+/* ---------- refreshers (Chapter 3 Recall pages, Lesson 3.1 and the class notes) ---------- */
+const REF={
+ K:{ideas:[`To add or subtract, the fractions need the <b>same denominator</b>. Find the least common denominator (LCD), then <b>rename</b> each fraction.`,
+   `Renaming: new bottom ÷ old bottom = what you multiply the top by. ${fr(3,4)} → sixteenths: 16 ÷ 4 = 4, so ${fr(3,4)} = ${fr(12,16)}. Do this for <b>every</b> fraction and check it twice.`,
+   `Mixed numbers: add the whole numbers, add the renamed fraction parts, then <b>regroup</b>: ${mx(2,11,10)} = ${mx(3,1,10)}.`,
+   `Subtracting: if the first fraction part is smaller, <b>borrow 1 whole</b>: ${mx(3,1,4)} − ${mx(1,3,4)} → ${mx(2,5,4)} − ${mx(1,3,4)} = ${mx(1,2,4)} = ${mx(1,1,2)}. (Or change both to improper fractions.)`,
+   `Worksheet slips to avoid: ${fr(3,4)} ≠ ${fr(9,16)} (it is ${fr(12,16)}) and ${fr(5,6)} ≠ ${fr(3,18)} (it is ${fr(15,18)}).`],
+   warn:[4],
+   ex:[['Juice jug (Worksheet 3, Q3)',[`${fr(7,8)} + ${fr(3,4)} = ${fr(7,8)} + ${fr(6,8)} = ${fr(13,8)}`,`${fr(13,8)} − ${fr(3,8)} = ${fr(10,8)} = ${mx(1,1,4)} bottles`]],
+       ['Buttons (Worksheet 3, Q10)',[`${mx(2,4,9)} + ${fr(2,3)} + ${mx(2,5,6)} = ${mx(2,8,18)} + ${fr(12,18)} + ${mx(2,15,18)}`,`= 4${fr(35,18)} = ${mx(5,17,18)} cups`,`6 − ${mx(5,17,18)} = ${fr(1,18)}: she did <b>not</b> reach 6 cups.`]],
+       ['Rice (Worksheet 3, Q11)',[`${mx(1,6,10)} + ${mx(1,5,10)} = ${mx(2,11,10)} = ${mx(3,1,10)}`,`${mx(3,1,10)} − 3 = ${fr(1,10)} bag left`]]],
+   flips:[[`${fr(3,4)} = ${fr('?',16)}`,'12'],[`${fr(5,6)} = ${fr('?',18)}`,'15'],[`${fr(7,8)} + ${fr(3,4)} = ?`,mx(1,5,8)],[`${mx(3,1,4)} − ${mx(1,3,4)} = ?`,mx(1,1,2)]]},
+ L:{ideas:[`<b>Change every mixed number to an improper fraction first</b>, then multiply top × top and bottom × bottom.`,
+   `Cancel first: divide a numerator and a denominator (from either fraction) by a common factor. Smaller numbers, fewer mistakes.`,
+   `“Of” means multiply: ${fr(1,4)} of ${mx(1,1,2)} = ${fr(1,4)} × ${fr(3,2)} = ${fr(3,8)}.`,
+   `Give the answer as a whole or mixed number in simplest form.`,
+   `Caution: ${mx(1,1,5)} × ${fr(3,4)} is not 1${fr(3,20)}. The whole number must be multiplied too.`],
+   warn:[4],
+   ex:[['27/6 × 15/8 (class notes)',[`Cancel 6 and 15 by 3: ${fr(27,2)} × ${fr(5,8)} = ${fr(135,16)}`,`= ${mx(8,7,16)}`]],['2 1/4 × 10/3',[`${fr(9,4)} × ${fr(10,3)} → cancel → ${fr(3,2)} × ${fr(5,1)} = ${fr(15,2)} = ${mx(7,1,2)}`]]],
+   flips:[[`${mx(1,1,5)} × ${fr(3,4)} = ?`,fr(9,10)],[`${fr(7,5)} × ${fr(9,2)} = ?`,mx(6,3,10)],[`${fr(5,3)} × ${fr(24,7)} = ?`,mx(5,5,7)],[`${fr(1,4)} of 20 = ?`,'5']]},
+ M:{ideas:[`Dividing by a whole number <b>shares</b> it into equal parts, so the answer is <b>smaller</b>.`,
+   `Multiply by the reciprocal of the whole number: ${fr(3,4)} ÷ 3 = ${fr(3,4)} × ${fr(1,3)} = ${fr(1,4)}.`,
+   `Cancel when you can: ${fr(6,7)} ÷ 3 = ${fr(6,7)} × ${fr(1,3)} = ${fr(2,7)}.`,
+   `Do not multiply by the whole number: ${fr(4,5)} ÷ 2 is not ${fr(8,5)}.`],
+   warn:[3],
+   ex:[['2/3 ÷ 4 (class notes)',[`${fr(2,3)} × ${fr(1,4)} = ${fr(2,12)} = ${fr(1,6)}`]],['5/8 ÷ 10',[`${fr(5,8)} × ${fr(1,10)} = ${fr(5,80)} = ${fr(1,16)}`]]],
+   flips:[[`${fr(3,4)} ÷ 3 = ?`,fr(1,4)],[`${fr(2,3)} ÷ 8 = ?`,fr(1,12)],[`${fr(8,9)} ÷ 4 = ?`,fr(2,9)],[`${fr(3,7)} ÷ 2 = ?`,fr(3,14)]]},
+ N:{ideas:[`<b>Keep · change · flip</b>: keep the first fraction, change ÷ to ×, flip the second.`,
+   `Mixed numbers become improper fractions <b>first</b>. Flip the whole improper fraction.`,
+   `A whole number n is ${fr('n',1)}: 3 ÷ ${fr(1,2)} = ${fr(3,1)} × ${fr(2,1)} = 6 (not 12).`,
+   `“How many pieces of size … fit in …?” → total ÷ size of one piece: ${fr(17,2)} ÷ ${fr(1,4)} = 34 bags.`,
+   `Check by multiplying back: answer × divisor = the number you started with.`],
+   warn:[2],
+   ex:[['15 ÷ 3/8 (practice worksheet)',[`${fr(15,1)} × ${fr(8,3)} = 5 × 8 = 40`]],['12 ÷ 8/9',[`12 × ${fr(9,8)} = ${fr(27,2)} = ${mx(13,1,2)}`]],['1/8 ÷ 3/20',[`${fr(1,8)} × ${fr(20,3)} = ${fr(20,24)} = ${fr(5,6)}`]]],
+   flips:[[`3 ÷ ${fr(1,2)} = ?`,'6'],[`${fr(3,2)} ÷ ${fr(2,3)} = ?`,mx(2,1,4)],[`${fr(3,8)} ÷ ${fr(27,4)} = ?`,fr(1,18)],[`How many ${fr(1,4)} kg bags from ${mx(8,1,2)} kg?`,'34']]},
+ O:{ideas:[`Problem-solving steps from class: <b>1</b> read · <b>2</b> underline key words · <b>3</b> rewrite in your own words · <b>4</b> “I know…” statement · <b>5</b> draw a bar model · <b>6</b> solve with numbers, then write a sentence answer.`,
+   `“The rest” = 1 − the parts. ${fr(1,8)} red + ${fr(1,4)} green → orange = 1 − ${fr(3,8)} = ${fr(5,8)}.`,
+   `<b>“Of the remainder”</b> is a fraction of what is <b>left</b>, not of the whole: first find the remainder, then take the fraction of it.`,
+   `<b>Unit model</b>: draw equal units. If ${fr(2,5)} of the box is 10 oranges, then 1 unit = 10 ÷ 2 = 5 and the whole = 5 units = 25.`,
+   `Read the question: “how many” → answer with a <b>number</b> (beads, rolls, fish), never a fraction. A count like ${mx(7,1,5)} fish means something went wrong.`],
+   warn:[2,4],
+   ex:[['Beads (Worksheet 3, Q4)',[`Orange = 1 − ${fr(1,8)} − ${fr(2,8)} = ${fr(5,8)}`,'8 units = 144 → 1 unit = 18 → 5 units = <b>90</b> orange beads']],
+       ['Rolls (Q5)',[`Sold: ${fr(1,6)} + ${fr(3,6)} = ${fr(2,3)} of 54 = <b>36</b>`,`Not sold: ${fr(1,3)} of 54 = <b>18</b> rolls`]],
+       ['Pears (Q6)',['Remainder after apples = 5 units; oranges = 2 units = 10','1 unit = 5 → pears = 3 units = <b>15</b>']],
+       ['Fish (Q7)',[`Clown fish 2 units of 5; damselfish = ${fr(1,3)} of the other 3 units = 1 unit`,'The other 12 fish = 2 units → 1 unit = 6 → total 5 units = <b>30</b> fish']],
+       ['Ribbon (Q8)',['Package 3 of 8 units; bookmark 1 of the other 5; left 4 units = 24 cm','1 unit = 6 cm → whole = 8 units = <b>48 cm</b>']],
+       ['Marbles (Q9)',[`Blue = ${fr(2,3)} × ${fr(6,7)} = ${fr(4,7)}`,`Each bottle: ${fr(4,7)} ÷ 8 = <b>${fr(1,14)}</b> of the marbles`]],
+       ['Money (Nov 7 notes)',[`Saved ${fr(1,4)} → rest ${fr(3,4)}`,`T-shirt: ${fr(4,9)} of ${fr(3,4)} = ${fr(1,3)} of all the money`,`Left: ${fr(3,4)} − ${fr(1,3)} = ${fr(5,12)}`]]],
+   flips:[[`${fr(2,5)} of the box = 10. Whole box?`,'25'],[`${fr(1,3)} of the remainder, remainder is ${fr(3,5)}. Fraction of the whole?`,fr(1,5)],[`54 rolls, ${fr(1,3)} not sold. How many?`,'18 rolls'],['Is “7⅕ fish” a possible answer?','No: a count must be a whole number']]},
+ P:{ideas:[`Before you hand in a test, check these five things:`,
+   `1. Every renamed fraction: new bottom ÷ old bottom = what the top was multiplied by.`,
+   `2. Mixed numbers were changed to improper fractions before × or ÷.`,
+   `3. When dividing, only the <b>second</b> number was flipped (a whole number n = ${fr('n',1)}).`,
+   `4. “Of the remainder” used the remainder; “how many” answers are whole numbers with a unit; answers are in simplest form.`],
+   warn:[4],
+   ex:[['Test-day plan',['Do the questions you are sure of first.','Draw a bar model for every word problem.','Write a sentence answer with units.','Use the last 5 minutes for the checklist above.']]],
+   flips:[[`${fr(7,8)} + ${fr(3,4)} = ${fr(14,16)} + ${fr(9,16)}. Mistake?`,`${fr(3,4)} = ${fr(12,16)}`],[`3 ÷ ${fr(1,2)} = 12?`,'No: 3 × 2 = 6'],['“How many rolls were not sold?” Answer “1/3”. OK?','No: give the number of rolls'],[`${mx(1,1,5)} × ${fr(3,4)} = 1${fr(3,20)}?`,`No: ${fr(6,5)} × ${fr(3,4)} = ${fr(9,10)}`]]}
+};
+
+/* ---------- exams ---------- */
+const EXAMS=[
+  {id:'p1',name:'Practice Exam 1',n:20,lv:[1,1,2],sub:'Warm start'},
+  {id:'p2',name:'Practice Exam 2',n:20,lv:[1,2,2],sub:'Building up'},
+  {id:'p3',name:'Practice Exam 3',n:20,lv:[2,2,3],sub:'Getting serious'},
+  {id:'p4',name:'Practice Exam 4',n:20,lv:[2,3,3],sub:'Test-ready'},
+  {id:'p5',name:'Practice Exam 5',n:20,lv:[3,3,3],sub:'A-level'},
+  {id:'final',name:'Final Exam',n:30,lv:[3,3,3],sub:'Topic test rehearsal · all six topics'}];
+const PASS={test:80,exam:80,final:90};
+
+/* ---------- state, storage and Quest Log sync ---------- */
+const FKEY='ql-fracnew-v1';
+let M={sec:{},ex:{},rev:[],xp:0,days:[],badges:{},retired:0};
+try{const r=localStorage.getItem(FKEY);if(r)M=Object.assign(M,JSON.parse(r))}catch(e){}
+function persist(){try{localStorage.setItem(FKEY,JSON.stringify(M))}catch(e){}}
+function save(){persist();if(window.FRAC3_CH)FRAC3_CH.push();syncQuest()}
+const ss=id=>M.sec[id]||(M.sec[id]={read:false,m:[],test:0,tests:0});
+function mast(id){const r=(ss(id).m||[]).slice(-10),n=r.length,c=r.reduce((a,b)=>a+b,0);return {n,c,expert:n>=10&&c>=9,pct:n?c*10:0}}
+function level(id){const r=(ss(id).m||[]).slice(-6);if(r.length<3)return 1;const a=r.reduce((x,y)=>x+y,0)/r.length;return a>=.84?3:a>=.6?2:1}
+const mastered=id=>mast(id).expert&&ss(id).test>=PASS.test;
+const exBest=id=>(M.ex[id]&&M.ex[id].best)||0;
+const exTries=id=>(M.ex[id]&&M.ex[id].tries)||0;
+function unlocked(id){const i=EXAMS.findIndex(e=>e.id===id);if(i===0)return true;if(id==='final')return EXAMS.slice(0,-1).every(e=>exBest(e.id)>=PASS.exam);return exTries(EXAMS[i-1].id)>0}
+function syncQuest(){if(window.QL&&QL.fracNewProgress)QL.fracNewProgress([...SECTIONS.map(s=>mastered(s.id)),...EXAMS.slice(0,-1).map(e=>exBest(e.id)>=PASS.exam),exBest('final')>=PASS.final])}
+function markDay(){const t=TODAY();if(!M.days.includes(t)){M.days.push(t);M.days=M.days.slice(-60)}}
+function streak(){let n=0,d=TODAY();if(!M.days.includes(d))d=addDays(d,-1);while(M.days.includes(d)){n++;d=addDays(d,-1)}return n}
+const RANKS=['Rookie','Half-way Hero','Quarter Master','Common-Denominator Scout','Reciprocal Ranger','Cancel Captain','Mixed-Number Mechanic','Fraction Fixer','Fraction Master','Legend'];
+const rank=()=>{const i=Math.min(RANKS.length-1,Math.floor(M.xp/300));return {name:RANKS[i]}};
+/* spaced review: a missed skill comes back after 1, 3, 7 and 14 days */
+const GAPS=[1,3,7,14];
+function miss(key){const r=M.rev.find(x=>x.k===key);if(r){r.box=0;r.due=addDays(TODAY(),1)}else M.rev.push({k:key,box:0,due:addDays(TODAY(),1)})}
+function reviewHit(key){const r=M.rev.find(x=>x.k===key);if(!r||r.due>TODAY())return false;r.box++;if(r.box>=GAPS.length){M.rev=M.rev.filter(x=>x!==r);M.retired=(M.retired||0)+1}else r.due=addDays(TODAY(),GAPS[r.box]);return true}
+const dueReviews=()=>M.rev.filter(r=>r.due<=TODAY());
+
+const BADGES=[
+  ['🚀','First steps','Finish your first practice round',()=>!!M.badges.first],
+  ['📖','Refreshed','Read all six refreshers',()=>SECTIONS.every(s=>ss(s.id).read)],
+  ['⭐','Section star','Master your first topic',()=>SECTIONS.some(s=>mastered(s.id))],
+  ['🏆','Full house','Master all six topics',()=>SECTIONS.every(s=>mastered(s.id))],
+  ['🔥','On fire','Get 8 in a row in one round',()=>!!M.badges.fire],
+  ['🔁','Comeback','Clear 3 mistakes from your review queue',()=>(M.retired||0)>=3],
+  ['📅','Week streak','Practise 7 days in a row',()=>streak()>=7||!!M.badges.week],
+  ['🎯','Exam ready','Score 80%+ on a practice exam',()=>EXAMS.slice(0,-1).some(e=>exBest(e.id)>=80)],
+  ['🏃','Marathon','Try all five practice exams',()=>EXAMS.slice(0,-1).every(e=>exTries(e.id)>0)],
+  ['🧠','Grade 8 expert','Score 90%+ on the final exam',()=>exBest('final')>=90]];
+
+let S={view:'home'};let timer=null;
+const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
+const lessonName=id=>secOf(id).lesson;
+
+/* ---------- home: tabs (Today · Topics · Exams · Badges) ---------- */
+const TABS=[['today','Today'],['lessons','Topics'],['exams','Exams'],['badges','Badges']];
+function getTab(){try{return localStorage.getItem('f3-tab')||'today'}catch(e){return 'today'}}
+function setTab(t){try{localStorage.setItem('f3-tab',t)}catch(e){}}
+function nextStep(){
+  const due=dueReviews().length;
+  if(due)return {ico:'🔁',t:'Daily Warm-up',d:`${due} past mistake${due>1?'s are':' is'} due for review. 5 quick questions.`,b:'Start warm-up',act:'warm'};
+  const s=SECTIONS.find(x=>!mastered(x.id));
+  if(s){const st=ss(s.id),m=mast(s.id);
+    if(!st.read)return {ico:'📖',t:`${s.lesson}: read the refresher`,d:esc(s.name),b:'Open topic',sec:s.id};
+    if(!m.expert)return {ico:'🎯',t:`${s.lesson}: practise to Expert`,d:`${esc(s.name)} · ${m.n?m.c+'/'+m.n+' recent':'not started'}`,b:'Practise',go:'practice',sec:s.id};
+    return {ico:'📝',t:`${s.lesson}: topic test`,d:`${esc(s.name)} · pass with 80%`,b:'Take the test',go:'test',sec:s.id}}
+  const e=EXAMS.find(x=>unlocked(x.id)&&exBest(x.id)<(x.id==='final'?PASS.final:PASS.exam));
+  if(e)return {ico:e.id==='final'?'🏁':'🧪',t:e.name,d:`${e.n} questions · ${esc(e.sub)}`,b:'Start exam',exam:e.id};
+  return {ico:'☀️',t:'Daily Warm-up',d:'Everything is mastered. A quick mix keeps it fresh.',b:'Start warm-up',act:'warm'};
+}
+const pip=(on,label)=>`<span class="dot${on?' on':''}" title="${label}">${on?'✓':''}</span>`;
+function home(tab){
+  stopTimer();tab=tab||getTab();setTab(tab);S={view:'home',tab};
+  const rk=rank(),st=streak(),due=dueReviews().length,done=SECTIONS.filter(s=>mastered(s.id)).length,passed=EXAMS.slice(0,-1).filter(e=>exBest(e.id)>=PASS.exam).length;
+  let body='';
+  if(tab==='today'){const n=nextStep();
+    body=`<div class="next">
+      <span class="ico">${n.ico}</span><div><p class="eyebrow">Next step</p><h2>${n.t}</h2><p>${n.d}</p></div>
+      <button class="btn primary" type="button" ${n.act?`data-act="${n.act}"`:n.go?`data-start="${n.go}" data-sid="${n.sec}"`:n.exam?`data-exam="${n.exam}"`:`data-sec="${n.sec}"`}>${n.b} →</button></div>
+    ${n.act!=='warm'?`<button class="row-btn" type="button" data-act="warm"><span>☀️</span><span><b>Daily Warm-up</b><small>5 mixed questions${due?` · ${due} review${due>1?'s':''} due`:''}. Keeps your streak going.</small></span><span class="chev">›</span></button>`:''}
+    <div class="path"><div><b>${done}/6</b><span>topics mastered</span><div class="meter"><i style="width:${done/6*100}%"></i></div></div><div><b>${passed}/5</b><span>practice exams passed</span><div class="meter"><i style="width:${passed/5*100}%"></i></div></div><div><b>${exBest('final')>=PASS.final?'✓':'—'}</b><span>Final Exam</span><div class="meter"><i style="width:${Math.min(100,exBest('final'))}%"></i></div></div></div>`}
+  if(tab==='lessons')body=`<div class="list">${SECTIONS.map(s=>{const m=mast(s.id),x=ss(s.id),ok=mastered(s.id);return `<button class="lrow${ok?' done':''}" type="button" data-sec="${s.id}">
+      <span class="lno">${ok?'✓':s.no}</span><span class="lname"><b>${esc(s.name)}</b><small>${esc(s.lesson)} · ${m.n||x.tests?`${m.n?`Practice ${m.c}/${m.n}`:''}${m.n&&x.tests?' · ':''}${x.tests?`Test best ${x.test}%`:''}`:(x.read?'Refresher read':'Not started')}</small></span>
+      <span class="dots">${pip(x.read,'Refresher')}${pip(m.expert,'Practice Expert')}${pip(x.test>=PASS.test,'Test 80%+')}</span><span class="chev">›</span></button>`}).join('')}</div>
+    <p class="foot">Topics follow the topic test: adding and subtracting, Lessons 3.1–3.4, then spotting mistakes. The three dots are the steps for each topic: refresher, practice to Expert, topic test 80%+.</p>`;
+  if(tab==='exams')body=`<div class="list">${EXAMS.map(e=>{const u=unlocked(e.id),b=exBest(e.id),t=exTries(e.id),pass=e.id==='final'?PASS.final:PASS.exam;return `<button class="lrow${b>=pass?' done':''}${e.id==='final'?' final':''}" type="button" data-exam="${e.id}" ${u?'':'disabled'}>
+      <span class="lno">${b>=pass?'✓':e.id==='final'?'🏁':e.id.slice(1)}</span><span class="lname"><b>${esc(e.name)}</b><small>${u?`${e.n} questions · ${esc(e.sub)}${t?` · best ${b}%`:''}`:`🔒 ${e.id==='final'?'Pass all three practice exams (80%+)':'Try the exam before this one first'}`}</small></span><span class="chev">${u?'›':''}</span></button>`}).join('')}</div>`;
+  if(tab==='badges')body=`<div class="badges">${BADGES.map(b=>`<div class="bdg${b[3]()?'':' off'}"><span class="e">${b[0]}</span><b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div>
+    <p class="foot">How it helps you remember: topics start with flip cards you answer from memory, practice gets harder as you improve, and every mistake comes back after 1, 3, 7 and 14 days.</p>`;
+  app.innerHTML=`<div class="topbar"><a class="fr-back" href="#quest">← Quest Log</a><span class="chips"><span class="chipx" title="${M.xp} XP">⭐ ${esc(rk.name)}</span><span class="chipx">🔥 ${st}</span>${due?`<span class="chipx warn">🔁 ${due}</span>`:''}</span></div>
+  <h1 class="fr-title">Fractions <span class="hl">New Practice</span></h1>
+  <p class="sub1">Chapter 3 topic test prep · Worksheet 3 + Lessons 3.1–3.4 · aim for an A</p>
+  <div class="mtabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" class="mtab" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>
+  <div class="tabbody">${body}</div>`;
+}
+
+/* ---------- topic page: learn first, actions always in reach ---------- */
+function refresherHtml(id,full){
+  const r=REF[id],cards=full?r.flips:r.flips.slice(0,2),ideas=full?r.ideas:r.ideas.slice(0,3);
+  return `<details class="acc" open><summary>🧠 Recall first: flip cards</summary><p class="muted">Answer each one in your head, then tap to check.</p><div class="flips">${cards.map(f=>`<button type="button" class="flip"><span class="q">${f[0]}</span><span class="a">${f[1]}</span><span class="tap">Think, then tap</span></button>`).join('')}</div></details>
+    <details class="acc" open><summary>📌 Key ideas</summary><ul class="ideas">${ideas.map((x,i)=>`<li class="${r.warn.includes(i)?'warn':''}">${x}</li>`).join('')}</ul></details>
+    ${full?`<details class="acc"><summary>✏️ Worked examples</summary>${r.ex.map(e=>`<div class="ex"><span class="t">${e[0]}</span>${e[1].map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</details>`:''}`;
+}
+function section(id){
+  stopTimer();S={view:'section',sec:id};const s=secOf(id),st=ss(id),m=mast(id),testNext=m.expert&&st.test<PASS.test;
+  app.innerHTML=`<div class="topbar"><button class="link" type="button" data-tabgo="lessons">← Topics</button><span class="chips"><span class="chipx">Level ${level(id)}</span></span></div>
+  <p class="eyebrow">${esc(s.lesson)}</p><h1 class="fr-title sm">${esc(s.name)}</h1>
+  <div class="stepline"><span class="${st.read?'ok':''}">1 Refresher</span><span class="${m.expert?'ok':''}">2 Practice ${m.n?m.c+'/'+m.n:''}</span><span class="${st.test>=PASS.test?'ok':''}">3 Test ${st.tests?st.test+'%':''}</span></div>
+  ${refresherHtml(id,true)}
+  <div class="dock"><button class="btn${testNext?'':' primary'}" type="button" data-act="practice">Practise · 10</button><button class="btn${testNext?' primary':''}" type="button" data-act="test">Topic test · 12</button></div>`;
+}
+function intro(mode,arg){
+  stopTimer();
+  if(mode==='practice'||mode==='test'){const id=arg;S={view:'intro',mode,sec:id};
+    app.innerHTML=`<div class="topbar"><button class="link" type="button" data-act="back">← ${esc(lessonName(id))}</button></div>
+    <p class="eyebrow">${mode==='test'?'Topic test':'Practice'} · ${esc(lessonName(id))}</p><h1 class="fr-title sm">Quick refresher</h1>
+    <p class="sub1">${mode==='test'?'12 questions, getting harder. Answers are checked at the end. Pass: 80%.':'10 questions at your level. Wrong answers show you what went wrong and how to fix it.'}</p>
+    ${refresherHtml(id,false)}
+    <div class="dock"><button class="btn primary" type="button" data-go="${mode}">I’m ready →</button></div>`;return}
+  const e=EXAMS.find(x=>x.id===arg);S={view:'intro',mode,exam:arg};
+  app.innerHTML=`<div class="topbar"><button class="link" type="button" data-tabgo="exams">← Exams</button></div>
+    <p class="eyebrow">${esc(e.sub)}</p><h1 class="fr-title sm">${esc(e.name)}</h1>
+    <p class="sub1">${e.n} questions from all six topics, getting harder. Answers are checked at the end, then every mistake is explained. Pass: ${arg==='final'?PASS.final:PASS.exam}%. Work on paper; no calculator needed.</p>
+    <details class="acc"><summary>📋 Formula sheet (1-minute refresh)</summary><ul class="ideas">
+      <li>÷ a whole number n: multiply by ${fr(1,'n')}. The answer is smaller.</li>
+      <li>÷ a fraction: keep · change · flip (only the second one). Or use a common denominator and divide the numerators.</li>
+      <li>Mixed numbers: change to improper fractions first (whole × denominator + numerator), then flip the whole divisor.</li>
+      <li>Order matters: 4 ÷ ${fr(2,5)} = 10 but ${fr(2,5)} ÷ 4 = ${fr(1,10)}. Check: answer × divisor = first number.</li>
+      <li>Answer in simplest form: a whole number, a proper fraction or a mixed number.</li></ul></details>
+    <div class="dock"><button class="btn primary" type="button" data-go="exam">Start the exam →</button></div>`;
+}
+/* n keys from a topic: every question type appears before any repeats */
+function deal(id,n){let out=[];while(out.length<n)out=out.concat(shuffle(keysOf(id)));return out.slice(0,n)}
+function planFor(mode,arg){
+  if(mode==='practice'){const lv=level(arg);return deal(arg,10).map(k=>({k,l:lv}))}
+  if(mode==='test')return shuffle(deal(arg,12)).map((k,i)=>({k,l:i<4?2:3}));
+  if(mode==='warm'){const p=dueReviews().slice(0,3).map(r=>({k:r.k,l:level(r.k[0]),rev:true}));
+    const started=SECTIONS.filter(s=>ss(s.id).m.length||ss(s.id).read).map(s=>s.id);const pool=(started.length?started:SECTIONS.map(s=>s.id));
+    while(p.length<5){const s=pick(pool);p.push({k:pick(keysOf(s)),l:level(s)})}return shuffle(p)}
+  const e=EXAMS.find(x=>x.id===arg);const per=e.id==='final'?{K:5,L:4,M:4,N:5,O:9,P:3}:{K:3,L:3,M:3,N:3,O:5,P:3};
+  let ks=[];Object.entries(per).forEach(([s,n])=>{ks=ks.concat(deal(s,n))});
+  if(e.id==='final'){['O.findTotal','O.ofRem','O.partToPart','K.three','N.mixMix'].forEach((k,i)=>{ks[ks.length-1-i]=k})}
+  ks=shuffle(ks);return ks.map((k,i)=>({k,l:e.lv[Math.min(2,Math.floor(i/(ks.length/3)))]}));
+}
+function start(mode,arg){
+  stopTimer();const plan=planFor(mode,arg);
+  S={view:'quiz',mode,arg,sec:mode==='practice'||mode==='test'?arg:null,plan,i:0,score:0,streak:0,best:0,extra:0,log:[],xp:0,t0:Date.now(),deferred:mode==='test'||mode==='exam'};
+  if(S.deferred)timer=setInterval(()=>{const el=$('#f3-timer');if(el)el.textContent=clock()},1000);
+  showQ();
+}
+const clock=()=>{const s=Math.floor((Date.now()-S.t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const titleOf=()=>S.mode==='practice'?`Practice · ${lessonName(S.sec)}`:S.mode==='test'?`Topic test · ${lessonName(S.sec)}`:S.mode==='warm'?'Daily Warm-up':EXAMS.find(e=>e.id===S.arg).name;
+
+/* ---------- question screen ---------- */
+const box=(id,cls,label)=>`<input id="${id}" class="num ${cls||''}" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="${label}">`;
+function showQ(){
+  const e=S.plan[S.i];if(!e.q)e.q=make(e.k,e.l);const q=e.q;S.answered=false;S.sel=null;
+  let area='';
+  if(q.kind==='mc')area=`<div class="choices">${q.choices.map((c,i)=>`<button type="button" class="choice${q.sym?' sym':''}" data-i="${i}">${c}</button>`).join('')}</div>`;
+  if(q.kind==='int')area=`<div class="ansrow">${q.pre?`<span class="unit">${esc(q.pre)}</span>`:''}<span class="nb">${box('f3-i','','Your answer')}</span></div>`;
+  if(q.kind==='frac'){const noW=q.form==='any';
+    area=`<div class="fin">${noW?'':box('f3-w','whole','Whole number part')}<span class="fstack">${box('f3-n','','Numerator (top)')}<i></i>${box('f3-d','','Denominator (bottom)')}</span></div>
+    <p class="foot" style="margin:0">${noW?'Type the numerator on top and the denominator below.':q.form==='improper'?'Give an improper fraction (top and bottom boxes). A whole number answer goes in the big box.':'Mixed number: whole number in the big box, fraction on the right. A whole number answer: leave the fraction empty.'}</p>`}
+  const tot=S.plan.length;
+  app.innerHTML=`<div class="qbar">
+    <button class="link" type="button" data-act="quit">← Quit</button>
+    <div class="prog"><span>${esc(titleOf())} · ${S.i+1} of ${tot}${S.deferred?` · <span id="f3-timer" class="timer">${clock()}</span>`:''}</span><div class="pbar"><i style="width:${S.i/tot*100}%"></i></div></div>
+    ${S.deferred?'':`<div class="score"><b>${S.score}</b>/${S.log.length}${S.streak>=3?` <span class="streak">${S.streak} in a row</span>`:''} · <span class="xpf">+${S.xp} XP</span></div>`}
+  </div>
+  <article class="qcard">
+    <p class="eyebrow">${esc(lessonName(q.sec))} · ${esc(secOf(q.sec).name)}${e.retry?' <span class="tag">Second chance</span>':''}${e.rev?' <span class="tag">Review</span>':''}${q.book?' <span class="tag">From the textbook</span>':''}</p>
+    <div class="prompt">${q.prompt}</div>
+    <div>${area}</div>
+    <p class="msg" id="f3-msg"></p>
+    <div class="row" id="f3-actions">
+      ${q.kind!=='mc'||S.deferred?`<button class="btn primary" type="button" id="f3-check">${S.deferred?(S.i===tot-1?'Finish':'Next →'):'Check'}</button>`:''}
+      ${S.deferred?'':'<button class="btn ghost" type="button" id="f3-hintBtn">Hint</button>'}
+    </div>
+    <div class="hint" id="f3-hint" hidden>${q.hint||''}</div>
+    <div id="f3-fb"></div>
+  </article>`;
+  const f=root.querySelector('.num');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
+}
+const val=id=>{const el=$('#'+id);return el?el.value.trim():''};
+function readAnswer(q,choice){
+  if(q.kind==='mc'){const i=choice!=null?choice:S.sel;if(i==null)return {err:'Choose an answer first.'};return {ok:i===q.ans,shown:q.choices[i],ua:i,note:i!==q.ans&&q.diag?q.diag(i):''}}
+  if(q.kind==='int'){const raw=val('f3-i').replace(/[\s$,]/g,'');if(!raw)return {err:'Type your answer first.'};if(!/^\d+$/.test(raw))return {err:'Type a whole number.'};
+    return {ok:q.check(raw),shown:(q.pre||'')+raw,note:q.diag(raw)}}
+  const u={w:val('f3-w'),n:val('f3-n'),d:val('f3-d')},p=parse(u);if(p.err)return {err:p.err};
+  return {ok:q.check(u),shown:userHtml(p),note:q.diag(u)};
+}
+function check(choice){
+  if(S.answered)return;const e=S.plan[S.i],q=e.q,msg=$('#f3-msg');const r=readAnswer(q,choice);
+  if(r.err){msg.textContent=r.err;return}
+  msg.textContent='';S.answered=true;
+  const lid=q.sec;if(S.mode==='practice'||S.mode==='warm'){ss(lid).m=(ss(lid).m||[]).concat(r.ok?1:0).slice(-20)}
+  if(r.ok){S.score++;S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=S.deferred?15:10;if(e.rev&&reviewHit(q.key))S.xp+=5}
+  else{S.streak=0;S.xp+=2;miss(q.key)}
+  S.log.push({q,ok:r.ok,shown:r.shown,note:r.note,e});
+  if(S.best>=8)M.badges.fire=true;
+  save();
+  if(S.deferred){next();return}
+  let added=false;
+  if(!r.ok&&S.extra<4){S.plan.push({k:q.key,l:Math.max(1,(e.l||1)),retry:true});S.extra++;added=true}
+  root.querySelectorAll('.choice').forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===r.ua)b.classList.add(r.ok?'picked-ok':'picked-no');else if(i===q.ans)b.classList.add('right')});
+  root.querySelectorAll('.num').forEach(x=>x.disabled=true);
+  const hb=$('#f3-hintBtn');if(hb)hb.disabled=true;
+  const work=q.explain();
+  $('#f3-fb').innerHTML=r.ok?`<div class="fb ok"><p class="fbh">Correct${S.streak>=3?` · ${S.streak} in a row 🔥`:''} <span class="xpf">+${10+(e.rev?5:0)} XP</span></p><details><summary>See why</summary>${work}</details></div>`
+    :`<div class="fb no"><p class="fbh">Not quite</p><p>You answered: <b>${r.shown}</b><br>Correct answer: <b>${q.answerText}</b></p>${r.note?`<p class="watch"><b>What went wrong:</b> ${r.note}</p>`:''}<p style="font-weight:700">How to get there</p>${work}${added?'<p class="added">A similar question has been added to the end of this round. It will also come back in your Daily Warm-up.</p>':'<p class="added">This skill will come back in your Daily Warm-up.</p>'}</div>`;
+  const last=S.i===S.plan.length-1;
+  $('#f3-actions').innerHTML=`<button class="btn primary" type="button" id="f3-next">${last?'See results':'Next question →'}</button>`;
+  $('#f3-next').focus({preventScroll:true});
+  $('#f3-fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function next(){if(S.i<S.plan.length-1){S.i++;showQ();window.scrollTo(0,0)}else end()}
+
+/* ---------- results ---------- */
+function end(){
+  stopTimer();const total=S.log.length,pct=Math.round(S.score/(S.deferred?S.plan.length:total)*100);
+  let headline='',bonus=0;
+  if(S.mode==='practice'){bonus=20;M.badges.first=true;headline=mast(S.sec).expert?'Expert in this topic! Take the topic test when you’re ready.':pct>=70?'Good round. Another one will push you towards Expert.':'Keep going. Read the “What went wrong” notes, then try again.'}
+  if(S.mode==='warm'){bonus=20;headline=`Warm-up done. Streak: ${streak()+(M.days.includes(TODAY())?0:1)} day${streak()===0?'':'s'} 🔥`}
+  if(S.mode==='test'){const st=ss(S.sec);st.tests=(st.tests||0)+1;const nb=pct>st.test;st.test=Math.max(st.test,pct);bonus=pct>=PASS.test?50:10;
+    headline=pct>=PASS.test?`Passed! ${mastered(S.sec)?'Topic mastered ✓':'Get to Expert in practice to master the topic.'}`:'Not 80% yet. Practise the questions you missed, then try again.';if(nb&&pct>=PASS.test)headline+=' New best!'}
+  if(S.mode==='exam'){const id=S.arg,r=M.ex[id]||{best:0,tries:0};const nb=pct>r.best;M.ex[id]={best:Math.max(r.best,pct),tries:r.tries+1,last:pct};const pass=id==='final'?PASS.final:PASS.exam;bonus=pct>=pass?(id==='final'?300:100):20;
+    headline=pct>=pass?(id==='final'?'🏆 Expert Grade 8 level. Outstanding!':'Passed! On to the next exam.'):`You need ${pass}% to pass. Review every mistake below, then try again: the questions change every time.`;if(nb)headline+=' New best score!'}
+  M.xp+=S.xp+bonus;markDay();if(streak()>=7)M.badges.week=true;save();
+  if((S.mode==='exam'||S.mode==='test')&&pct>=80&&window.boom)boom();
+  const by={};S.log.forEach(r=>{const s=r.q.sec;by[s]=by[s]||{r:0,t:0};by[s].t++;if(r.ok)by[s].r++});
+  const weakest=Object.entries(by).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
+  const rv=(r,i)=>`<div class="rv${r.ok?'':' no'}"><div class="h"><span class="qn">Q${i+1}</span><b>${r.ok?'✓':'✗'}</b><span style="font-size:.85rem;color:var(--muted)">${esc(lessonName(r.q.sec))}</span></div><div>${r.q.prompt}</div>
+    <div>You answered: <b>${r.shown}</b>${r.ok?'':`<br>Correct answer: <b>${r.q.answerText}</b>`}</div>${r.ok?`<details><summary>See why</summary>${r.q.explain()}</details>`:`${r.note?`<p class="watch" style="margin:0"><b>What went wrong:</b> ${r.note}</p>`:''}${r.q.explain()}`}</div>`;
+  const review=S.log.map((r,i)=>S.deferred||!r.ok?rv(r,i):'').join('');
+  app.innerHTML=`<section class="end">
+    <p class="eyebrow">${esc(titleOf())} · complete${S.deferred?' · time '+clock():''}</p>
+    <div class="bigscore">${S.score}<span style="color:var(--muted);font-size:.45em"> / ${S.deferred?S.plan.length:total}${S.deferred?` · ${pct}%`:''}</span></div>
+    <p style="margin:0;max-width:62ch;font-weight:600">${headline}</p>
+    <p style="margin:0" class="xpf">+${S.xp+bonus} XP · ${esc(rank().name)}</p>
+    <div>${Object.entries(by).map(([k,v])=>`<div class="bkrow"><span>${esc(lessonName(k))} · ${esc(secOf(k).name)}</span><span>${v.r}/${v.t}</span></div>`).join('')}</div>
+    <div class="cta">${weakest&&weakest[1].r<weakest[1].t?`<button class="btn primary" type="button" data-sec="${weakest[0]}">Practise ${esc(lessonName(weakest[0]))}</button>`:''}
+      <button class="btn" type="button" data-act="again">Try again (new questions)</button><button class="btn ghost" type="button" data-tabgo="${S.mode==='exam'?'exams':S.mode==='warm'?'today':'lessons'}">Done</button></div>
+    ${review?`<h2 class="sec" style="margin-top:6px">${S.deferred?'Review every question':'Questions to look at again'}</h2><div style="display:grid;gap:8px">${review}</div>`:''}
+  </section>`;
+  S.view='end';window.scrollTo(0,0);
+}
+
+/* ---------- events (scoped to the trainer) ---------- */
+root.addEventListener('click',ev=>{
+  const fl=ev.target.closest('.flip');if(fl&&root.contains(fl)){fl.classList.toggle('open');return}
+  const t=ev.target.closest('button');if(!t||!root.contains(t))return;
+  if(t.dataset.tab)return home(t.dataset.tab);
+  if(t.dataset.tabgo)return home(t.dataset.tabgo);
+  if(t.dataset.start){S.sec=t.dataset.sid;ss(S.sec).read=true;save();return intro(t.dataset.start,t.dataset.sid)}
+  if(t.classList.contains('choice')){if(S.deferred){root.querySelectorAll('.choice').forEach(b=>b.classList.toggle('sel',b===t));S.sel=+t.dataset.i;return}return check(+t.dataset.i)}
+  if(t.id==='f3-check')return check();
+  if(t.id==='f3-next')return next();
+  if(t.id==='f3-hintBtn'){$('#f3-hint').hidden=false;t.disabled=true;return}
+  if(t.dataset.sec)return section(t.dataset.sec);
+  if(t.dataset.exam)return intro('exam',t.dataset.exam);
+  if(t.dataset.go){const g=t.dataset.go;if(g==='practice'||g==='test'){ss(S.sec).read=true;save();return start(g,S.sec)}return start('exam',S.exam)}
+  const a=t.dataset.act;
+  if(a==='back')return section(S.sec);
+  if(a==='warm')return start('warm');
+  if(a==='practice'){ss(S.sec).read=true;save();return intro('practice',S.sec)}
+  if(a==='test'){ss(S.sec).read=true;save();return intro('test',S.sec)}
+  if(a==='quit'){if(S.log.length===0||confirm('Leave this round? Answers so far are kept in your progress.')){return S.sec?section(S.sec):home(S.mode==='exam'?'exams':'today')}return}
+  if(a==='again')return S.mode==='practice'||S.mode==='test'?intro(S.mode,S.sec):S.mode==='exam'?intro('exam',S.arg):start('warm');
+});
+document.addEventListener('keydown',ev=>{
+  if(root.hidden||ev.key!=='Enter'||S.view!=='quiz'||!(root.contains(ev.target)||ev.target===document.body))return;
+  if(ev.target.classList&&ev.target.classList.contains('num')&&!S.answered){ev.preventDefault();
+    const boxes=[...root.querySelectorAll('.num')],i=boxes.indexOf(ev.target),nxt=boxes.slice(i+1).find(b=>!b.value);
+    if(nxt&&ev.target.value)nxt.focus();else check();return}
+  if(S.answered&&ev.target.id!=='f3-next'){ev.preventDefault();next()}
+});
+
+window.FRAC3={
   get:()=>M,
   apply:d=>{M=Object.assign({sec:{},ex:{},rev:[],xp:0,days:[],badges:{},retired:0},d);persist();if(S.view==='home')home();syncQuest()},
   hasData:()=>M.xp>0||Object.keys(M.sec).length>0,
@@ -8482,6 +9271,7 @@ window.VOICE_CH=channel('progress/voice', ()=>window.VOICE.get(), d=>window.VOIC
 window.MATH_CH=channel('progress/math', ()=>window.MATH.get(), d=>window.MATH.apply(d), ()=>window.MATH.hasData());
 window.FRAC_CH=channel('progress/fractions', ()=>window.FRAC.get(), d=>window.FRAC.apply(d), ()=>window.FRAC.hasData());
 window.FRAC2_CH=channel('progress/fractions32', ()=>window.FRAC2.get(), d=>window.FRAC2.apply(d), ()=>window.FRAC2.hasData());
+window.FRAC3_CH=channel('progress/fracnew', ()=>window.FRAC3.get(), d=>window.FRAC3.apply(d), ()=>window.FRAC3.hasData());
 window.MUS_CH=channel('progress/music', ()=>window.MUS.get(), d=>window.MUS.apply(d), ()=>window.MUS.hasData());
 (async()=>{
   const db = window.FB_DB || null;
@@ -8489,7 +9279,7 @@ window.MUS_CH=channel('progress/music', ()=>window.MUS.get(), d=>window.MUS.appl
   SYNC.db=db; setSync('online');
   document.querySelectorAll('.local-only').forEach(el=>el.hidden=true);
   $('#questFoot').textContent='Progress saves online automatically and follows you to any device. Classroom links open with the account that\'s signed in to Google.';
-  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await MUS_CH.attach();
+  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await FRAC3_CH.attach(); await MUS_CH.attach();
 })();
 if(location.hash==='#french') showScreen('french');
 if(location.hash==='#frenchb') showScreen('frenchb');
@@ -8499,6 +9289,7 @@ if(location.hash==='#voice') showScreen('voice');
 if(location.hash==='#math') showScreen('math');
 if(location.hash==='#fractions') showScreen('fractions');
 if(location.hash==='#fractions32') showScreen('fractions32');
+if(location.hash==='#fracnew') showScreen('fracnew');
 if(location.hash==='#music') showScreen('music');
 if(location.hash==='#monster') showScreen('monster');
 if(location.hash.startsWith('#papa-')) showScreen(location.hash.slice(1));
