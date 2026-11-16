@@ -982,6 +982,29 @@ html[data-skin="night"] #rootsApp{--rt-accent-ink:#0B1530}
 .gate-card .btn{justify-content:center;padding:10px 14px}
 .gate-msg{font-size:13.5px;color:var(--muted);min-height:1.2em}
 .gate-msg.err{color:var(--danger)}
+/* ---------- Scratch pad (all trainers): Apple Pencil / finger / mouse rough work ---------- */
+.sp-fab{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:70;appearance:none;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:15px;padding:12px 16px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:flex;align-items:center;gap:6px}
+.sp-fab[hidden]{display:none}
+.sp-panel{position:fixed;z-index:80;background:var(--surface);border:1.5px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden}
+.sp-panel[hidden]{display:none}
+.sp-panel.side{top:0;right:0;bottom:0;width:min(46vw,620px);border-radius:16px 0 0 16px}
+.sp-panel.bottom{left:0;right:0;bottom:0;height:48vh;border-radius:16px 16px 0 0}
+.sp-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:8px 10px;border-bottom:1.5px solid var(--line);background:var(--surface-2)}
+.sp-bar b{font-family:var(--display);font-size:14px;margin-right:auto;white-space:nowrap}
+.sp-tool{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;min-width:36px;height:38px;padding:0 8px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.sp-tool[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.sp-tool:disabled{opacity:.4;cursor:default}
+.sp-dot{width:18px;height:18px;border-radius:50%;display:inline-block}
+.sp-area{position:relative;flex:1;min-height:0;background-color:#FFFFFF;background-image:linear-gradient(#DCE4F2 1px,transparent 1px),linear-gradient(90deg,#DCE4F2 1px,transparent 1px);background-size:24px 24px}
+.sp-area canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.sp-note{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#1E2332;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
+.sp-note.show{opacity:.92}
+.sp-hint{position:absolute;inset:auto 0 50% 0;text-align:center;color:#9AA6BF;font-size:14px;pointer-events:none}
+body.sp-side{padding-right:min(46vw,620px)}
+body.sp-bottom{padding-bottom:48vh}
+body.sp-bottom .dock,body.sp-bottom .qcard [id$="-actions"]{position:static!important}
+@media print{.sp-fab,.sp-panel{display:none!important}}
+
 
 /* ================= BOOK NOTES: MONSTER (scoped; follows the Quest Log theme) ================= */
 #bookApp{--bk-accent:var(--s-lang,#5145CD);--bk-soft:color-mix(in srgb,var(--bk-accent) 10%,var(--surface));background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);margin-inline:-16px;padding:6px 16px 56px;min-height:100vh}
@@ -9209,6 +9232,85 @@ home();
     const a=e.target.closest('.bk-nav a'); if(a){ e.preventDefault(); const t=root.querySelector(a.getAttribute('href')); if(t){ const d=t.querySelector('details'); t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); } }
   });
 })();
+/* ================= SCRATCH PAD (all trainers) =================
+   A squared-paper pad for rough work with Apple Pencil, finger or mouse. It sits beside the
+   question on wide screens and along the bottom on phones. Once a pencil is used, finger
+   touches are ignored (palm rejection). A new question starts a fresh page; ↶ brings the
+   last page back. Strokes are kept as points so the drawing survives resizing. */
+(function(){
+const TRAINERS=['trainerApp','frbApp','frcApp','rootsApp','voiceApp','mathApp','fracApp','frac2App','frac3App','musApp'];
+const COLORS=[['#1E2332','Black'],['#2447C7','Blue'],['#D6452A','Red']];
+const fab=document.createElement('button');fab.type='button';fab.className='sp-fab';fab.hidden=true;fab.innerHTML='✏️ <span>Scratch pad</span>';fab.setAttribute('aria-label','Open the scratch pad');
+const panel=document.createElement('aside');panel.className='sp-panel';panel.hidden=true;panel.setAttribute('aria-label','Scratch pad');
+panel.innerHTML=`<div class="sp-bar"><b>✏️ Scratch pad</b>
+  <button type="button" class="sp-tool" data-sp="pen" aria-pressed="true" title="Pen">✏️</button>
+  ${COLORS.map((c,i)=>`<button type="button" class="sp-tool" data-sp="color" data-c="${c[0]}" aria-pressed="${i===0}" title="${c[1]}" aria-label="${c[1]} ink"><span class="sp-dot" style="background:${c[0]}"></span></button>`).join('')}
+  <button type="button" class="sp-tool" data-sp="eraser" aria-pressed="false" title="Eraser">🧽</button>
+  <button type="button" class="sp-tool" data-sp="undo" title="Undo">↶</button>
+  <button type="button" class="sp-tool" data-sp="clear" title="Clear the page">🗑</button>
+  <button type="button" class="sp-tool" data-sp="finger" aria-pressed="false" title="Draw with finger too (off once a pencil is used)">✋</button>
+  <button type="button" class="sp-tool" data-sp="close" title="Close" aria-label="Close the scratch pad">✕</button></div>
+  <div class="sp-area"><canvas></canvas><div class="sp-hint">Work it out here with your pencil or finger</div><div class="sp-note"></div></div>`;
+document.body.append(fab,panel);
+const area=panel.querySelector('.sp-area'),cv=panel.querySelector('canvas'),ctx=cv.getContext('2d'),note=panel.querySelector('.sp-note'),hint=panel.querySelector('.sp-hint');
+const btn=k=>panel.querySelector(`[data-sp="${k}"]`);
+let strokes=[],prevPage=null,cur=null,tool='pen',color=COLORS[0][0],pencilSeen=false,fingerOK=true,open=false,active=null,sig='';
+const wide=()=>innerWidth>=700;
+
+/* ---------- drawing ---------- */
+function widthOf(s,p){if(s.eraser)return 22;return s.pen?1.2+p*3.2:2.4}
+function drawSeg(s,a,b){ctx.globalCompositeOperation=s.eraser?'destination-out':'source-over';ctx.strokeStyle=s.color;ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.lineWidth=widthOf(s,(a[2]+b[2])/2);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function drawStroke(s){const p=s.pts;if(p.length===1){drawSeg(s,p[0],[p[0][0]+.01,p[0][1],p[0][2]]);return}for(let i=1;i<p.length;i++)drawSeg(s,p[i-1],p[i])}
+function redraw(){const r=area.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*dpr));cv.height=Math.max(1,Math.round(r.height*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);strokes.forEach(drawStroke);sync()}
+function sync(){hint.hidden=strokes.length>0;btn('undo').disabled=!strokes.length&&!prevPage;btn('clear').disabled=!strokes.length;
+  btn('finger').setAttribute('aria-pressed',String(fingerOK));btn('pen').setAttribute('aria-pressed',String(tool==='pen'));btn('eraser').setAttribute('aria-pressed',String(tool==='eraser'))}
+const pt=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,e.pressure>0?e.pressure:.5]};
+cv.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='pen'&&!pencilSeen){pencilSeen=true;fingerOK=false;sync();flash('Pencil found: finger and palm touches are now ignored (✋ to allow)')}
+  if(e.pointerType==='touch'&&!fingerOK)return;
+  if(cur)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  cur={id:e.pointerId,color,eraser:tool==='eraser',pen:e.pointerType==='pen',pts:[pt(e)]};strokes.push(cur);drawStroke(cur);hint.hidden=true});
+cv.addEventListener('pointermove',e=>{if(!cur||e.pointerId!==cur.id)return;e.preventDefault();
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const c of (evs.length?evs:[e])){const q=pt(c),last=cur.pts[cur.pts.length-1];if(Math.abs(q[0]-last[0])+Math.abs(q[1]-last[1])<.6)continue;cur.pts.push(q);drawSeg(cur,last,q)}});
+const end=e=>{if(!cur||e.pointerId!==cur.id)return;cur=null;sync()};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+['touchstart','touchmove','gesturestart'].forEach(t=>cv.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+new ResizeObserver(()=>{if(open)redraw()}).observe(area);
+
+/* ---------- toolbar ---------- */
+let nt;function flash(m){note.textContent=m;note.classList.add('show');clearTimeout(nt);nt=setTimeout(()=>note.classList.remove('show'),2600)}
+panel.querySelector('.sp-bar').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const k=b.dataset.sp;
+  if(k==='pen'||k==='color'){tool='pen';if(k==='color'){color=b.dataset.c;panel.querySelectorAll('[data-sp="color"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}}
+  if(k==='eraser')tool='eraser';
+  if(k==='undo'){if(strokes.length)strokes.pop();else if(prevPage){strokes=prevPage;prevPage=null;flash('Last page brought back')}redraw()}
+  if(k==='clear'&&strokes.length){prevPage=strokes;strokes=[];redraw();flash('Page cleared (↶ to undo)')}
+  if(k==='finger'){fingerOK=!fingerOK;flash(fingerOK?'Finger drawing on':'Finger drawing off: pencil only')}
+  if(k==='close')show(false);
+  sync()});
+
+/* ---------- open / close, and which screen it belongs to ---------- */
+function layout(){document.body.classList.toggle('sp-side',open&&wide());document.body.classList.toggle('sp-bottom',open&&!wide());panel.classList.toggle('side',wide());panel.classList.toggle('bottom',!wide())}
+function show(v){open=v&&!!active;panel.hidden=!open;fab.hidden=open||!active;layout();if(open)requestAnimationFrame(redraw)}
+fab.addEventListener('click',()=>show(true));
+addEventListener('resize',()=>{if(open)layout()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)show(false)});
+/* a new question → a fresh page (the old one stays one ↶ away) */
+/* the question's text plus its "3 of 10" counter (not the timer or score, which change on their own) */
+function signature(){if(!active)return '';const q=active.querySelector('.prompt,.vt-sent,.vt-q');const pr=active.querySelector('.prog')||active.querySelector('.qbar,.mono');
+  const n=((pr?pr.textContent:'').match(/\d+\s+of\s+\d+/)||[''])[0];return n+'|'+(q?q.textContent.trim():'')}
+let pending=false;
+function check(){pending=false;const s=signature();if(s===sig)return;const was=sig;sig=s;if(was&&strokes.length){prevPage=strokes;strokes=[];if(open){redraw();flash('New question: fresh page (↶ for the last one)')}}}
+const mo=new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(check)}});
+function pickActive(){const el=TRAINERS.map(id=>document.getElementById(id)).find(x=>x&&!x.hidden)||null;
+  if(el===active)return;mo.disconnect();active=el;sig='';if(active){mo.observe(active,{childList:true,subtree:true,characterData:true});sig=signature()}else{strokes=[];prevPage=null}show(open)}
+const watch=new MutationObserver(pickActive);
+TRAINERS.forEach(id=>{const el=document.getElementById(id);if(el)watch.observe(el,{attributes:true,attributeFilter:['hidden']})});
+pickActive();
+window.SCRATCH={open:()=>show(true),close:()=>show(false),strokes:()=>strokes.length};
+})();
+
 </script>
 <script type="text/plain" id="appJs2">
 
