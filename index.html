@@ -2616,6 +2616,100 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
 @media (max-width:480px){#voiceApp{font-size:16px}#voiceApp .qcard{padding:16px}#voiceApp .vt-sent{font-size:1.18rem}}
 @media (prefers-reduced-motion:no-preference){#voiceApp .fb{animation:vtRise .25s ease-out}@keyframes vtRise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}}
 
+/* ================= Plot Measurements (#plots) ================= */
+#plotApp .pl-wrap{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+#plotApp .pl-back{font-weight:600;text-decoration:none;justify-self:start}
+#plotApp .pl-hero h1{font-size:clamp(28px,4.4vw,40px);font-weight:800;letter-spacing:-.02em}
+#plotApp .pl-hero h1 span{color:var(--accent)}
+#plotApp .pl-hero p{margin:6px 0 0;color:var(--muted);max-width:66ch}
+#plotApp .pl-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+#plotApp .pl-head{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:12px}
+#plotApp h2{font-size:20px}
+#plotApp .pl-h3{font-size:15px;margin:16px 0 4px}
+#plotApp .pl-cap{font-size:12.5px;color:var(--muted);margin:10px 0 0;max-width:72ch}
+#plotApp .pl-dim{color:var(--muted);font-size:13px}
+#plotApp .btn.del{color:var(--danger)}
+/* settings */
+#plotApp .pl-set{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+#plotApp .pl-set .pl-cap{flex-basis:100%;margin:0}
+#plotApp .pl-rate{display:flex;align-items:center;gap:8px}
+#plotApp .pl-rate .pl-in{width:150px}
+#plotApp .pl-seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);vertical-align:middle}
+#plotApp .pl-seg button{border:0;background:transparent;padding:7px 12px;font-weight:600;font-size:13.5px;color:var(--muted)}
+#plotApp .pl-seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+/* map */
+#plotApp .pl-map{display:grid;grid-template-columns:1.1fr 1.15fr .45fr 1fr 1.3fr;grid-auto-rows:46px;gap:4px;max-width:600px}
+#plotApp .pl-cell{border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:13px;line-height:1.15;padding:2px 4px;min-width:0;opacity:.7}
+#plotApp button.pl-cell{opacity:1;background:var(--surface);color:var(--ink);border:2px solid var(--accent);font-size:15px}
+#plotApp button.pl-cell b,#plotApp button.pl-cell small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#plotApp button.pl-cell small{font-size:11px;font-weight:600;color:var(--muted)}
+#plotApp .s-done{background:var(--good-soft)!important;border-color:var(--good)!important}
+#plotApp .s-calc{background:var(--gold-soft)!important;border-color:var(--gold)!important}
+#plotApp .s-need,#plotApp .s-error{background:var(--danger-soft)!important;border-color:var(--danger)!important}
+#plotApp .pl-cell.sel{outline:3px solid var(--ink);outline-offset:1px}
+#plotApp .pl-blk{background:repeating-linear-gradient(45deg,var(--surface-2) 0 6px,var(--line) 6px 9px)}
+#plotApp .pl-legend{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+#plotApp .pl-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid}
+/* editor */
+#plotApp .pl-ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media (max-width:780px){#plotApp .pl-ed{grid-template-columns:1fr}}
+#plotApp .pl-form{display:grid;gap:9px;min-width:0}
+#plotApp .pl-row{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 74px;gap:7px;align-items:center}
+#plotApp .pl-k{font-family:var(--display);font-weight:800;font-size:19px;color:var(--accent);line-height:1}
+#plotApp .pl-k small{display:block;font:600 10px var(--body);color:var(--muted);margin-top:2px}
+#plotApp .pl-in{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 9px;min-width:0}
+#plotApp .pl-in:focus-within{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+#plotApp .pl-in.bad{border-color:var(--danger);background:var(--danger-soft)}
+#plotApp .pl-in input,#plotApp .pl-in select{border:0;background:transparent;font:16px var(--mono);color:var(--ink);width:100%;min-width:0;padding:9px 0;outline:none}
+#plotApp .pl-in select{font-family:var(--body);font-weight:600}
+#plotApp .pl-in span{color:var(--muted);font-size:13px;flex:none}
+#plotApp .pl-in input::placeholder{color:var(--muted);opacity:.75;font-style:italic}
+#plotApp .pl-tag{font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 7px;justify-self:start;white-space:nowrap;color:var(--ink)}
+#plotApp .pl-tag:empty{display:none}
+#plotApp .pl-tag.in{background:var(--good-soft)}
+#plotApp .pl-tag.same{background:var(--surface-2);color:var(--muted)}
+#plotApp .pl-tag.calc{background:var(--gold-soft)}
+#plotApp .pl-sep{border:0;border-top:1px dashed var(--line);margin:6px 0;width:100%}
+#plotApp .pl-solve{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+#plotApp .pl-lbl{display:grid;gap:5px}
+#plotApp .pl-txt{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:9px 10px;font:16px var(--body);color:var(--ink);width:100%}
+#plotApp textarea.pl-txt{min-height:60px;resize:vertical}
+/* result */
+#plotApp #plRes{min-width:0}
+#plotApp .pl-area{display:flex;gap:6px 24px;align-items:baseline;flex-wrap:wrap}
+#plotApp .pl-big{font-family:var(--display);font-size:42px;font-weight:800;line-height:1;color:var(--accent)}
+#plotApp .pl-mid{font-family:var(--display);font-size:24px;font-weight:800}
+#plotApp .pl-area span{color:var(--muted);font-weight:600}
+#plotApp .pl-note{border-radius:10px;padding:8px 12px;font-size:13.5px;margin:10px 0 0;background:var(--surface-2)}
+#plotApp .pl-note.good{background:var(--good-soft)}
+#plotApp .pl-note.warn{background:var(--gold-soft)}
+#plotApp .pl-note.bad{background:var(--danger-soft)}
+#plotApp .pl-tbl{border-collapse:collapse;width:100%;font-size:14px}
+#plotApp .pl-tbl th{text-align:left;padding:6px 10px 6px 0;font-family:var(--display);white-space:nowrap;vertical-align:top}
+#plotApp .pl-tbl td{padding:6px 10px 6px 0;border-top:1px solid var(--line);vertical-align:top}
+#plotApp .pl-tbl th{border-top:1px solid var(--line)}
+#plotApp .pl-tbl tr:first-child th,#plotApp .pl-tbl tr:first-child td{border-top:0}
+#plotApp .pl-tbl td.mono{font-size:15px;font-weight:700;white-space:nowrap}
+#plotApp .pl-svg{display:block;width:100%;max-width:440px;margin:12px auto 6px;overflow:visible}
+#plotApp .pl-svg .shape{fill:var(--accent-soft);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#plotApp .pl-svg .dg{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 4}
+#plotApp .pl-svg text{font:12px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
+#plotApp .pl-svg .k{font:800 13px var(--display);fill:var(--accent)}
+#plotApp .pl-svg .ang{font-size:10px;fill:var(--muted)}
+#plotApp .pl-svg .dl{font-size:11px;fill:var(--accent)}
+#plotApp .pl-svg circle{fill:var(--ink)}
+#plotApp .pl-guide ul{margin:8px 0 0;padding-left:18px}
+/* summary */
+#plotApp .pl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#plotApp .pl-sum{border-collapse:collapse;width:100%;font-size:13.5px;min-width:600px}
+#plotApp .pl-sum th,#plotApp .pl-sum td{padding:8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#plotApp .pl-sum th:first-child{text-align:left}
+#plotApp .pl-sum thead th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#plotApp .pl-sum tbody tr{cursor:pointer}
+#plotApp .pl-sum tbody tr:hover,#plotApp .pl-sum tbody tr.sel{background:var(--surface-2)}
+#plotApp .pl-sum td.calc{font-style:italic;color:var(--muted)}
+#plotApp .pl-sum tfoot th,#plotApp .pl-sum tfoot td{border-bottom:0;font-weight:700}
+@media (max-width:520px){#plotApp .pl-card{padding:14px}#plotApp .pl-row{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 64px;gap:6px}#plotApp .pl-big{font-size:36px}}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2681,6 +2775,7 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
         </div></span>
       <span class="menu-wrap"><button class="btn" id="moreBtn" type="button" data-menu="moreMenu" aria-haspopup="menu" aria-expanded="false" aria-label="More" title="More">⋯</button>
         <div class="theme-menu" id="moreMenu" role="menu" hidden>
+          <a class="theme-opt" role="menuitem" href="#plots"><span class="pi">📐</span><span>Plot measurements<small>Delhi plots · sides, area, gaz</small></span></a>
           <button class="theme-opt" id="deletedBtn" type="button" hidden>Deleted (0)</button>
           <button class="theme-opt parent-only" id="applyBtn" type="button" hidden>Apply update</button>
           <button class="theme-opt" id="signOutBtn" type="button">Sign out</button>
@@ -3076,6 +3171,10 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
 
 <div id="climApp" hidden>
 <div class="fr-wrap"><main id="cw-app"></main></div>
+</div>
+
+<div id="plotApp" hidden>
+<div class="pl-wrap" id="pl-app"></div>
 </div>
 
 <div id="frac3App" hidden>
@@ -4161,7 +4260,7 @@ window.QL={
 
 /* ---------- Screens: Quest Log <-> French Trainer ---------- */
 function showScreen(name){
-  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#frac3App').hidden=name!=='fracnew'; $('#climApp').hidden=name!=='climate'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#reviewApp').hidden=!name.startsWith('papa-');
+  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#frac3App').hidden=name!=='fracnew'; $('#climApp').hidden=name!=='climate'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#plotApp').hidden=name!=='plots'; $('#reviewApp').hidden=!name.startsWith('papa-');
   if(modal.open) modal.close();
   if(name==='quest') renderAll();
   if(name.startsWith('papa-')) renderReview(name.slice(5));
@@ -4175,10 +4274,11 @@ function showScreen(name){
   if(name==='fracnew' && window.FRAC3) FRAC3.show();
   if(name==='climate' && window.CLIM) CLIM.show();
   if(name==='music' && window.MUS) MUS.show();
+  if(name==='plots' && window.PLOTCALC) PLOTCALC.show();
   window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#fracnew"],a[href="#climate"],a[href="#music"],a[href="#monster"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
+  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#fracnew"],a[href="#climate"],a[href="#music"],a[href="#monster"],a[href="#plots"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
   e.preventDefault(); showScreen(a.getAttribute('href').slice(1));
 });
 
@@ -10101,6 +10201,299 @@ pickActive();
 window.SCRATCH={open:()=>show(true),close:()=>show(false),strokes:()=>strokes.length};
 })();
 
+/* ================= PLOT MEASUREMENTS (Delhi plots, gaz) =================
+   A calculator and record for the plot measurements. Sides go in as feet + inches, going round
+   the plot in order A, B, C, D. Leave a side blank and it is worked out: from its opposite side,
+   or from a target area. Two ways to turn sides into area:
+     Patwari  = average width × average length (the usual Delhi shortcut)
+     Exact    = the true area when the plot is laid out as squarely as its sides allow
+                (the most area those four sides can hold; equals Patwari for a true rectangle)
+   A measured diagonal always wins: it fixes the shape, so the area is exact.
+   Saved to progress/plots, so the numbers follow the parent to any device. */
+(function(){
+const root=document.getElementById('pl-app'); if(!root) return;
+const KEY='ql-plots', SEL_KEY='ql-plots-sel', DEF_RATE=8.91359, SQIN=144;
+const LIST=[{id:'p5',n:'5'},{id:'p8',n:'8'},{id:'p9',n:'9'},{id:'p10',n:'10'},{id:'p12',n:'12'},{id:'p13a',n:'13',sub:'upper'},{id:'p13b',n:'13',sub:'lower'}];
+/* the sketch: columns D–H, rows 6 → 13 (not to scale) */
+const MAP=[{n:'6',c:'1/4',r:'1'},{id:'p5',c:'4/6',r:'1'},
+  {n:'7',c:'1/3',r:'2'},{id:'p8',c:'1/3',r:'3'},{id:'p9',c:'1/3',r:'4'},{id:'p10',c:'1/3',r:'5'},
+  {n:'11',c:'1/2',r:'6/9'},{id:'p12',c:'2/3',r:'6'},{id:'p13a',c:'2/3',r:'7'},{id:'p13b',c:'2/3',r:'8'},
+  {n:'4',c:'5/6',r:'2'},{n:'3',c:'5/6',r:'3'},{n:'2',c:'5/6',r:'4'},{n:'1',c:'5/6',r:'5'},{blk:1,c:'5/6',r:'6/9'}];
+const SIDES=['A','B','C','D'], OPP={A:'C',B:'D',C:'A',D:'B'};
+const HINT={A:'width',B:'length',C:'width',D:'length'};
+const CORNER=['D–A','A–B','B–C','C–D'];
+
+let S=fresh(), sel=LIST[0].id;
+function fresh(){return {rate:DEF_RATE,method:'patwari',plots:{}}}
+function norm(d){const o=Object.assign(fresh(),d||{});o.plots=(o.plots&&typeof o.plots==='object')?o.plots:{};o.rate=+o.rate>0?+o.rate:DEF_RATE;if(o.method!=='exact')o.method='patwari';return o}
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=norm(j)}catch(e){}
+try{const v=localStorage.getItem(SEL_KEY);if(LIST.some(x=>x.id===v))sel=v}catch(e){}
+const get=id=>S.plots[id]||{};
+const P=id=>S.plots[id]||(S.plots[id]={});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.PLOT_CH)window.PLOT_CH.push()}
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const item=id=>LIST.find(x=>x.id===id);
+const code=it=>it.n+(it.sub?(it.sub==='upper'?'a':'b'):'');
+const name=it=>{const l=(get(it.id).label||'').trim();return l?(/^\d+[a-z]?$/i.test(l)?'Plot '+l:l):'Plot '+code(it)+(it.sub?' ('+it.sub+')':'')};
+const short=it=>(get(it.id).label||'').trim()||code(it);
+
+/* ---------- numbers ---------- */
+// "12", "10.5", "10 1/2", "1/2" → number; blank → null; anything else → NaN
+function num(v){v=String(v==null?'':v).trim().replace(/,/g,'');if(!v)return null;let t=0;
+  for(const p of v.split(/\s+/)){let m;
+    if(/^(\d+\.?\d*|\.\d+)$/.test(p))t+=parseFloat(p);
+    else if((m=p.match(/^(\d+)\/(\d+)$/))&&+m[2])t+=m[1]/m[2];
+    else return NaN}
+  return t}
+const FR=['','⅛','¼','⅜','½','⅝','¾','⅞'];
+function fi(x){if(!(x>0))return '—';let e=Math.round(x*8);const ft=Math.floor(e/96);e-=ft*96;return (ft?ft+'′ ':'')+Math.floor(e/8)+FR[e%8]+'″'}
+const n2=x=>isFinite(x)?x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}):'—';
+const sqft=a=>a/SQIN, gz=a=>a/SQIN/S.rate, gz9=a=>a/SQIN/9;
+
+/* ---------- geometry (all lengths in inches, areas in square inches) ---------- */
+const heron=(a,b,c)=>{const q=(a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c);return q>0?Math.sqrt(q)/4:NaN};
+const closes=s=>{const t=s.A+s.B+s.C+s.D;return SIDES.every(k=>s[k]>0&&s[k]<t-s[k])};
+const maxArea=s=>{if(!closes(s))return NaN;const h=(s.A+s.B+s.C+s.D)/2;return Math.sqrt((h-s.A)*(h-s.B)*(h-s.C)*(h-s.D))}; // Brahmagupta
+const patArea=s=>(s.A+s.C)/2*((s.B+s.D)/2);
+// diagonal from the D–A corner to the B–C corner for the squarest (cyclic) layout
+const sqDiag=s=>Math.sqrt((s.A*s.C+s.B*s.D)*(s.A*s.D+s.B*s.C)/(s.A*s.B+s.C*s.D));
+// corners P1=D–A, P2=A–B, P3=B–C, P4=C–D with diagonal P1–P3 = p; turned so side A stands upright on the left
+function corners(s,p){
+  const x2=(s.A*s.A-s.B*s.B+p*p)/(2*p), y2=Math.sqrt(Math.max(0,s.A*s.A-x2*x2));
+  const x4=(s.D*s.D-s.C*s.C+p*p)/(2*p), y4=-Math.sqrt(Math.max(0,s.D*s.D-x4*x4));
+  const t=Math.PI/2-Math.atan2(y2,x2), c=Math.cos(t), n=Math.sin(t);
+  let pts=[[0,0],[x2,y2],[p,0],[x4,y4]].map(([x,y])=>[x*c-y*n,x*n+y*c]);
+  if(pts[2][0]<0)pts=pts.map(([x,y])=>[-x,y]);
+  return pts}
+function angles(pts){return pts.map((q,i)=>{const a=pts[(i+3)%4],b=pts[(i+1)%4],u=[a[0]-q[0],a[1]-q[1]],v=[b[0]-q[0],b[1]-q[1]];
+  return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1])/(Math.hypot(u[0],u[1])*Math.hypot(v[0],v[1])))))*180/Math.PI})}
+// smallest x in (0, hi) with f(x) ≥ T (f rises from 0 first), found by scanning then halving
+function numSolve(f,T,hi){const N=4000;let lo=0;
+  for(let i=1;i<=N;i++){const x=hi*i/N;
+    if(f(x)>=T){let a=lo,b=x;for(let j=0;j<60;j++){const m=(a+b)/2;if(f(m)>=T)b=m;else a=m}return b}
+    lo=x}
+  return NaN}
+
+/* ---------- the solver ---------- */
+function solve(p){
+  const r={tag:{},msgs:[],status:'empty'};
+  const ent={};SIDES.forEach(k=>ent[k]=p[k]>0?p[k]:null);
+  const n=SIDES.filter(k=>ent[k]!=null).length;
+  const T=p.tArea>0?p.tArea*(p.tUnit==='sqft'?SQIN:S.rate*SQIN):null;
+  const d=p.diag>0?p.diag:null;
+  r.T=T;
+  if(!n&&!T&&!d)return r;
+  const need=m=>{r.status='need';r.msgs.push(m);return r};
+  const fail=m=>{r.status='error';r.msgs.push(m);return r};
+  const s={};SIDES.forEach(k=>{if(ent[k]!=null){s[k]=ent[k];r.tag[k]='in'}});
+  const copy=ks=>ks.forEach(k=>{if(s[k]==null&&ent[OPP[k]]!=null){s[k]=ent[OPP[k]];r.tag[k]='same'}});
+  let useDiag=!!d;
+  if(T&&n<4){
+    if(!n)return need('Add at least one side to go with the target area.');
+    const W=['A','C'],L=['B','D'],cnt=ks=>ks.filter(k=>ent[k]!=null).length;
+    // the pair to work out: the one that isn't complete; if both are partly known, the one you picked
+    const Sv=cnt(W)===2?L:cnt(L)===2?W:!cnt(W)?W:!cnt(L)?L:(p.solve==='wid'?W:L);
+    const O=Sv===W?L:W;
+    copy(O);
+    const known=Sv.find(k=>ent[k]!=null), blanks=Sv.filter(k=>ent[k]==null);
+    const a=s[O[0]],c=s[O[1]];
+    const withX=x=>{const t=Object.assign({},s);blanks.forEach(k=>t[k]=x);return t};
+    let x;
+    if(S.method==='patwari'){const avg=T/((a+c)/2);x=known?2*avg-s[known]:avg}
+    else if(!known){const h=2*T/(a+c);x=Math.sqrt(h*h+((a-c)/2)**2)} // isosceles trapezoid on bases a, c
+    else x=numSolve(t=>maxArea(withX(t)),T,a+c+s[known]);
+    if(!(x>0))return fail('The target area doesn’t fit the sides entered: it’s too small, or bigger than these sides can hold. Check the target and the sides.');
+    blanks.forEach(k=>{s[k]=x;r.tag[k]='calc'});
+    r.solved=Sv===W?'widths':'lengths';
+    if(d){useDiag=false;r.msgs.push('The diagonal isn’t used while sides are worked out from the target area. Clear the target to use it.')}
+  } else if(n<4){
+    copy(SIDES);
+    if(SIDES.some(k=>s[k]==null))return need('Enter at least one width (A or C) and one length (B or D), or add a target area.');
+  }
+  if(!closes(s))return fail('These four sides can’t join up into a plot: every side must be shorter than the other three added together. Check the measurements.');
+  r.s=s;r.pat=patArea(s);r.max=maxArea(s);
+  if(useDiag){
+    const e=heron(s.A,s.B,d)+heron(s.C,s.D,d);
+    if(!(e>0))return fail('The diagonal doesn’t fit these sides. A + B and C + D must each be longer than the diagonal, and the diagonal longer than the gap between A and B (and between C and D).');
+    r.exact=e;r.diag=d;r.diagSrc='in';
+  } else {r.diag=sqDiag(s);r.diagSrc='sq'}
+  r.pts=corners(s,r.diag);r.ang=angles(r.pts);
+  r.diag2=Math.hypot(r.pts[1][0]-r.pts[3][0],r.pts[1][1]-r.pts[3][1]);
+  r.area=useDiag?r.exact:S.method==='exact'?r.max:r.pat;
+  r.how=useDiag?'Exact, using the measured diagonal':S.method==='exact'?'Exact geometry (squarest layout)':'Patwari (average width × average length)';
+  r.status=(n===4&&!r.solved)?'done':'calc';
+  return r}
+
+/* ---------- drawing ---------- */
+function svg(pts,lab,ang){
+  const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const w=(maxX-minX)||1,h=(maxY-minY)||1,k=Math.min(230/w,170/h),VW=360,padY=30,VH=Math.round(h*k+padY*2),ox=(VW-w*k)/2;
+  const Q=pts.map(q=>[ox+(q[0]-minX)*k,padY+(maxY-q[1])*k]);
+  const cx=Q.reduce((a,q)=>a+q[0],0)/4,cy=Q.reduce((a,q)=>a+q[1],0)/4;
+  const f=v=>v.toFixed(1);
+  const side=(i,j,key)=>{const mx=(Q[i][0]+Q[j][0])/2,my=(Q[i][1]+Q[j][1])/2;let px=-(Q[j][1]-Q[i][1]),py=Q[j][0]-Q[i][0];const L=Math.hypot(px,py)||1;px/=L;py/=L;
+    if(px*(mx-cx)+py*(my-cy)<0){px=-px;py=-py}
+    const vert=Math.abs(px)>0.7,anchor=vert?(px>0?'start':'end'):'middle',dy=vert?4:(py>0?13:-5);
+    return `<text x="${f(mx+px*9)}" y="${f(my+py*9+dy)}" text-anchor="${anchor}"><tspan class="k">${key}</tspan>${lab[key]?' '+esc(lab[key]):''}</text>`};
+  let out=`<svg class="pl-svg" viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Plot shape with sides A, B, C and D"><polygon class="shape" points="${Q.map(q=>f(q[0])+','+f(q[1])).join(' ')}"/>`+
+    `<line class="dg" x1="${f(Q[0][0])}" y1="${f(Q[0][1])}" x2="${f(Q[2][0])}" y2="${f(Q[2][1])}"/>`;
+  out+=side(0,1,'A')+side(1,2,'B')+side(2,3,'C')+side(3,0,'D');
+  out+=Q.map(q=>`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="3"/>`).join('');
+  if(ang)out+=Q.map((q,i)=>{const dx=cx-q[0],dy=cy-q[1],L=Math.hypot(dx,dy)||1;return `<text class="ang" x="${f(q[0]+dx/L*24)}" y="${f(q[1]+dy/L*24+3)}" text-anchor="middle">${ang[i].toFixed(1)}°</text>`}).join('');
+  const mx=(Q[0][0]+Q[2][0])/2,my=(Q[0][1]+Q[2][1])/2;
+  out+=`<text class="dl" x="${f(mx)}" y="${f(my-5)}" text-anchor="middle">① ${esc(lab.diag||'diagonal')}</text>`;
+  return out+'</svg>'}
+
+/* ---------- page ---------- */
+function render(){
+  root.innerHTML=`<a class="pl-back" href="#quest">← Quest Log</a>
+<header class="pl-hero"><div class="label">Delhi plots · feet &amp; inches → gaz</div><h1>Plot <span>Measurements</span></h1>
+<p>Enter what you’ve measured. Leave a side blank and it’s worked out, from its opposite side or from a target area. Everything saves as you type.</p></header>
+<section class="pl-card pl-set" aria-label="Settings">
+  <label class="pl-rate"><span class="label">1 gaz =</span><span class="pl-in"><input data-set="rate" inputmode="decimal" value="${esc(S.rate)}" aria-label="Square feet in one gaz"><span>sq ft</span></span></label>
+  <div><span class="label">Area method</span> <span class="pl-seg" role="group" aria-label="Area method"><button type="button" data-pl="method" data-v="patwari" aria-pressed="${S.method==='patwari'}">Patwari</button><button type="button" data-pl="method" data-v="exact" aria-pressed="${S.method==='exact'}">Exact geometry</button></span></div>
+  <p class="pl-cap">Patwari: average width × average length, the usual Delhi way. Exact: the true area when the plot is set out as squarely as its sides allow (equal or a little less). A measured diagonal always gives the exact area. Standard rate: 9 sq ft per gaz.</p>
+</section>
+<section class="pl-card"><div class="pl-head"><h2>Pick a plot</h2><span class="pl-legend"><span><i class="s-done"></i>All sides measured</span><span><i class="s-calc"></i>Some worked out</span><span><i class="s-need"></i>Needs more</span></span></div>
+<div class="pl-map" id="plMap"></div><p class="pl-cap">From your sketch, not to scale. The number under each plot is its area in gaz. Grey plots aren’t part of this job.</p></section>
+<section class="pl-card" id="plEd"></section>
+<section class="pl-card"><div class="pl-head"><h2>All plots</h2><button type="button" class="btn small" data-pl="copy">Copy summary</button></div><div id="plSum"></div></section>`;
+  renderEditor();refresh()}
+
+function lenRow(k,label,sub){const v=get(sel)[k];const ft=v>0?Math.floor(v/12+1e-9):'';const inch=v>0?+(v-ft*12).toFixed(3):'';
+  return `<div class="pl-row"><span class="pl-k">${label}<small>${sub}</small></span>
+  <label class="pl-in"><input data-f="${k}" data-u="ft" inputmode="decimal" autocomplete="off" value="${ft}" aria-label="${label} feet"><span>ft</span></label>
+  <label class="pl-in"><input data-f="${k}" data-u="in" inputmode="decimal" autocomplete="off" value="${inch}" aria-label="${label} inches"><span>in</span></label>
+  <span class="pl-tag" id="plTag${k}"></span></div>`}
+
+function renderEditor(){
+  const it=item(sel),p=get(sel);
+  document.getElementById('plEd').innerHTML=`<div class="pl-head"><h2 id="plTitle">${esc(name(it))}</h2><button type="button" class="btn small del" data-pl="clear">Clear plot</button></div>
+<div class="pl-ed"><div class="pl-form">
+  <div class="label">Sides, going round the plot</div>
+  ${SIDES.map(k=>lenRow(k,k,HINT[k])).join('')}
+  ${lenRow('diag','Diag','optional')}
+  <p class="pl-cap" style="margin:0">The diagonal runs from the A–D corner to the B–C corner. Measure it if you can: it fixes the shape.</p>
+  <hr class="pl-sep">
+  <div class="label">Target area (to work out missing sides)</div>
+  <div class="pl-row pl-row2"><span class="pl-k">Area<small>optional</small></span>
+    <label class="pl-in"><input data-f="tArea" inputmode="decimal" autocomplete="off" value="${p.tArea>0?esc(p.tArea):''}" aria-label="Target area"></label>
+    <label class="pl-in"><select data-f="tUnit" aria-label="Target area unit"><option value="gaz"${p.tUnit!=='sqft'?' selected':''}>gaz</option><option value="sqft"${p.tUnit==='sqft'?' selected':''}>sq ft</option></select></label></div>
+  <div class="pl-solve"><span class="pl-dim">If a width and a length are both known, work out:</span>
+    <span class="pl-seg" role="group" aria-label="Sides to work out"><button type="button" data-pl="solve" data-v="len" aria-pressed="${p.solve!=='wid'}">Lengths B, D</button><button type="button" data-pl="solve" data-v="wid" aria-pressed="${p.solve==='wid'}">Widths A, C</button></span></div>
+  <hr class="pl-sep">
+  <label class="pl-lbl"><span class="label">Name on the map (optional)</span><input class="pl-txt" data-f="label" maxlength="24" value="${esc(p.label||'')}" placeholder="${esc(code(it))}"></label>
+  <label class="pl-lbl"><span class="label">Notes</span><textarea class="pl-txt" data-f="note" maxlength="600" placeholder="Who measured, landmarks, pegs…">${esc(p.note||'')}</textarea></label>
+  <p class="pl-cap" id="plUpd"></p>
+</div><div id="plRes" aria-live="polite"></div></div>`}
+
+function refresh(){renderMap();renderResult();renderSum()}
+
+function renderMap(){
+  const el=document.getElementById('plMap');if(!el)return;
+  el.innerHTML=MAP.map(m=>{const st=`grid-column:${m.c};grid-row:${m.r}`;
+    if(m.blk)return `<div class="pl-cell pl-blk" style="${st}" aria-hidden="true"></div>`;
+    if(!m.id)return `<div class="pl-cell" style="${st}" aria-hidden="true">${m.n}</div>`;
+    const it=item(m.id),r=solve(get(m.id));
+    return `<button type="button" class="pl-cell s-${r.status}${m.id===sel?' sel':''}" style="${st}" data-plot="${m.id}" aria-pressed="${m.id===sel}" aria-label="${esc(name(it))}"><b>${esc(short(it))}</b><small>${r.area>0?n2(gz(r.area)):'—'}</small></button>`}).join('')}
+
+const tagTxt=(t,k)=>t==='in'?'measured':t==='same'?'same as '+OPP[k]:t==='calc'?'worked out':'';
+function guide(){
+  const s={A:150,B:430,C:150,D:430};
+  return `<div class="pl-guide">${svg(corners(s,sqDiag(s)),{},null)}<p class="pl-dim">Go round the plot in order: <b>A</b> (a width), <b>B</b> (a length), <b>C</b> (the other width), <b>D</b> (the other length).</p>
+  <ul class="pl-dim"><li>All four sides → the area.</li><li>A width and a length only → the plot is taken as a rectangle.</li><li>A target area and one or more sides → the missing sides, ready to mark out.</li></ul></div>`}
+
+function renderResult(){
+  const box=document.getElementById('plRes');if(!box)return;
+  const p=get(sel),r=solve(p);
+  SIDES.forEach(k=>{const t=document.getElementById('plTag'+k);if(t){t.className='pl-tag '+(r.tag[k]||'');t.textContent=tagTxt(r.tag[k],k)}});
+  // worked-out values show inside the empty boxes, greyed, so they can be read off while marking out
+  const hint=(f,v)=>{const q=root.querySelectorAll(`#plEd [data-f="${f}"]`);if(q.length<2)return;
+    if(v>0){const e=Math.round(v*100)/100,ft=Math.floor(e/12+1e-9);q[0].placeholder=ft;q[1].placeholder=+(e-ft*12).toFixed(2)}else{q[0].placeholder='';q[1].placeholder=''}};
+  SIDES.forEach(k=>hint(k,r.s&&r.tag[k]!=='in'?r.s[k]:null));
+  hint('diag',!(p.diag>0)&&r.diag>0?r.diag:null);
+  const td=document.getElementById('plTagdiag');if(td){const on=p.diag>0;td.className='pl-tag '+(on?(r.diagSrc==='in'?'in':'same'):'');td.textContent=on?(r.diagSrc==='in'?'measured':'not used'):''}
+  const up=document.getElementById('plUpd');if(up)up.textContent=p.updated?'Last changed '+new Date(p.updated).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+  if(r.status==='empty'){box.innerHTML=guide();return}
+  let h='';
+  if(r.area>0){
+    h+=`<div class="pl-area"><div><b class="pl-big">${n2(gz(r.area))}</b> <span>gaz</span></div><div><b class="pl-mid">${n2(sqft(r.area))}</b> <span>sq ft</span></div></div>
+<p class="pl-dim" style="margin:6px 0 0">${esc(r.how)} · ${n2(gz9(r.area))} gaz at 9 sq ft</p>`;
+    if(r.T&&r.solved)h+=`<p class="pl-note good">The ${r.solved} are worked out to give the target of ${n2(gz(r.T))} gaz (${n2(sqft(r.T))} sq ft).</p>`;
+    else if(r.T){const df=r.area-r.T,sg=df>=0?'+':'−',ok=Math.abs(gz(df))<0.05;
+      h+=`<p class="pl-note ${ok?'good':'warn'}">Target ${n2(gz(r.T))} gaz. ${ok?'These sides match it.':`These sides give ${sg}${n2(Math.abs(gz(df)))} gaz (${sg}${n2(Math.abs(sqft(df)))} sq ft) against it.`} To work out sides from the target instead, clear the sides you want calculated.</p>`}
+    h+=`<h3 class="pl-h3">Measurements to mark out</h3><table class="pl-tbl"><tbody>`+
+      SIDES.map(k=>`<tr><th>${k}</th><td class="mono">${fi(r.s[k])}</td><td class="pl-dim">${tagTxt(r.tag[k],k)}</td></tr>`).join('')+
+      `<tr><th>Diag ①</th><td class="mono">${fi(r.diag)}</td><td class="pl-dim">A–D corner to B–C corner · ${r.diagSrc==='in'?'measured':'for the squarest layout'}</td></tr>`+
+      `<tr><th>Diag ②</th><td class="mono">${fi(r.diag2)}</td><td class="pl-dim">A–B corner to C–D corner · check</td></tr></tbody></table>`;
+    h+=svg(r.pts,{A:fi(r.s.A),B:fi(r.s.B),C:fi(r.s.C),D:fi(r.s.D),diag:fi(r.diag)},r.ang);
+    h+=`<p class="pl-dim" style="margin:0">Corners: ${CORNER.map((c,i)=>c+' '+r.ang[i].toFixed(1)+'°').join(' · ')}</p>`;
+    if(r.diagSrc==='in')h+=`<p class="pl-dim">Patwari would say ${n2(gz(r.pat))} gaz. The most these sides can hold is ${n2(gz(r.max))} gaz.</p>`;
+    else{const o=S.method==='exact'?r.pat:r.max;h+=`<p class="pl-dim">${S.method==='exact'?'Patwari':'Exact geometry'}: ${n2(gz(o))} gaz (${n2(sqft(o))} sq ft). Measure diagonal ① to pin down the real shape.</p>`}
+  }
+  h+=r.msgs.map(m=>`<p class="pl-note ${r.status==='error'?'bad':r.status==='need'?'warn':''}">${esc(m)}</p>`).join('');
+  box.innerHTML=h}
+
+function renderSum(){
+  const el=document.getElementById('plSum');if(!el)return;
+  let tot=0,cnt=0;
+  const rows=LIST.map(it=>{const p=get(it.id),r=solve(p);if(r.area>0){tot+=r.area;cnt++}
+    const cell=k=>r.s?`<td class="mono${r.tag[k]!=='in'?' calc':''}">${fi(r.s[k])}</td>`:`<td class="mono">${p[k]>0?fi(p[k]):'—'}</td>`;
+    return `<tr data-plot="${it.id}" class="${it.id===sel?'sel':''}"><th>${esc(name(it))}</th>${SIDES.map(cell).join('')}<td class="mono">${r.area>0?n2(sqft(r.area)):'—'}</td><td class="mono"><b>${r.area>0?n2(gz(r.area)):'—'}</b></td></tr>`}).join('');
+  el.innerHTML=`<div class="pl-scroll"><table class="pl-sum"><thead><tr><th>Plot</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Sq ft</th><th>Gaz</th></tr></thead><tbody>${rows}</tbody>
+<tfoot><tr><th>Total (${cnt} of ${LIST.length})</th><td colspan="4"></td><td class="mono">${n2(sqft(tot))}</td><td class="mono"><b>${n2(gz(tot))}</b></td></tr></tfoot></table></div>
+<p class="pl-cap">Italic = worked out, not measured. Gaz at ${esc(S.rate)} sq ft · ${S.method==='exact'?'exact geometry':'patwari'}, or exact where a diagonal was measured. Tap a row to open it.</p>`}
+
+function summaryText(){
+  const L=[`Plot measurements · 1 gaz = ${S.rate} sq ft · ${S.method==='exact'?'exact geometry':'patwari'}`];let tot=0;
+  LIST.forEach(it=>{const p=get(it.id),r=solve(p);
+    if(r.area>0){tot+=r.area;L.push(`${name(it)}: A ${fi(r.s.A)}, B ${fi(r.s.B)}, C ${fi(r.s.C)}, D ${fi(r.s.D)}, diagonal ${fi(r.diag)}${r.diagSrc==='in'?' (measured)':''} → ${n2(sqft(r.area))} sq ft = ${n2(gz(r.area))} gaz${r.solved?' (from target area)':''}`)}
+    else L.push(`${name(it)}: not complete yet`)});
+  L.push(`Total: ${n2(sqft(tot))} sq ft = ${n2(gz(tot))} gaz`);
+  return L.join('\n')}
+
+/* ---------- input ---------- */
+function touch(){P(sel).updated=new Date().toISOString();save();refresh()}
+function readLen(f){const q=[...root.querySelectorAll(`[data-f="${f}"]`)],a=num(q[0].value),b=num(q[1].value);
+  q[0].closest('.pl-in').classList.toggle('bad',Number.isNaN(a));q[1].closest('.pl-in').classList.toggle('bad',Number.isNaN(b));
+  if(Number.isNaN(a)||Number.isNaN(b))return undefined;
+  if(a==null&&b==null)return null;
+  const t=(a||0)*12+(b||0);return t>0?t:null}
+root.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;
+  if(t.dataset.set==='rate'){const v=num(t.value),ok=v>0;t.closest('.pl-in').classList.toggle('bad',!ok);if(ok){S.rate=v;save();refresh()}return}
+  if(!f||f==='tUnit')return;
+  const p=P(sel);
+  if(SIDES.includes(f)||f==='diag'){const v=readLen(f);if(v===undefined)return;p[f]=v}
+  else if(f==='tArea'){const v=num(t.value),bad=Number.isNaN(v);t.closest('.pl-in').classList.toggle('bad',bad);if(bad)return;p.tArea=v>0?v:null;if(!p.tUnit)p.tUnit='gaz'}
+  else if(f==='label'){p.label=t.value.slice(0,24);const h=document.getElementById('plTitle');if(h)h.textContent=name(item(sel))}
+  else if(f==='note')p.note=t.value.slice(0,600);
+  touch()});
+root.addEventListener('change',e=>{if(e.target.dataset.f==='tUnit'){P(sel).tUnit=e.target.value;touch()}});
+root.addEventListener('click',e=>{
+  const pb=e.target.closest('[data-plot]');
+  if(pb){sel=pb.dataset.plot;try{localStorage.setItem(SEL_KEY,sel)}catch(_){}renderEditor();refresh();
+    const ed=document.getElementById('plEd'),top=ed.getBoundingClientRect().top;
+    if(top<0||top>innerHeight*.5)ed.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});return}
+  const b=e.target.closest('[data-pl]');if(!b)return;const a=b.dataset.pl;
+  if(a==='method'){S.method=b.dataset.v;root.querySelectorAll('[data-pl="method"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));save();refresh()}
+  else if(a==='solve'){P(sel).solve=b.dataset.v;root.querySelectorAll('[data-pl="solve"]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));touch()}
+  else if(a==='clear'){if(confirm('Clear every measurement for '+name(item(sel))+'?')){delete S.plots[sel];save();renderEditor();refresh()}}
+  else if(a==='copy'){const txt=summaryText(),done=()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy summary',1800)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done));else fallback(txt,done)}
+});
+function fallback(txt,done){const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){prompt('Copy this summary:',txt)}ta.remove()}
+
+window.PLOTCALC={
+  get:()=>S,
+  apply(d){S=norm(d);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+    const app=document.getElementById('plotApp');if(!app||app.hidden||!document.getElementById('plEd'))return;
+    const a=document.activeElement;if(a&&root.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))refresh();else render()},
+  hasData:()=>Object.values(S.plots).some(p=>p&&Object.keys(p).some(k=>p[k]!=null&&p[k]!=='')),
+  show:()=>render(),
+  _solve:p=>solve(p), _set:(k,v)=>{S[k]=v}
+};
+})();
+
 </script>
 <script type="text/plain" id="appJs2">
 
@@ -10166,13 +10559,14 @@ window.FRAC2_CH=channel('progress/fractions32', ()=>window.FRAC2.get(), d=>windo
 window.FRAC3_CH=channel('progress/fracnew', ()=>window.FRAC3.get(), d=>window.FRAC3.apply(d), ()=>window.FRAC3.hasData());
 window.CLIM_CH=channel('progress/climate', ()=>window.CLIM.get(), d=>window.CLIM.apply(d), ()=>window.CLIM.hasData());
 window.MUS_CH=channel('progress/music', ()=>window.MUS.get(), d=>window.MUS.apply(d), ()=>window.MUS.hasData());
+window.PLOT_CH=channel('progress/plots', ()=>window.PLOTCALC.get(), d=>window.PLOTCALC.apply(d), ()=>window.PLOTCALC.hasData());
 (async()=>{
   const db = window.FB_DB || null;
   if(!db) return; // opened as a local file: keeps saving in this browser
   SYNC.db=db; setSync('online');
   document.querySelectorAll('.local-only').forEach(el=>el.hidden=true);
   $('#questFoot').textContent='Progress saves online automatically and follows you to any device. Classroom links open with the account that\'s signed in to Google.';
-  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await FRAC3_CH.attach(); await CLIM_CH.attach(); await MUS_CH.attach();
+  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await FRAC3_CH.attach(); await CLIM_CH.attach(); await MUS_CH.attach(); await PLOT_CH.attach();
 })();
 if(location.hash==='#french') showScreen('french');
 if(location.hash==='#frenchb') showScreen('frenchb');
@@ -10186,6 +10580,7 @@ if(location.hash==='#fracnew') showScreen('fracnew');
 if(location.hash==='#climate') showScreen('climate');
 if(location.hash==='#music') showScreen('music');
 if(location.hash==='#monster') showScreen('monster');
+if(location.hash==='#plots') showScreen('plots');
 if(location.hash.startsWith('#papa-')) showScreen(location.hash.slice(1));
 </script>
 
