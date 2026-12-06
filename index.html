@@ -2288,6 +2288,264 @@ html[data-skin="night"] #climApp{--fr-accent-ink:#0B1530}
 #climApp .cw-text{width:100%;min-height:130px;font:inherit;font-size:1.02rem;line-height:1.5;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);resize:vertical}
 #climApp .cw-text:focus{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft);outline:none}
 #climApp .choice.sym{font-family:var(--body);font-size:1.15rem}
+/* ================= INTEGERS TRAINER (copy of the Fractions Trainer; scoped; follows the Quest Log theme) ================= */
+#intApp{
+  --fr-accent:var(--s-math); --fr-accent-ink:#FFFFFF; --fr-soft:color-mix(in srgb,var(--s-math) 12%,var(--surface));
+  background:var(--bg); color:var(--ink); font:17px/1.55 var(--body);
+  margin-inline:-16px; padding-inline:16px; padding-block:6px 56px; min-height:100vh;
+}
+html[data-skin="night"] #intApp{--fr-accent-ink:#0B1530}
+#intApp .fr-wrap{max-width:820px;margin:0 auto}
+#intApp h1,#intApp h2,#intApp h3,#intApp .fbh{font-family:var(--display);text-wrap:balance;margin:0}
+#intApp :focus-visible{outline:3px solid var(--fr-accent);outline-offset:2px;border-radius:6px}
+#intApp .eyebrow{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+#intApp .fr-back{font-weight:600;text-decoration:none;font-size:14px;color:var(--fr-accent);display:inline-block;margin-bottom:6px}
+#intApp .hero{display:grid;gap:10px;padding-block:6px 14px}
+#intApp .hero h1{font-size:clamp(1.9rem,6vw,2.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+#intApp .hl{background:linear-gradient(transparent 58%,var(--gold) 58%,var(--gold) 92%,transparent 92%);padding-inline:.06em}
+#intApp .lede{margin:0;max-width:64ch;color:var(--muted)}
+#intApp .btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+#intApp .btn:hover:not(:disabled){border-color:var(--fr-accent)}
+#intApp .btn.primary{background:var(--fr-accent);border-color:var(--fr-accent);color:var(--fr-accent-ink)}
+#intApp .btn.primary:hover{filter:brightness(1.07)}
+#intApp .btn.ghost{background:transparent}
+#intApp .btn.small{padding:6px 12px;min-height:34px;font-size:13.5px}
+#intApp .btn:disabled{opacity:.45;cursor:default}
+#intApp .link{appearance:none;background:none;border:0;color:var(--fr-accent);font:inherit;font-weight:700;cursor:pointer;padding:6px 0}
+#intApp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#intApp .cta{display:flex;flex-wrap:wrap;gap:10px}
+/* stats strip */
+#intApp .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#intApp .st{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+#intApp .st b{font-family:var(--mono);font-size:1.25rem;line-height:1.1}
+#intApp .st span{font-size:.78rem;color:var(--muted);font-weight:600}
+#intApp .xpbar{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+#intApp .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--fr-accent))}
+/* warm-up card */
+#intApp .warm{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;margin-top:14px}
+#intApp .warm .ico{font-size:2rem}
+#intApp .warm h2{font-size:1.2rem}
+#intApp .warm p{margin:2px 0 0;font-size:.9rem;opacity:.85}
+#intApp .warm .btn{background:var(--gold);border-color:var(--gold);color:#1B1B1B}
+#intApp .sec{font-size:1.25rem;font-weight:800;margin:22px 0 10px}
+/* section cards */
+#intApp .secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+#intApp .scard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;text-align:left;cursor:pointer;font:inherit;color:inherit;appearance:none}
+#intApp .scard:hover{border-color:var(--fr-accent)}
+#intApp .scard.done{border-color:var(--good);box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 25%,transparent)}
+#intApp .scard .top{display:flex;gap:10px;align-items:center}
+#intApp .scard .badge{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--fr-soft);color:var(--fr-accent);flex:none}
+#intApp .scard.done .badge{background:var(--good);color:#fff}
+#intApp .scard .nm{font-family:var(--display);font-weight:800;font-size:1.02rem;line-height:1.2}
+#intApp .scard .ls{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.04em}
+#intApp .pips{display:flex;gap:6px;flex-wrap:wrap}
+#intApp .pip{font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+#intApp .pip.on{background:var(--good-soft);color:var(--good)}
+#intApp .meter{height:6px;border-radius:4px;background:var(--surface-2);overflow:hidden}
+#intApp .meter i{display:block;height:100%;background:var(--fr-accent)}
+/* exams */
+#intApp .exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#intApp .ecard{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;appearance:none}
+#intApp .ecard:hover:not(:disabled){border-color:var(--fr-accent)}
+#intApp .ecard:disabled{opacity:.55;cursor:default}
+#intApp .ecard.final{grid-column:1/-1;background:linear-gradient(135deg,var(--gold-soft),var(--surface));border-color:var(--gold)}
+#intApp .ecard b{font-family:var(--display);font-size:1.05rem}
+#intApp .ecard small{color:var(--muted);font-size:.8rem}
+#intApp .ecard .sc{font-family:var(--mono);font-size:.82rem}
+#intApp .ecard .sc.pass{color:var(--good);font-weight:700}
+#intApp .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#intApp .bdg{border:1.5px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:2px;background:var(--surface);font-size:.85rem}
+#intApp .bdg.off{opacity:.45}
+#intApp .bdg .e{font-size:1.5rem}
+#intApp .bdg b{font-size:.92rem}
+#intApp .foot{color:var(--muted);font-size:.85rem;margin-top:16px}
+/* section page + refresher */
+#intApp .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#intApp .step{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+#intApp .step.ok{border-color:var(--good)}
+#intApp .step .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);font-weight:700}
+#intApp .step b{font-family:var(--display)}
+#intApp .card{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:var(--shadow)}
+#intApp .ideas{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#intApp .ideas li{border-left:4px solid var(--fr-accent);background:var(--fr-soft);border-radius:0 10px 10px 0;padding:8px 12px}
+#intApp .ideas li.warn{border-left-color:var(--gold);background:var(--gold-soft)}
+#intApp .ex{background:var(--surface-2);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:.97rem}
+#intApp .ex .t{font-weight:700}
+#intApp .ex code,#intApp .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#intApp .flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+#intApp .flip{appearance:none;font:inherit;color:inherit;text-align:left;border:1.5px dashed var(--fr-accent);background:var(--surface);border-radius:12px;padding:12px;min-height:84px;cursor:pointer;display:grid;gap:6px;align-content:start}
+#intApp .flip .q{font-weight:700}
+#intApp .flip .a{display:none;color:var(--good);font-weight:700}
+#intApp .flip.open{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+#intApp .flip.open .a{display:block}
+#intApp .flip .tap{font-size:.78rem;color:var(--muted)}
+#intApp .flip.open .tap{display:none}
+#intApp table.pfx{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+#intApp table.pfx td,#intApp table.pfx th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+#intApp table.pfx th{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#intApp table.pfx tr.hi td{background:var(--gold-soft);font-weight:700}
+#intApp .tbl{overflow-x:auto}
+/* quiz */
+#intApp .qbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#intApp .prog{flex:1;min-width:160px;display:grid;gap:4px;font-size:.82rem;color:var(--muted);font-family:var(--mono)}
+#intApp .pbar{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+#intApp .pbar i{display:block;height:100%;background:var(--fr-accent);transition:width .3s}
+#intApp .score{font-family:var(--mono);font-size:.86rem}
+#intApp .streak{background:var(--gold);color:#1B1B1B;padding:1px 6px;border-radius:4px;font-weight:700}
+#intApp .qcard{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px;display:grid;gap:14px;min-width:0}
+#intApp .qcard .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--gold-soft);color:var(--ink);margin-left:6px}
+#intApp .prompt{font-size:1.15rem;line-height:1.6;min-width:0}
+#intApp .big{display:block;margin-top:8px;font-family:var(--mono);font-weight:700;font-size:1.45rem;overflow-wrap:anywhere}
+#intApp .rad{white-space:nowrap}
+#intApp .ov{border-top:2px solid currentColor;padding:0 2px}
+#intApp sup{font-size:.72em}
+#intApp .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+#intApp .choice{appearance:none;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;font-size:1.02rem;text-align:left;min-height:50px}
+#intApp .choice.sym{text-align:center;font-family:var(--mono);font-size:1.5rem;font-weight:700}
+#intApp .choice:hover:not(:disabled){border-color:var(--fr-accent);background:var(--fr-soft)}
+#intApp .choice.sel{border-color:var(--fr-accent);background:var(--fr-soft)}
+#intApp .choice.picked-ok{border-color:var(--good);background:var(--good-soft)}
+#intApp .choice.picked-no{border-color:var(--danger);background:var(--danger-soft)}
+#intApp .choice.right{border-color:var(--good);border-width:2.5px}
+#intApp .choice:disabled{cursor:default}
+#intApp .ansrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#intApp .nb{display:inline-flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+#intApp .nb:focus-within{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft)}
+#intApp .pm{appearance:none;border:0;border-right:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);width:42px;font-family:var(--mono);font-size:1.15rem;cursor:pointer}
+#intApp .num{border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:1.2rem;font-weight:700;padding:10px 12px;width:12ch;min-width:0;outline:none}
+#intApp .num.wide{width:18ch}
+#intApp .num.exp{width:5ch}
+#intApp .sciin{display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;font-family:var(--mono);font-size:1.2rem;font-weight:700}
+#intApp .num.coef{width:8ch}
+#intApp .foot{text-align:left}
+#intApp .sciin .ten{display:inline-flex;align-items:flex-start;gap:2px}
+#intApp .sciin .ten .nb{transform:translateY(-10px)}
+#intApp .unit{font-family:var(--mono);color:var(--muted)}
+#intApp .tray{display:flex;gap:8px;flex-wrap:wrap;min-height:52px;padding:8px;border:1.5px dashed var(--line);border-radius:12px}
+#intApp .tray.ans{border-color:var(--fr-accent);background:var(--fr-soft)}
+#intApp .chip{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-family:var(--mono);font-weight:700;cursor:pointer}
+#intApp .chip:hover:not(:disabled){border-color:var(--fr-accent)}
+#intApp .chip .ix{font-size:.7rem;color:var(--muted);margin-right:4px}
+#intApp .lt{align-self:center;color:var(--muted);font-family:var(--mono)}
+#intApp .hint{background:var(--gold-soft);border-radius:10px;padding:10px 14px;font-size:.97rem}
+#intApp .msg{color:var(--danger);font-size:.92rem;min-height:1.2em;margin:0}
+#intApp .fb{border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+#intApp .fb p{margin:0}
+#intApp .fb.ok{background:var(--good-soft)}
+#intApp .fb.no{background:var(--danger-soft)}
+#intApp .fbh{font-size:1.2rem;font-weight:800}
+#intApp .fb.ok .fbh{color:var(--good)} #intApp .fb.no .fbh{color:var(--danger)}
+#intApp .watch{background:var(--gold-soft);border-radius:8px;padding:8px 12px}
+#intApp ol.steps{margin:0;padding:0 0 0 22px;display:grid;gap:6px}
+#intApp details summary{cursor:pointer;font-weight:700}
+#intApp details[open] summary{margin-bottom:8px}
+#intApp .added{font-size:.9rem;color:var(--muted);font-style:italic}
+#intApp mark{background:var(--gold);color:#1B1B1B;padding:0 3px;border-radius:3px}
+#intApp .xpf{font-family:var(--mono);font-weight:700;color:var(--fr-accent)}
+/* results */
+#intApp .end{display:grid;gap:14px}
+#intApp .bigscore{font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,4.6rem);line-height:1}
+#intApp .bkrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+#intApp .bkrow span:last-child{font-family:var(--mono)}
+#intApp .rv{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;background:var(--surface)}
+#intApp .rv.no{border-color:var(--danger)}
+#intApp .rv .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#intApp .rv .qn{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:700}
+#intApp .timer{font-family:var(--mono);font-size:.86rem;color:var(--muted)}
+#intApp .lock{font-size:.78rem;color:var(--muted)}
+@media (max-width:560px){#intApp{font-size:16px}#intApp .stats{grid-template-columns:repeat(2,minmax(0,1fr))}#intApp .steps3{grid-template-columns:1fr}#intApp .warm{grid-template-columns:auto minmax(0,1fr)}#intApp .warm .btn{grid-column:1/-1}#intApp .qcard{padding:16px}}
+@media (prefers-reduced-motion:no-preference){#intApp .fb{animation:frRise .25s ease-out}@keyframes frRise{from{transform:translateY(6px);opacity:.4}to{transform:none;opacity:1}}}
+/* ---------- calmer navigation: compact top bar, tabs, rows, collapsible refreshers, pinned actions ---------- */
+#intApp .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:4px 6px}
+#intApp .topbar .fr-back{margin:0}
+#intApp .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#intApp .chipx{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+#intApp .chipx.warn{background:var(--gold-soft);border-color:var(--gold)}
+#intApp .fr-title{font-size:clamp(1.6rem,5vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:2px 0 0}
+#intApp .fr-title.sm{font-size:clamp(1.35rem,4.2vw,1.8rem)}
+#intApp .sub1{margin:4px 0 12px;color:var(--muted);font-size:.92rem}
+#intApp .muted{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+#intApp .mtabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:12px;margin-bottom:14px;overflow-x:auto}
+#intApp .mtab{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-weight:700;font-size:.92rem;color:var(--muted);padding:8px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+#intApp .mtab[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+#intApp .tabbody{display:grid;gap:10px}
+#intApp .next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:2px solid var(--fr-accent);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+#intApp .next .ico{font-size:2rem}
+#intApp .next h2{font-size:1.15rem;margin-top:2px}
+#intApp .next p{margin:2px 0 0;color:var(--muted);font-size:.9rem}
+#intApp .row-btn,#intApp .lrow{appearance:none;width:100%;text-align:left;font:inherit;color:inherit;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+#intApp .row-btn:hover,#intApp .lrow:hover:not(:disabled){border-color:var(--fr-accent)}
+#intApp .row-btn small,#intApp .lrow small{display:block;color:var(--muted);font-size:.82rem;font-weight:500}
+#intApp .row-btn>span:first-child{font-size:1.4rem}
+#intApp .chev{color:var(--muted);font-size:1.3rem;line-height:1}
+#intApp .path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#intApp .path>div{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+#intApp .path b{font-family:var(--mono);font-size:1.15rem}
+#intApp .path span{font-size:.78rem;color:var(--muted);font-weight:600}
+#intApp .list{display:grid;gap:8px}
+#intApp .lrow{grid-template-columns:auto minmax(0,1fr) auto auto}
+#intApp .lrow:disabled{opacity:.55;cursor:default}
+#intApp .lrow.done{border-color:var(--good)}
+#intApp .lrow.final{background:linear-gradient(135deg,var(--gold-soft),var(--surface));border-color:var(--gold)}
+#intApp .lno{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:.9rem;background:var(--fr-soft);color:var(--fr-accent)}
+#intApp .lrow.done .lno{background:var(--good);color:#fff}
+#intApp .lname b{font-family:var(--display);font-size:1rem;line-height:1.25}
+#intApp .dots{display:flex;gap:4px}
+#intApp .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.62rem;font-weight:800;color:#fff}
+#intApp .dot.on{background:var(--good);border-color:var(--good)}
+#intApp .stepline{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+#intApp .stepline span{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+#intApp .stepline span.ok{background:var(--good-soft);color:var(--good)}
+#intApp details.acc{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+#intApp details.acc>summary{font-family:var(--display);font-weight:800;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+#intApp details.acc>summary::-webkit-details-marker{display:none}
+#intApp details.acc>summary::after{content:"＋";color:var(--muted);font-weight:700}
+#intApp details.acc[open]>summary::after{content:"−"}
+#intApp details.acc[open]>summary{margin-bottom:10px}
+#intApp details.acc .ex{margin-bottom:8px}
+#intApp .dock{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));margin-top:6px;background:linear-gradient(to top,var(--bg) 75%,transparent)}
+#intApp .dock .btn{flex:1;min-width:140px}
+#intApp .qcard #in-actions{position:sticky;bottom:0;z-index:3;background:var(--surface);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-block:-8px}
+#intApp .multi{display:flex;flex-wrap:wrap;gap:8px}
+#intApp .mchip{appearance:none;font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer}
+#intApp .mchip[aria-pressed="true"]{background:var(--fr-accent);border-color:var(--fr-accent);color:var(--fr-accent-ink)}
+#intApp .mchip[aria-pressed="true"]::before{content:"✓ "}
+#intApp .mchip:disabled{cursor:default}
+@media (max-width:560px){#intApp .next{grid-template-columns:auto minmax(0,1fr)}#intApp .next .btn{grid-column:1/-1}#intApp .path{grid-template-columns:repeat(3,minmax(0,1fr))}#intApp .path span{font-size:.7rem}#intApp .dots{display:none}}
+/* ---------- fractions: stacked display and the whole / numerator / denominator answer boxes ---------- */
+#intApp .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em;font-variant-numeric:tabular-nums;font-size:.92em}
+#intApp .fr>span{padding:0 .18em}
+#intApp .fr>span:first-child{border-bottom:2px solid currentColor}
+#intApp .mxn{white-space:nowrap;display:inline-flex;align-items:center;gap:.06em;vertical-align:middle}
+#intApp .big{line-height:1.3}
+#intApp .ideas .fr,#intApp .flip .fr,#intApp .ex .fr,#intApp ol.steps .fr{font-size:.85em}
+#intApp .fin{display:inline-flex;align-items:center;gap:10px}
+#intApp .fin .num{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);width:5ch;text-align:center;padding:8px 4px}
+#intApp .fin .num:focus{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft)}
+#intApp .fin .whole{width:4.5ch;font-size:1.6rem;padding-block:14px}
+#intApp .fstack{display:inline-flex;flex-direction:column;gap:5px;align-items:stretch}
+#intApp .fstack i{display:block;height:3px;background:var(--ink);border-radius:2px}
+#intApp .ansrow .nb .num{width:9ch}
+#intApp .choice .fr{font-size:.95em}
+
+
+#intApp .in-stmt{display:block;margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.4;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+#intApp .in-text{width:100%;min-height:130px;font:inherit;font-size:1.02rem;line-height:1.5;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);resize:vertical}
+#intApp .in-text:focus{border-color:var(--fr-accent);box-shadow:0 0 0 3px var(--fr-soft);outline:none}
+#intApp .choice.sym{font-family:var(--body);font-size:1.15rem}
+#intApp .istmt{display:block;margin-top:8px;font-family:var(--display);font-weight:700;font-size:1.15rem;line-height:1.4;padding:10px 14px;border-radius:12px;background:var(--surface-2)}
+#intApp .ictrs{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+#intApp .ipair{display:inline-flex;flex-direction:column;gap:3px;padding:3px;border:2px solid var(--ink);border-radius:999px}
+#intApp .ictr{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;font-size:1.1rem;border:2px solid var(--ink)}
+#intApp .ictr.p{background:#FFFFFF;color:#1E2332}
+#intApp .ictr.m{background:#D6452A;color:#FFFFFF;border-color:#D6452A}
+#intApp .itiles{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:10px}
+#intApp .itile{min-width:40px;height:40px;display:inline-grid;place-items:center;border:1.5px solid var(--ink);border-radius:4px;font-family:var(--mono);font-size:.95rem;font-weight:700}
+#intApp .itile.p{background:#E8EEFB;color:#1E2332}
+#intApp .itile.m{background:#D9DDE5;color:#1E2332}
+#intApp svg.inl{width:100%;max-width:560px;height:auto;color:var(--ink);display:block}
+#intApp .choice.sym{font-family:var(--mono);font-size:1.5rem}
+#intApp .big{font-family:var(--mono)}
 /* ================= MATH MASTERY TRAINER (Ch 1–2; scoped; follows the Quest Log theme) ================= */
 #mathApp{
   --mt-accent:var(--s-math); --mt-accent-ink:#FFFFFF; --mt-soft:color-mix(in srgb,var(--s-math) 12%,var(--surface));
@@ -2754,6 +3012,7 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
         <div class="theme-menu" id="practiceMenu" role="menu" hidden>
           <a class="theme-opt" role="menuitem" href="#math"><span class="pi">➗</span><span>Math Mastery<small>Chapters 1–2 · lessons, exams, daily warm-up</small></span></a>
           <a class="theme-opt" role="menuitem" href="#fractions"><span class="pi">½</span><span>Fractions<small>Chapter 3 recall + Lesson 3.1 · exams</small></span></a>
+          <a class="theme-opt" role="menuitem" href="#integers"><span class="pi">±</span><span>Integers<small>Unit test prep · + − × ÷ and BEDMAS</small></span></a>
           <a class="theme-opt" role="menuitem" href="#climate"><span class="pi">🌦️</span><span>Climate &amp; Weather<small>Science · heat capacity, heat sinks, coastal climates</small></span></a>
           <a class="theme-opt" role="menuitem" href="#fracnew"><span class="pi">🅰️</span><span>Fractions New Practice<small>Topic test prep · Worksheet 3 + 3.1–3.4</small></span></a>
           <a class="theme-opt" role="menuitem" href="#fractions32"><span class="pi">÷</span><span>Dividing Fractions<small>Lessons 3.2 + 3.3 · due Tue Nov 10</small></span></a>
@@ -3167,6 +3426,10 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
 
 <div id="fracApp" hidden>
 <div class="fr-wrap"><main id="fr-app"></main></div>
+</div>
+
+<div id="intApp" hidden>
+<div class="fr-wrap"><main id="in-app"></main></div>
 </div>
 
 <div id="climApp" hidden>
@@ -3598,6 +3861,20 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
     note:'“Master” = Expert in practice (9 of the last 10 right) and 80%+ on the topic test. Lesson 3.1 rule: change mixed numbers to improper fractions first, and give answers as whole or mixed numbers in simplest form.'
   });
   if(typeof NEWS!=='undefined' && Array.isArray(NEWS) && !NEWS.some(n=>n.id==='n-frac-trainer')) NEWS.unshift({id:'n-frac-trainer', date:'2026-10-24', kind:'assignment', title:'Math: Chapter 3 Fractions Trainer (Recall + Lesson 3.1)', detail:'Refresher, practice and a test for each topic, then five practice exams and the Final. Every wrong answer explains what went wrong.', open:'math-ch3-frac'});
+})();
+/* ---------- Math: Integers trainer (unit test prep) ----------
+   Added by the app; steps tick themselves from the Integers Trainer. */
+(function(){
+  if(typeof BUILT_IN==='undefined' || BUILT_IN.some(t=>t.id==='math-integers')) return;
+  BUILT_IN.push({
+    id:'math-integers', title:'Math · Integers: unit test prep (6 topics, 5 practice exams, final)', subject:'math', teacher:(BUILT_IN.find(t=>t.id==='math-3-2')||BUILT_IN.find(t=>t.id==='math-1-1')||{}).teacher||'', due:null, xp:0,
+    turnIn:'Practice in the Integers Trainer',
+    desc:'Built from the four worksheets (adding, subtracting, multiplying and dividing integers) and the class notes on sign rules, plus order of operations. Models with counters, tiles and number lines, select-all questions, reasonableness checks and written explanations, just like the test. Every wrong answer explains what went wrong.',
+    steps:['Master: adding integers','Master: subtracting integers','Master: multiplying integers','Master: dividing integers','Master: order of operations (BEDMAS)','Master: spot the mistake','Practice Exam 1: 80%+','Practice Exam 2: 80%+','Practice Exam 3: 80%+','Practice Exam 4: 80%+','Practice Exam 5: 80%+','Final Exam: 90%+ (A+)'],
+    links:[{label:'Integers Trainer: unit test prep', url:'#integers', kind:'STUDY'}],
+    note:'For an A+: master all six topics, pass all five practice exams, then score 90%+ on the Final. The worksheet slips to fix first: signs when adding (17 + (−16) = 1) and subtracting a negative (12 − (−5) = 17).'
+  });
+  if(typeof NEWS!=='undefined' && Array.isArray(NEWS) && !NEWS.some(n=>n.id==='n-integers-trainer')) NEWS.unshift({id:'n-integers-trainer', date:'2026-12-06', kind:'assignment', title:'Math: Integers Trainer (unit test prep)', detail:'Adding, subtracting, multiplying and dividing integers with models, select-all questions and explanations. Aim for A+.', open:'math-integers'});
 })();
 /* ---------- Science: Climate & Weather trainer ----------
    Added by the app; steps tick themselves from the Climate & Weather Trainer. */
@@ -4236,6 +4513,11 @@ window.QL={
     marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
     if(changed){ save(); renderAll(); }
   },
+  integersProgress(marks){
+    const s=st('math-integers'); s.steps=s.steps||[]; let changed=false;
+    marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
+    if(changed){ save(); renderAll(); }
+  },
   climateProgress(marks){
     const s=st('sci-climate-weather'); s.steps=s.steps||[]; let changed=false;
     marks.forEach((m,i)=>{ if(m&&!s.steps[i]){ s.steps[i]=true; changed=true; } });
@@ -4260,7 +4542,7 @@ window.QL={
 
 /* ---------- Screens: Quest Log <-> French Trainer ---------- */
 function showScreen(name){
-  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#frac3App').hidden=name!=='fracnew'; $('#climApp').hidden=name!=='climate'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#plotApp').hidden=name!=='plots'; $('#reviewApp').hidden=!name.startsWith('papa-');
+  $('#questApp').hidden=name!=='quest'; $('#trainerApp').hidden=name!=='french'; $('#frbApp').hidden=name!=='frenchb'; $('#frcApp').hidden=name!=='frenchc'; $('#rootsApp').hidden=name!=='roots'; $('#voiceApp').hidden=name!=='voice'; $('#mathApp').hidden=name!=='math'; $('#fracApp').hidden=name!=='fractions'; $('#frac2App').hidden=name!=='fractions32'; $('#frac3App').hidden=name!=='fracnew'; $('#climApp').hidden=name!=='climate'; $('#intApp').hidden=name!=='integers'; $('#musApp').hidden=name!=='music'; $('#bookApp').hidden=name!=='monster'; $('#plotApp').hidden=name!=='plots'; $('#reviewApp').hidden=!name.startsWith('papa-');
   if(modal.open) modal.close();
   if(name==='quest') renderAll();
   if(name.startsWith('papa-')) renderReview(name.slice(5));
@@ -4273,12 +4555,13 @@ function showScreen(name){
   if(name==='fractions32' && window.FRAC2) FRAC2.show();
   if(name==='fracnew' && window.FRAC3) FRAC3.show();
   if(name==='climate' && window.CLIM) CLIM.show();
+  if(name==='integers' && window.INTS) INTS.show();
   if(name==='music' && window.MUS) MUS.show();
   if(name==='plots' && window.PLOTCALC) PLOTCALC.show();
   window.scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#fracnew"],a[href="#climate"],a[href="#music"],a[href="#monster"],a[href="#plots"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
+  const a=e.target.closest('a[href="#french"],a[href="#frenchb"],a[href="#frenchc"],a[href="#roots"],a[href="#voice"],a[href="#math"],a[href="#fractions"],a[href="#fractions32"],a[href="#fracnew"],a[href="#climate"],a[href="#integers"],a[href="#music"],a[href="#monster"],a[href="#plots"],a[href="#quest"],a[href^="#papa-"]'); if(!a) return;
   e.preventDefault(); showScreen(a.getAttribute('href').slice(1));
 });
 
@@ -8287,6 +8570,609 @@ window.FRAC={
 home();
 })();
 
+/* ================= INTEGERS TRAINER · question engine =================
+   Adding, subtracting, multiplying and dividing integers, order of operations and word
+   problems, built from the class worksheets (models with 2-colour counters, tiles and number
+   lines; "select all that apply"; reasonableness; missing factors) and the class notes on sign
+   rules. Every wrong answer is checked against the usual slips: dropping a negative sign,
+   adding when the signs are different, not changing the sign when subtracting a negative,
+   using the wrong sign rule, and working left to right instead of BEDMAS. */
+const INTG=(function(){
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const coin=p=>Math.random()<(p==null?.5:p);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ol=a=>'<ol class="steps">'+a.filter(Boolean).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+/* numbers as the worksheets write them: −5, and (−5) when it follows an operation sign */
+const n=v=>v<0?'−'+(-v):String(v);
+const b=v=>v<0?'(−'+(-v)+')':String(v);
+const bp=v=>v<0?'(−'+(-v)+')':'(+'+v+')';
+const big=s=>`<span class="big">${s}</span>`;
+const nz=(lo,hi)=>{let v;do v=R(lo,hi);while(v===0);return v};
+const mag=l=>l===1?12:l===2?25:60;
+const neg=l=>-R(1,mag(l)),pos=l=>R(1,mag(l));
+const signed=l=>coin()?neg(l):pos(l);
+
+/* ---------- question builders ---------- */
+/* signed whole-number answer; traps: [[wrong value, what went wrong]] */
+function NUM(o){const traps=(o.traps||[]).filter(t=>t&&t[0]!==o.ans);
+  return Object.assign({kind:'sint',answerText:n(o.ans),check:v=>+v===o.ans,
+    diag:v=>{v=+v;if(v===o.ans)return '';const t=traps.find(t=>t[0]===v);if(t)return t[1];if(v===-o.ans)return 'The number part is right, but the <b>sign</b> is wrong. Check the sign rule again.';return o.fallback||''},
+    explain:()=>ol(o.why)},o,{traps})}
+/* multiple choice: opts [[html, why-if-picked]], the first is right */
+function MC(o){const seen=new Set(),opts=o.opts.filter(x=>x&&!seen.has(x[0])&&seen.add(x[0]));const order=shuffle(opts.map((_,i)=>i));
+  return Object.assign({kind:'mc',choices:order.map(i=>opts[i][0]),ans:order.indexOf(0),answerText:opts[0][0],diag:i=>opts[order[i]][1]||'',explain:()=>ol(o.why)},o)}
+/* select all that apply: opts [[html, correct?, why]] */
+function MULTI(o){const opts=shuffle(o.opts),right=opts.map((x,i)=>x[1]?i:-1).filter(i=>i>=0);
+  return Object.assign({},o,{kind:'multi',opts:opts.map(x=>x[0]),correct:right,answerText:right.map(i=>opts[i][0]).join(' · '),
+    check:sel=>sel.length===right.length&&sel.every(i=>right.includes(i)),
+    diag:sel=>{const wrong=sel.filter(i=>!right.includes(i)).map(i=>`${opts[i][0]}: ${opts[i][2]}`),miss=right.filter(i=>!sel.includes(i)).map(i=>`You missed ${opts[i][0]}: ${opts[i][2]}`);return [...wrong,...miss].join('<br>')},
+    explain:()=>ol(o.why)})}
+/* written answer checked for key ideas */
+function TXT(o){const ideas=o.ideas.map(([label,res])=>({label,re:res.map(r=>new RegExp(r,'i'))}));const score=t=>ideas.map(x=>x.re.some(r=>r.test(t)));
+  return {sec:o.sec,kind:'text',prompt:o.q,need:o.need,answerText:o.model,hint:o.h||`A full answer has ${o.need} key ideas.`,check:t=>score(t).filter(Boolean).length>=o.need,marks:score,
+    diag:t=>{const s=score(t),miss=ideas.filter((_,i)=>!s[i]).map(x=>x.label);return miss.length?`Your answer is missing: ${miss.map(m=>'<b>'+m+'</b>').join('; ')}.`:''},
+    explain:()=>ol([`Model answer: ${o.model}`,`Key ideas: ${o.ideas.map(x=>x[0]).join(' · ')}`])}}
+
+/* ---------- pictures: 2-colour counters, tiles and number lines ---------- */
+const ctr=s=>`<span class="ictr ${s>0?'p':'m'}">${s>0?'+':'−'}</span>`;
+function counters(p,m){const pairs=Math.min(p,m);let h='<span class="ictrs">';for(let i=0;i<pairs;i++)h+=`<span class="ipair">${ctr(1)}${ctr(-1)}</span>`;for(let i=pairs;i<p;i++)h+=ctr(1);for(let i=pairs;i<m;i++)h+=ctr(-1);return h+'</span>'}
+const tiles=(v,k)=>`<span class="itiles">${Array.from({length:k},()=>`<span class="itile ${v>0?'p':'m'}">${v>0?'+1':'−1'}</span>`).join('')}</span>`;
+function numline(start,jumps){const pts=[start];jumps.forEach(j=>pts.push(pts[pts.length-1]+j));let lo=Math.min(...pts)-1,hi=Math.max(...pts)+1;if(hi-lo<8){hi=lo+8}
+  const W=520,P=18,x=v=>P+(v-lo)*(W-2*P)/(hi-lo),Y=58;let s=`<svg class="inl" viewBox="0 0 ${W} 86" role="img" aria-label="Number line"><defs><marker id="iah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+  s+=`<line x1="${P-10}" y1="${Y}" x2="${W-P+10}" y2="${Y}" stroke="currentColor" stroke-width="1.6"/>`;
+  const step=hi-lo>24?5:hi-lo>14?2:1;for(let v=lo;v<=hi;v++){const big_=v%step===0;s+=`<line x1="${x(v)}" y1="${Y-(big_?6:3)}" x2="${x(v)}" y2="${Y+(big_?6:3)}" stroke="currentColor"/>`;if(big_)s+=`<text x="${x(v)}" y="${Y+21}" font-size="12" text-anchor="middle" fill="currentColor">${n(v)}</text>`}
+  for(let i=1;i<pts.length;i++){const a=x(pts[i-1]),c=x(pts[i]),h=Math.min(34,12+Math.abs(c-a)/4);s+=`<path d="M${a} ${Y-4} Q${(a+c)/2} ${Y-4-h*1.6} ${c} ${Y-4}" fill="none" stroke="#2447C7" stroke-width="2" marker-end="url(#iah)"/>`}
+  s+=`<circle cx="${x(start)}" cy="${Y}" r="4" fill="#D6452A"/></svg>`;return s}
+
+/* ---------- shared "what went wrong" messages ---------- */
+const W={
+  addMag:'You added the numbers without looking at the signs. When the signs are <b>different</b>, subtract the smaller size from the bigger one and keep the sign of the number that is further from zero.',
+  dropNeg:'Two negatives make a bigger <b>negative</b>. Add the sizes and keep the minus sign: (−2) + (−12) = −14.',
+  subNoChange:'Subtracting a negative is the same as <b>adding</b> its opposite: 12 − (−5) = 12 + 5 = 17. Keep · change · change.',
+  subWrongSign:'Rewrite as adding the opposite first, then add.',
+  mulSign:'Use the sign rule: same signs → positive, different signs → negative.',
+  divSign:'Division uses the same sign rule as multiplication: same signs → positive, different signs → negative.',
+  bedmas:'You worked left to right. Use BEDMAS: Brackets, Exponents, then Division and Multiplication, then Addition and Subtraction.'};
+
+/* ---------------- A · Adding integers ---------------- */
+const A={
+  add(l){let a,c;do{a=signed(l);c=signed(l)}while(l>1&&Math.sign(a)===Math.sign(c)&&coin(.55));const ans=a+c,diff=Math.sign(a)!==Math.sign(c);
+    return NUM({sec:'A',prompt:`Add.${big(`${bp(a)} + ${bp(c)}`)}`,ans,
+      traps:diff?[[Math.abs(a)+Math.abs(c),W.addMag],[-(Math.abs(a)+Math.abs(c)),W.addMag]]:a<0?[[Math.abs(a)+Math.abs(c),W.dropNeg]]:[],
+      hint:diff?'Different signs: make zero pairs. Which kind of counter is left over, and how many?':'Same signs: add the sizes and keep the sign.',
+      why:diff?[`Different signs → zero pairs cancel out.`,`${Math.max(Math.abs(a),Math.abs(c))} − ${Math.min(Math.abs(a),Math.abs(c))} = ${Math.abs(ans)}.`,`Keep the sign of the number further from 0 (${n(Math.abs(a)>Math.abs(c)?a:c)}): ${n(ans)}.`]
+        :[`Same signs: add the sizes ${Math.abs(a)} + ${Math.abs(c)} = ${Math.abs(ans)}.`,`Keep the sign: ${n(ans)}.`]})},
+  model(l){const p=R(1,6),m=R(1,6);if(p===m)return A.model(l);const ans=p-m;
+    return MC({sec:'A',prompt:`Which addition sentence does the model represent?${big(counters(p,m))}`,
+      opts:[[`${bp(p)} + ${bp(-m)} = ${bp(ans)}`,''],[`${bp(p)} + ${bp(-m)} = ${bp(-(p+m))}`,'Circled zero pairs are worth 0. Count only the counters left over.'],[`${bp(-p)} + ${bp(-m)} = ${bp(-(p+m))}`,`There are ${p} positive counters, so the first number is +${p}.`],[`${bp(p)} + ${bp(m)} = ${bp(p+m)}`,`The ${m} counters with − are negative.`]],
+      hint:'Each + and − pair is a zero pair worth 0.',why:[`${p} positive and ${m} negative counters: ${bp(p)} + ${bp(-m)}.`,`${Math.min(p,m)} zero pairs cancel; ${Math.abs(ans)} ${ans>0?'positive':'negative'} counter${Math.abs(ans)>1?'s':''} left: ${bp(ans)}.`]})},
+  line(l){const a=signed(Math.min(l,2)),c=signed(Math.min(l,2)),ans=a+c;
+    return MC({sec:'A',prompt:`Which addition sentence does the number line show? (Start at the dot.)${big(numline(a,[c]))}`,
+      opts:[[`${bp(a)} + ${bp(c)} = ${bp(ans)}`,''],[`${bp(a)} + ${bp(-c)} = ${bp(a-c)}`,'The arrow goes '+(c>0?'right (adding a positive)':'left (adding a negative)')+'.'],[`${bp(ans)} + ${bp(c)} = ${bp(a)}`,'The dot shows where you start.'],[`${bp(a)} + ${bp(c)} = ${bp(-ans||ans+1)}`,'Read where the arrow ends.']],
+      hint:'Start at the dot. Moving right adds a positive; moving left adds a negative.',why:[`Start at ${n(a)}.`,`Move ${Math.abs(c)} ${c>0?'right':'left'}: that adds ${bp(c)}.`,`End at ${n(ans)}.`]})},
+  word(l){const T=[()=>{const t=R(-8,12),d=R(4,mag(l)>20?20:15);return {q:`The temperature is ${n(t)} °C. Overnight it drops ${d} °C. What is the final temperature (°C)?`,ans:t-d,w:[[t+d,'A drop means the temperature goes <b>down</b>: add a negative.']],why:[`${bp(t)} + ${bp(-d)} = ${n(t-d)} °C`]}},
+    ()=>{const f=R(1,6),u=R(3,15);return {q:`You park ${f} floors below ground level (floor ${n(-f)}). Then you go up ${u} floors in the elevator. What floor do you get off on?`,ans:u-f,w:[[f+u,W.addMag]],why:[`${bp(-f)} + ${bp(u)} = ${n(u-f)}`,`You get off on floor ${n(u-f)}.`]}},
+    ()=>{const d=R(10,60),dep=R(5,40);return {q:`A submarine is at ${n(-d)} m. It dives another ${dep} m. What is its new depth (m)?`,ans:-d-dep,w:[[d+dep,W.dropNeg],[dep-d,W.addMag]],why:[`${bp(-d)} + ${bp(-dep)} = ${n(-d-dep)} m`]}},
+    ()=>{const owe=R(10,60),earn=R(5,80);return {q:`Your bank balance is ${n(-owe)} dollars (you owe money). You deposit $${earn}. What is your new balance (in dollars)?`,ans:earn-owe,w:[[owe+earn,W.addMag]],why:[`${bp(-owe)} + ${bp(earn)} = ${n(earn-owe)}`]}}];
+    const t=pick(T)();return NUM({sec:'A',prompt:t.q,ans:t.ans,traps:t.w,hint:'Write it as an addition of integers first.',why:t.why})},
+  reason(l){const a=R(2,15),c=-R(2,15)-a%3,real=a+c,claim=pick([-(a+Math.abs(c)),a+Math.abs(c),real]),ok=claim===real;
+    return MC({sec:'A',prompt:`Paul thinks ${a} + ${b(c)} = ${n(claim)}. Is this answer reasonable?`,
+      opts:ok?[['Yes',''],['No',`Check: ${a} + ${b(c)} = ${n(real)}, so ${n(claim)} is right.`]]:[['No',''],['Yes',`Adding a negative to ${a} moves left from ${a}, but only ${Math.abs(c)} steps. The answer is ${n(real)}.`]],
+      hint:'Estimate first: is the answer bigger or smaller than the first number? By how much?',why:[`${a} + ${b(c)}: start at ${a}, move ${Math.abs(c)} left.`,`The answer is ${n(real)}, ${ok?'so the claim is reasonable.':`not ${n(claim)}.`}`]})},
+  rule(){const it=pick([
+      ['The sum of 2 negative numbers is always negative.','True','Two negatives add up to a bigger negative: (−5) + (−1) = −6.'],
+      ['The sum of 2 positive numbers is always positive.','True','Adding positives moves right, past 0.'],
+      ['The sum of a positive and a negative number is always negative.','False','It depends which is further from 0: (+7) + (−4) = +3 but (+2) + (−6) = −4.'],
+      ['A number plus its opposite is always 0.','True','They make zero pairs: (+8) + (−8) = 0.'],
+      ['Adding a negative number makes the answer bigger.','False','Adding a negative moves left on the number line, so the answer is smaller.']]);
+    return MC({sec:'A',sym:true,prompt:`True or false?<span class="istmt">${it[0]}</span>`,opts:[[it[1],''],[it[1]==='True'?'False':'True',it[2]]],hint:'Try an example with real numbers.',why:[it[2]]})},
+  explain(){return TXT({sec:'A',q:'Alice says: “The sum of 2 negative numbers is always negative.” Is her rule true or false? Explain, using an example.',need:3,
+    ideas:[['says it is true',['true','correct','right','yes']],['both numbers are below zero / move left, so the total is further below zero',['left','below (0|zero)','more negative','further','smaller','add(ing)? the (sizes|numbers|values)','no zero pairs','zero pair']],['an example with numbers',['−\\s*\\d+\\s*\\+|-\\s*\\d+\\s*\\+|\\(-|\\(−']]],
+    model:'True. When you add two negative numbers, both move you left on the number line (there are no positive counters to make zero pairs), so the total is further below zero. Example: (−5) + (−1) = −6.'})}
+};
+
+/* ---------------- B · Subtracting integers ---------------- */
+const B={
+  sub(l){const a=signed(l),c=signed(l),ans=a-c;
+    return NUM({sec:'B',prompt:`Subtract.${big(`${bp(a)} − ${bp(c)}`)}`,ans,
+      traps:[[a+c,c<0?W.subNoChange:'Subtracting a positive moves left: add its opposite (a negative).']],
+      hint:`Keep · change · change: ${n(a)} − ${bp(c)} = ${n(a)} + ${bp(-c)}.`,
+      why:[`Add the opposite: ${bp(a)} − ${bp(c)} = ${bp(a)} + ${bp(-c)}.`,`= ${n(ans)}`]})},
+  box(l){const a=signed(l),c=pos(l),negc=coin(),shown=negc?-c:c,sign=negc?'+':'−';
+    return MC({sec:'B',sym:true,prompt:`The sentence has been rewritten without brackets. Which sign goes in the box?${big(`${n(a)} − ${bp(shown)} = ${n(a)} ☐ ${c}`)}`,
+      opts:[[sign,''],[sign==='+'?'−':'+',negc?'Subtracting a negative is adding: − (−'+c+') becomes + '+c+'.':'Subtracting a positive stays a subtraction: − (+'+c+') becomes − '+c+'.']],
+      hint:'Two signs side by side: same signs → +, different signs → −.',why:[`− ${bp(shown)} = ${sign} ${c}`,`${n(a)} ${sign} ${c} = ${n(a-shown)}`]})},
+  equiv(l){const a=R(10,40),c=R(a+5,a+40),A_=`${a} − ${c}`;
+    return MULTI({sec:'B',prompt:`Which are equivalent to <b>${A_}</b>? Select all that apply.`,
+      opts:[[`${a} + (−${c})`,true,'subtracting is adding the opposite'],[`(−${c}) + ${a}`,true,'you can add in any order'],[`${a} − (−${c})`,false,`that is ${a} + ${c}`],[`−${a} + (−${c})`,false,`that starts at −${a}, not ${a}`]],
+      hint:'Rewrite each one as an addition and compare.',why:[`${A_} = ${a} + (−${c}) = (−${c}) + ${a} = ${n(a-c)}.`]})},
+  line(l){const a=nz(-6,3),c=nz(-6,3);if(a===c)return B.line(l);const ans=a-c;
+    return MULTI({sec:'B',prompt:`The arrow on the number line goes from ${n(c)} to ${n(a)}. It shows ${bp(a)} − ${bp(c)}. Which statements are true? Select all that apply.${big(numline(c,[a-c]))}`,
+      opts:[[`The arrow shows how to add onto ${n(c)} to get to ${n(a)}.`,true,'subtraction finds the distance from one number to the other'],[`${bp(a)} − ${bp(c)} = ${bp(ans)}`,true,`the arrow is ${Math.abs(ans)} long and points ${ans>0?'right (+)':'left (−)'}`],[`${bp(a)} − ${bp(c)} = ${bp(-ans)}`,false,'check the direction of the arrow'],['The arrow shows the amount you subtract.',false,'the arrow shows the answer: the distance from the second number to the first']],
+      hint:'a − c asks: how far, and which way, from c to a?',why:[`From ${n(c)} to ${n(a)} is ${Math.abs(ans)} ${ans>0?'to the right':'to the left'}.`,`${bp(a)} − ${bp(c)} = ${bp(ans)}`]})},
+  model(){const k=R(1,5),take=coin();
+    return MC({sec:'B',prompt:`You have ${k} negative tiles and take all of them away. Which subtraction sentence does this show?${big(tiles(-1,k))}`,
+      opts:[[`${bp(-k)} − ${bp(-k)} = 0`,''],[`${bp(-k)} − ${bp(-k)} = ${bp(-2*k)}`,'Taking away everything leaves nothing: 0.'],[`${bp(-k)} + ${bp(-k)} = ${bp(-2*k)}`,'That adds more tiles; the model takes them away.'],[`${bp(-k)} − ${bp(-k)} = ${bp(2*k)}`,'Taking away all the tiles leaves 0.']],hint:'What is left after you take away every tile?',why:[`${bp(-k)} − ${bp(-k)} = ${bp(-k)} + ${bp(k)} = 0`]})},
+  chain(l){const a=R(10,60),c=a+R(1,8),d=R(1,9),ans=a-c+d;
+    return NUM({sec:'B',prompt:`Evaluate (work left to right).${big(`${a} − ${c} + ${d}`)}`,ans,traps:[[a-(c+d),'Addition and subtraction go left to right: do the subtraction first.']],hint:'Left to right.',why:[`${a} − ${c} = ${n(a-c)}`,`${n(a-c)} + ${d} = ${n(ans)}`]})},
+  word(){const T=[()=>{const hi=R(1,15),lo=-R(3,25);return {q:`The high today was ${n(hi)} °C and the low was ${n(lo)} °C. What is the difference between the high and the low (°C)?`,ans:hi-lo,w:[[hi+lo,W.subNoChange]],why:[`${hi} − ${bp(lo)} = ${hi} + ${-lo} = ${hi-lo} °C`]}},
+    ()=>{const m=R(200,2000),s=-R(10,400);return {q:`A mountain peak is ${m} m above sea level. The lowest point of a nearby lake is ${n(s)} m. How much higher is the peak (m)?`,ans:m-s,w:[[m+s,W.subNoChange]],why:[`${m} − ${bp(s)} = ${m} + ${-s} = ${m-s} m`]}},
+    ()=>{const a=-R(2,15),c=-R(2,15);return {q:`At 6 a.m. it was ${n(a)} °C. At noon it was ${n(c)} °C. What was the change in temperature (noon − 6 a.m.)?`,ans:c-a,w:[[c+a,W.subNoChange]],why:[`${bp(c)} − ${bp(a)} = ${bp(c)} + ${bp(-a)} = ${n(c-a)} °C`]}}];
+    const t=pick(T)();return NUM({sec:'B',prompt:t.q,ans:t.ans,traps:t.w,hint:'Difference / change = later (or higher) − earlier (or lower).',why:t.why})},
+  explain(){return TXT({sec:'B',q:'Calculate 28 − 52 and explain how you know your answer is reasonable.',need:3,
+    ideas:[['the answer −24',['−\\s*24','-\\s*24','negative 24']],['52 is bigger than 28, so the answer is negative',['bigger','larger','more than','greater','negative because','below (0|zero)']],['a check (adding back, number line or estimate)',['check','\\+\\s*52|52\\s*\\+|24\\s*\\+\\s*28|−24\\s*\\+|-24\\s*\\+','number line','estimate','about','round','add (it )?back']]],
+    model:'28 − 52 = −24. It is reasonable because 52 is bigger than 28, so taking 52 away goes past zero and the answer must be negative. Check: −24 + 52 = 28 ✓ (or estimate: 30 − 50 = −20, close to −24).'})}
+};
+
+/* ---------------- C · Multiplying integers ---------------- */
+const C={
+  mul(l){const lim=l===1?10:l===2?12:15,a=nz(-lim,lim),c=nz(-12,12),ans=a*c;
+    return NUM({sec:'C',prompt:`Multiply.${big(`${bp(a)} × ${bp(c)}`)}`,ans,traps:[[a+c,'That is adding. Multiply the sizes, then use the sign rule.']],fallback:W.mulSign,
+      hint:Math.sign(a)===Math.sign(c)?'Same signs → positive.':'Different signs → negative.',
+      why:[`${Math.abs(a)} × ${Math.abs(c)} = ${Math.abs(ans)}`,`${Math.sign(a)===Math.sign(c)?'Same signs → positive':'Different signs → negative'}: ${n(ans)}`]})},
+  bigmul(l){const a=-R(11,30),c=R(2,5)*10*(coin()?1:-1),ans=a*c;
+    return MC({sec:'C',prompt:`Multiply.${big(`${bp(a)}${bp(c)}`)}`,opts:[[n(ans),''],[n(-ans),W.mulSign],[n(a+c),'That is adding, not multiplying.'],[n(-(a+c)),'That is adding, not multiplying.']],hint:'Brackets side by side mean multiply. Decide the sign first.',why:[`${Math.abs(a)} × ${Math.abs(c)} = ${Math.abs(ans)}`,`Sign: ${Math.sign(a)===Math.sign(c)?'same → +':'different → −'}`,`Answer: ${n(ans)}`]})},
+  repeated(){const v=nz(-9,9),k=R(3,6),ans=v*k;
+    return MC({sec:'C',prompt:`Which multiplication sentence models this repeated addition?${big(Array(k).fill(bp(v)).join(' + '))}`,
+      opts:[[`${k} × ${bp(v)} = ${n(ans)}`,''],[`${bp(v)} × ${k} = ${n(-ans)}`,'The groups are '+n(v)+' each, so the product has the same sign as '+n(v)+'.'],[`${bp(v)} × ${bp(v)} = ${n(v*v)}`,`There are ${k} groups, not ${Math.abs(v)}.`],[`${Math.abs(v)} × ${bp(v)} = ${n(Math.abs(v)*v)}`,`Count the groups: ${k}.`]],
+      hint:'How many groups? How much is in each group?',why:[`${k} groups of ${bp(v)} = ${k} × ${bp(v)} = ${n(ans)}`]})},
+  tilesQ(){const k=R(2,4),g=R(2,3),v=coin()?1:-1;
+    return MULTI({sec:'C',prompt:`Which multiplication sentences does the model represent? Select all that apply.${big([...Array(k)].map(()=>tiles(v,g)).join(' '))}`,
+      opts:[[`${k} × ${bp(g*v)}`,true,`${k} groups of ${n(g*v)}`],[v>0?`${k} × ${g}`:`${k} × −${g}`,true,`the same as ${k} × ${bp(g*v)}`],[`${k} × ${bp(-g*v)}`,false,`the tiles are ${v>0?'positive':'negative'}`],[`${k} + ${bp(g*v)}`,false,'equal groups are multiplication, not addition']],
+      hint:'Count the groups and what is in each group. Check the sign of the tiles.',why:[`${k} groups of ${g} tiles, each ${v>0?'+1':'−1'}: ${k} × ${bp(g*v)} = ${n(k*g*v)}.`]})},
+  line(){const k=R(2,5),m=R(2,3),v=coin()?-m:m;
+    return MC({sec:'C',prompt:`Which multiplication sentence does the number line represent?${big(numline(0,Array(k).fill(v)))}`,
+      opts:[[`${k} × ${bp(v)}`,''],[`0 × ${bp(v)}`,`Start at 0, but count the jumps: ${k}.`],[`${n(k*v)} × ${m}`,'The end point is the answer, not one of the numbers multiplied.'],[`${k} × ${bp(-v)}`,`The jumps go ${v<0?'left (negative)':'right (positive)'}.`]],
+      hint:'Count the jumps and the size and direction of each jump.',why:[`${k} jumps of ${n(v)} from 0: ${k} × ${bp(v)} = ${n(k*v)}.`]})},
+  signs(l){const k=R(3,l===1?3:5),vals=Array.from({length:k},()=>nz(-6,6)),ans=vals.reduce((a,b)=>a*b,1),negs=vals.filter(v=>v<0).length;
+    return NUM({sec:'C',prompt:`Multiply.${big(vals.map(bp).join(''))}`,ans,fallback:`Count the negative signs: ${negs}. An even number of negatives → positive; odd → negative.`,
+      hint:'Multiply two at a time, or count the negatives.',why:[`Sizes: ${vals.map(Math.abs).join(' × ')} = ${Math.abs(ans)}`,`${negs} negative${negs===1?'':'s'} → ${negs%2?'odd → negative':'even → positive'}`,`Answer: ${n(ans)}`]})},
+  word(){const T=[()=>{const d=R(2,6),h=R(3,9);return {q:`The temperature falls ${d} °C every hour for ${h} hours. What is the total change in temperature (°C)?`,ans:-d*h,why:[`${h} × ${bp(-d)} = ${n(-d*h)} °C`]}},
+    ()=>{const p=R(5,25),k=R(3,8);return {q:`A diver descends ${p} m each minute for ${k} minutes. What is the diver’s change in depth (m)? (Down is negative.)`,ans:-p*k,why:[`${k} × ${bp(-p)} = ${n(-p*k)} m`]}},
+    ()=>{const c=R(3,12),k=R(2,7);return {q:`You spend $${c} a week on snacks for ${k} weeks. What is the change in your savings (in dollars)?`,ans:-c*k,why:[`${k} × ${bp(-c)} = ${n(-c*k)} dollars`]}}];
+    const t=pick(T)();return NUM({sec:'C',prompt:t.q,ans:t.ans,hint:'Falling, descending or spending → negative.',why:t.why})},
+  explain(){return TXT({sec:'C',q:'Explain your strategy for multiplying two integers, such as (−23)(40). How do you decide the sign?',need:3,
+    ideas:[['multiply the numbers without the signs',['multiply','times','23\\s*[x×*]\\s*40','920']],['same signs give a positive answer',['same sign','both (negative|positive).{0,30}positive','(−|-|negative)\\s*[x×*]?\\s*(−|-|negative)\\s*(=|is|gives|makes)\\s*(\\+|positive)']],['different signs give a negative answer',['different sign','one (is )?negative','(\\+|positive).{0,20}(−|-|negative).{0,20}(=|is|gives|makes).{0,6}(−|-|negative)','−\\s*920','-\\s*920']]],
+    model:'First multiply the numbers without their signs: 23 × 40 = 920. Then decide the sign: same signs give a positive answer, different signs give a negative answer. −23 and 40 have different signs, so (−23)(40) = −920.'})}
+};
+
+/* ---------------- D · Dividing integers ---------------- */
+const D_={
+  div(l){const q=nz(-12,12),d=nz(-12,12),a=q*d;
+    return NUM({sec:'D',prompt:`Divide.${big(`${n(a)} ÷ ${bp(d)}`)}`,ans:q,traps:[[a*d,'That is multiplying. Division asks: what times '+n(d)+' gives '+n(a)+'?']],fallback:W.divSign,
+      hint:`Think: ? × ${bp(d)} = ${n(a)}`,why:[`${Math.abs(a)} ÷ ${Math.abs(d)} = ${Math.abs(q)}`,`${Math.sign(a)===Math.sign(d)?'Same signs → positive':'Different signs → negative'}: ${n(q)}`,`Check: ${bp(q)} × ${bp(d)} = ${n(a)} ✓`]})},
+  frac(l){const q=nz(-12,12),d=nz(-9,9),a=q*d;
+    return NUM({sec:'D',prompt:`Divide.<span class="big"><span class="fr"><span>${n(a)}</span><span>${n(d)}</span></span></span>`,ans:q,fallback:W.divSign+' A fraction bar means divide.',
+      hint:'The fraction bar means ÷.',why:[`${n(a)} ÷ ${bp(d)}: ${Math.abs(a)} ÷ ${Math.abs(d)} = ${Math.abs(q)}`,`${Math.sign(a)===Math.sign(d)?'Same signs → positive':'Different signs → negative'}: ${n(q)}`]})},
+  missing(l){const x=nz(-12,12),c=nz(-12,12),p=x*c,form=pick(['left','right','div']);
+    if(form==='div'){return NUM({sec:'D',prompt:`Find the missing integer.${big(`☐ ÷ ${bp(c)} = ${n(x)}`)}`,ans:p,fallback:`Use the related multiplication: ☐ = ${n(x)} × ${bp(c)}. ${W.divSign}`,hint:`☐ = ${n(x)} × ${bp(c)}`,why:[`Undo the division: ☐ = ${bp(x)} × ${bp(c)} = ${n(p)}`,`Check: ${n(p)} ÷ ${bp(c)} = ${n(x)} ✓`]})}
+    return NUM({sec:'D',prompt:`Find the missing integer.${big(form==='left'?`☐ × ${bp(c)} = ${n(p)}`:`${n(c)} × ☐ = ${n(p)}`)}`,ans:x,fallback:`Use division: ☐ = ${n(p)} ÷ ${bp(c)}. ${W.divSign}`,
+      hint:`☐ = ${n(p)} ÷ ${bp(c)}`,why:[`☐ = ${n(p)} ÷ ${bp(c)} = ${n(x)}`,`Check: ${form==='left'?`${bp(x)} × ${bp(c)}`:`${n(c)} × ${bp(x)}`} = ${n(p)} ✓`]})},
+  related(){const q=R(2,12),d=-R(2,12),a=q*d*(coin()?1:-1),ans=a/d;
+    return MC({sec:'D',prompt:`Which multiplication sentence can be used to find ${bp(a)} ÷ ${bp(d)}?`,
+      opts:[[`☐ × ${bp(d)} = ${n(a)}`,''],[`${n(a)} × ☐ = ${n(d)}`,'The number you divide into ('+n(a)+') is the product, not a factor.'],[`${n(a)} × ${bp(d)} = ☐`,'Multiplying the two numbers does not undo the division.'],[`${n(d)} × ☐ = ${n(d)}`,'That would just give 1.']],
+      hint:'a ÷ d = ☐ means ☐ × d = a.',why:[`${n(a)} ÷ ${bp(d)} = ☐ means ☐ × ${bp(d)} = ${n(a)}.`,`☐ = ${n(ans)}`]})},
+  model(){const k=R(2,4)*2,g=pick([2,3].filter(x=>k%x===0)),v=coin()?-1:1,tot=k*v;
+    return MULTI({sec:'D',prompt:`${k} tiles, each ${v>0?'+1':'−1'}, are shared equally into ${g} groups. Which division sentences show this? Select all that apply.${big(tiles(v,k))}`,
+      opts:[[`${n(tot)} ÷ ${g} = ${n(tot/g)}`,true,'the total shared into '+g+' groups'],[`${bp(tot)} ÷ ${g} = ${bp(tot/g)}`,true,'the same sentence written with brackets'],[`${n(-tot)} ÷ ${g} = ${n(-tot/g)}`,false,`the tiles are ${v>0?'positive':'negative'}`],[`${g} ÷ ${k} = ${k/g}`,false,'divide the total by the number of groups']],
+      hint:'Total ÷ number of groups = how many in each group.',why:[`${n(tot)} ÷ ${g} = ${n(tot/g)}: each group gets ${Math.abs(tot/g)} ${v>0?'positive':'negative'} tiles.`]})},
+  word(){const T=[()=>{const ts=Array.from({length:R(3,5)},()=>R(-15,5));const s=ts.reduce((a,b)=>a+b,0);const fix=s%ts.length;ts[0]-=fix;const S_=ts.reduce((a,b)=>a+b,0);return {q:`The low temperatures for ${ts.length} days were ${ts.map(n).join(', ')} °C. What was the mean (average) low temperature (°C)?`,ans:S_/ts.length,why:[`Add: ${ts.map(bp).join(' + ')} = ${n(S_)}`,`Divide by ${ts.length}: ${n(S_)} ÷ ${ts.length} = ${n(S_/ts.length)} °C`]}},
+    ()=>{const k=R(2,8),d=R(2,9);return {q:`A hiker’s elevation changed by ${n(-k*d)} m in ${k} equal steps. What was the change in each step (m)?`,ans:-d,why:[`${n(-k*d)} ÷ ${k} = ${n(-d)} m per step`]}},
+    ()=>{const k=R(3,6),d=R(5,20);return {q:`A stock lost $${k*d} in ${k} days, the same amount each day. What was the change in value each day (in dollars)?`,ans:-d,why:[`${n(-k*d)} ÷ ${k} = ${n(-d)} dollars per day`]}}];
+    const t=pick(T)();return NUM({sec:'D',prompt:t.q,ans:t.ans,hint:'Write it as a division of integers.',fallback:W.divSign,why:t.why})},
+  explain(){return TXT({sec:'D',q:'Find the missing integer: −16 × ☐ = 48. Describe the strategy you used.',need:3,
+    ideas:[['the answer −3',['−\\s*3\\b','-\\s*3\\b','negative 3','negative three']],['divide: 48 ÷ (−16)',['divid','÷','48\\s*/','undo','opposite of multipl','inverse']],['the sign rule (different signs → negative)',['different sign','negative','same sign','sign rule','check']]],
+    model:'☐ = −3. I used the related division: ☐ = 48 ÷ (−16). 48 ÷ 16 = 3, and the signs are different, so the answer is negative: −3. Check: −16 × (−3) = 48 ✓ (same signs give a positive).'})}
+};
+
+/* ---------------- E · Order of operations ---------------- */
+const E={
+  bedmas(l){const a=signed(Math.min(l,2)),c=nz(-9,9),d=nz(-9,9),form=pick(['a+cd','a-cd','cd+a','a+c/d']);let txt,ans,lr;
+    if(form==='a+cd'){txt=`${n(a)} + ${bp(c)} × ${bp(d)}`;ans=a+c*d;lr=(a+c)*d}
+    if(form==='a-cd'){txt=`${n(a)} − ${bp(c)} × ${bp(d)}`;ans=a-c*d;lr=(a-c)*d}
+    if(form==='cd+a'){txt=`${bp(c)} × ${bp(d)} + ${bp(a)}`;ans=c*d+a;lr=ans+999}
+    if(form==='a+c/d'){const p=c*d;txt=`${n(a)} + ${bp(p)} ÷ ${bp(d)}`;ans=a+c;lr=(a+p)/d}
+    return NUM({sec:'E',prompt:`Evaluate. Use the order of operations.${big(txt)}`,ans,traps:Number.isInteger(lr)?[[lr,W.bedmas]]:[],fallback:'Do × and ÷ first, then + and −. Watch every sign.',
+      hint:'BEDMAS: multiplication and division before addition and subtraction.',why:[form==='a+c/d'?`÷ first: ${bp(c*d)} ÷ ${bp(d)} = ${n(c)}`:`× first: ${bp(c)} × ${bp(d)} = ${n(c*d)}`,`Then: ${n(ans)}`]})},
+  brackets(l){const a=nz(-9,9),c=nz(-9,9),d=nz(-6,6),ans=(a+c)*d;
+    return NUM({sec:'E',prompt:`Evaluate.${big(`(${n(a)} + ${bp(c)}) × ${bp(d)}`)}`,ans,traps:[[a+c*d,'Brackets come first: work out the bracket, then multiply.']],fallback:W.mulSign,hint:'Brackets first.',why:[`Bracket: ${n(a)} + ${bp(c)} = ${n(a+c)}`,`${bp(a+c)} × ${bp(d)} = ${n(ans)}`]})},
+  powers(l){const v=R(2,l===3?6:4),f=pick(['(−v)²','−v²','(−v)³']);const ans=f==='(−v)²'?v*v:f==='−v²'?-v*v:-v*v*v;const shown=f.replace('v',v);
+    return NUM({sec:'E',prompt:`Evaluate.${big(shown)}`,ans,traps:[[-ans,f==='−v²'?`Without brackets, only ${v} is squared: −${v}² = −(${v} × ${v}) = ${n(-v*v)}.`:f==='(−v)²'?`With brackets, the negative is squared too: (−${v}) × (−${v}) = ${v*v}.`:`Three negatives multiplied → negative.`]],
+      hint:'Is the negative sign inside the brackets?',why:[f==='(−v)²'?`(−${v})² = (−${v}) × (−${v}) = ${v*v}`:f==='−v²'?`−${v}² = −(${v} × ${v}) = ${n(-v*v)}`:`(−${v})³ = (−${v})(−${v})(−${v}) = ${n(-v*v*v)}`]})},
+  multi(l){const a=nz(-8,8),c=nz(-8,8),d=nz(-5,5),e=nz(-6,6),ans=a*c-d*e;
+    return NUM({sec:'E',prompt:`Evaluate.${big(`${bp(a)} × ${bp(c)} − ${bp(d)} × ${bp(e)}`)}`,ans,fallback:'Do both multiplications first, then subtract (add the opposite).',hint:'Two products first.',why:[`${bp(a)} × ${bp(c)} = ${n(a*c)}`,`${bp(d)} × ${bp(e)} = ${n(d*e)}`,`${n(a*c)} − ${bp(d*e)} = ${n(ans)}`]})}
+};
+
+/* ---------------- F · Spot the mistake (from the worksheets) ---------------- */
+const work=s=>`<span class="big" style="font-size:1.15rem">${s}</span>`;
+const F={
+  add(){const a=R(8,20),c=-(a-R(1,4)),wrong=a-c;
+    return MC({sec:'F',prompt:`A student wrote:${work(`${a} + ${bp(c)} = ${wrong}`)}What went wrong?`,opts:[[`The signs are different, so subtract: ${a} − ${-c} = ${a+c}`,''],['Nothing is wrong','A positive plus a negative can’t be bigger than the positive number.'],[`The answer should be ${n(-wrong)}`,'Keep the sign of the number further from 0 ('+a+').'],['You should multiply',`It is an addition question.`]],hint:'Is the answer reasonable? Adding a negative should make it smaller.',why:[`${a} + ${bp(c)}: different signs → ${a} − ${-c} = ${a+c}.`]})},
+  dropNeg(){const a=R(2,12),c=R(2,12);
+    return MC({sec:'F',prompt:`A student wrote:${work(`(−${a}) + (−${c}) = ${a+c}`)}What went wrong?`,opts:[[`The answer must be negative: −${a+c}`,''],['Nothing is wrong',W.dropNeg],[`It should be ${Math.abs(a-c)}`,'Same signs: add the sizes.'],['You should subtract the numbers','Same signs: add the sizes and keep the sign.']],hint:'Both numbers are negative.',why:[`(−${a}) + (−${c}) = −${a+c}`]})},
+  subNeg(){const a=R(5,15),c=R(2,9);
+    return MC({sec:'F',prompt:`A student wrote:${work(`${a} − (−${c}) = ${a-c}`)}What went wrong?`,opts:[[`Subtracting a negative is adding: ${a} + ${c} = ${a+c}`,''],['Nothing is wrong',W.subNoChange],[`It should be −${a+c}`,`${a} − (−${c}) = ${a} + ${c}, which is positive.`],[`It should be ${a*c}`,'It is subtraction, not multiplication.']],hint:'Keep · change · change.',why:[`${a} − (−${c}) = ${a} + ${c} = ${a+c}`]})},
+  mulSign(){const a=R(11,30),c=R(2,5)*10;
+    return MC({sec:'F',prompt:`A student wrote:${work(`(−${a})(${c}) = ${a*c}`)}What went wrong?`,opts:[['Different signs give a negative answer: −'+(a*c),''],['Nothing is wrong',W.mulSign],['You should add the numbers','Brackets side by side mean multiply.'],['Same signs give a negative answer','The signs here are different.']],hint:'One factor is negative.',why:[`(−${a})(${c}) = −${a*c}`]})},
+  divSign(){const q=R(3,9),d=R(3,12);
+    return MC({sec:'F',prompt:`A student wrote:${work(`☐ ÷ (−${d}) = ${q}   so   ☐ = ${q*d}`)}What went wrong?`,opts:[[`☐ = ${q} × (−${d}) = −${q*d}`,''],['Nothing is wrong',`Check: ${q*d} ÷ (−${d}) = −${q}, not ${q}.`],[`☐ = ${q} ÷ (−${d})`,'Undo division by multiplying.'],[`☐ = −${q}`,'Multiply by the divisor: ☐ = '+q+' × (−'+d+').']],hint:'Check the answer by dividing.',why:[`☐ = ${q} × (−${d}) = −${q*d}`,`Check: −${q*d} ÷ (−${d}) = ${q} ✓`]})},
+  mulSlip(){const a=R(3,9),c=R(3,9);
+    return MC({sec:'F',prompt:`A student wrote:${work(`(−${a}) × ${c} = −${a*c+pick([-3,3])}`)}What went wrong?`,opts:[[`The sign is right, but ${a} × ${c} = ${a*c}`,''],['The sign should be positive','Different signs → negative, so the sign is right.'],['Nothing is wrong',`${a} × ${c} = ${a*c}. Check your times tables.`],['You should add',`It is a multiplication.`]],hint:'Check the sign, then the times table.',why:[`(−${a}) × ${c} = −${a*c}`]})}
+};
+
+const SECTIONS=[
+  {id:'A',no:'+',lesson:'Lesson 1',name:'Adding integers',gens:{add:A.add,add2:A.add,model:A.model,line:A.line,word:A.word,reason:A.reason,rule:A.rule,explain:A.explain}},
+  {id:'B',no:'−',lesson:'Lesson 2',name:'Subtracting integers',gens:{sub:B.sub,sub2:B.sub,box:B.box,equiv:B.equiv,line:B.line,model:B.model,chain:B.chain,word:B.word,explain:B.explain}},
+  {id:'C',no:'×',lesson:'Lesson 3',name:'Multiplying integers',gens:{mul:C.mul,mul2:C.mul,bigmul:C.bigmul,repeated:C.repeated,tiles:C.tilesQ,line:C.line,signs:C.signs,word:C.word,explain:C.explain}},
+  {id:'D',no:'÷',lesson:'Lesson 4',name:'Dividing integers',gens:{div:D_.div,frac:D_.frac,missing:D_.missing,missing2:D_.missing,related:D_.related,model:D_.model,word:D_.word,explain:D_.explain}},
+  {id:'E',no:'()',lesson:'Mixed',name:'Order of operations (BEDMAS)',gens:{bedmas:E.bedmas,bedmas2:E.bedmas,brackets:E.brackets,powers:E.powers,multi:E.multi}},
+  {id:'F',no:'✓',lesson:'Test prep',name:'Spot the mistake',gens:{add:F.add,dropNeg:F.dropNeg,subNeg:F.subNeg,mulSign:F.mulSign,divSign:F.divSign,mulSlip:F.mulSlip}}];
+function make(key,l){const [s,g]=key.split('.');const q=SECTIONS.find(x=>x.id===s).gens[g](l||1);q.key=key;q.sec=s;return q}
+const keysOf=s=>Object.keys(SECTIONS.find(x=>x.id===s).gens).map(g=>s+'.'+g);
+const none=()=>'';
+return {SECTIONS,make,keysOf,parse:()=>({err:'Type your answer first.'}),userHtml:none,fr:(a,c)=>`<span class="fr"><span>${a}</span><span>${c}</span></span>`,mx:none,shuffle,pick,esc,ol,n,bp,counters,tiles,numline};
+})();
+
+/* ================= INTEGERS TRAINER · same screens as the Fractions Trainer, plus signed answers and select-all =================
+   Same plan as the Math Mastery Trainer: refresher → practice → test for each lesson, then
+   5 practice exams and a final exam. Mistakes come back on a spaced schedule (1, 3, 7, 14 days),
+   the Daily Warm-up mixes topics, and every wrong answer is checked for the usual slip-ups. */
+(function(){
+const root=document.getElementById('intApp'),app=root.querySelector('#in-app');
+const $=s=>root.querySelector(s);
+const {SECTIONS,make,keysOf,parse,userHtml,fr,mx,shuffle,pick,esc,ol}=INTG;
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=()=>ymd(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))};
+const secOf=id=>SECTIONS.find(s=>s.id===id);
+
+/* ---------- refreshers (Chapter 3 Recall pages, Lesson 3.1 and the class notes) ---------- */
+const REF={
+ A:{ideas:['<b>Same signs</b>: add the sizes and keep the sign. (−2) + (−12) = <b>−14</b>; (+5) + (+3) = +8.',
+   '<b>Different signs</b>: subtract the smaller size from the bigger size and keep the sign of the number further from 0. 17 + (−16) = <b>1</b>; 7 + (−4) = <b>3</b>; (+2) + (−6) = <b>−4</b>.',
+   '<b>Counters</b>: a + and a − make a <b>zero pair</b> (worth 0). Count what is left over.',
+   '<b>Number line</b>: start at the first number. Adding a positive moves right; adding a negative moves left.',
+   'Check if it is <b>reasonable</b>: adding a negative makes the answer smaller. 5 + (−7) can’t be −12; it is −2.'],
+   warn:[1],
+   ex:[['17 + (−16)',['Different signs → 17 − 16 = 1.','17 is further from 0 and positive → +1 (not 33!).']],['Temperature: 6 °C, drops 11 °C',['6 + (−11) = −5 °C']],['Parking garage: floor −4, up 12 floors',['(−4) + 12 = 8 → 8th floor']]],
+   flips:[['(−2) + (−12) = ?','−14'],['7 + (−4) = ?','3'],['17 + (−16) = ?','1'],['(−8) + (−6) = ?','−14']]},
+ B:{ideas:['<b>Subtracting = adding the opposite</b>. Keep · change · change: 12 − (−5) = 12 + 5 = <b>17</b>.',
+   'Two signs side by side: <b>same signs → +</b>, <b>different signs → −</b>. −9 − (+4) = −9 − 4 = −13; −9 − (−4) = −9 + 4 = −5.',
+   'On a number line, a − b is the <b>distance and direction from b to a</b>: (−1) − (−4) = +3 (from −4, move 3 right to −1).',
+   'Taking away everything leaves 0: (−3) − (−3) = 0.',
+   '28 − 52 is the same as 28 + (−52) or (−52) + 28. It is <b>−24</b> (52 is bigger, so the answer is negative). It is <b>not</b> 28 − (−52).'],
+   warn:[0],
+   ex:[['12 − (−5)',['Keep 12, change − to +, change −5 to +5.','12 + 5 = 17']],['−9 − (−4)',['−9 + 4 = −5']],['Difference between 8 °C and −13 °C',['8 − (−13) = 8 + 13 = 21 °C']]],
+   flips:[['12 − (−5) = ?','17'],['−9 − (+4) = ?','−13'],['(−1) − (−4) = ?','+3'],['28 − 52 = ?','−24']]},
+ C:{ideas:['Multiply the sizes, then use the <b>sign rule</b>:',
+   '<b>+ × + = +</b> and <b>− × − = +</b> (same signs → positive): (−3)(−9) = 27.',
+   '<b>+ × − = −</b> and <b>− × + = −</b> (different signs → negative): (−23)(40) = <b>−920</b>.',
+   'Repeated addition: (−7) + (−7) + (−7) + (−7) + (−7) = 5 × (−7) = −35. On a number line, 4 jumps of −2 from 0 = 4 × (−2) = −8.',
+   'Many factors: count the negatives. <b>Even</b> number → positive; <b>odd</b> → negative. Anything × 0 = 0.'],
+   warn:[2],
+   ex:[['(−23)(40)',['23 × 40 = 920','Different signs → −920']],['(−6) × 8',['6 × 8 = 48 (check the times table!)','Different signs → −48']],['(−2)(−3)(−4)',['2 × 3 × 4 = 24','Three negatives (odd) → −24']]],
+   flips:[['(−4)(−3) = ?','12'],['(−23)(40) = ?','−920'],['(−6) × 8 = ?','−48'],['Sign of (−1)(−1)(−1)(−1)?','Positive (4 negatives)']]},
+ D:{ideas:['Division uses the <b>same sign rule</b>: same signs → positive, different signs → negative.',
+   '84 ÷ (−12) = <b>−7</b>; −28 ÷ 4 = −7; (−56) ÷ (−7) = <b>8</b>. A fraction bar means divide.',
+   '<b>Missing factor</b>: use the related division. −16 × ☐ = 48 → ☐ = 48 ÷ (−16) = <b>−3</b>.',
+   '<b>Missing dividend</b>: undo by multiplying. ☐ ÷ (−9) = 6 → ☐ = 6 × (−9) = <b>−54</b>.',
+   'Always <b>check</b> by multiplying back: −3 × (−16) = 48 ✓.'],
+   warn:[3],
+   ex:[['(−96) ÷ (−12)',['Related multiplication: ☐ × (−12) = −96','☐ = 8 (same signs → positive)']],['Mean temperature of −4, −9, 1 °C',['Sum: −12','−12 ÷ 3 = −4 °C']]],
+   flips:[['84 ÷ (−12) = ?','−7'],['−56 ÷ (−7) = ?','8'],['☐ × (−8) = −48','6'],['☐ ÷ (−9) = 6','−54']]},
+ E:{ideas:['<b>BEDMAS</b>: Brackets → Exponents → Division and Multiplication (left to right) → Addition and Subtraction (left to right).',
+   'Do × and ÷ before + and −: 5 + (−3) × 4 = 5 + (−12) = −7 (not 8).',
+   'Brackets change the order: (5 + (−3)) × 4 = 2 × 4 = 8.',
+   '<b>Exponents and negatives</b>: (−3)² = 9, but −3² = −9 (only the 3 is squared). (−2)³ = −8.'],
+   warn:[3],
+   ex:[['(−4) × 3 − (−2) × 5',['Products first: −12 and −10','−12 − (−10) = −12 + 10 = −2']],['40 − 42 + 3',['Left to right: −2 + 3 = 1']]],
+   flips:[['5 + (−3) × 4 = ?','−7'],['(−3)² = ?','9'],['−3² = ?','−9'],['(−2)³ = ?','−8']]},
+ F:{ideas:['These questions show worked answers with a mistake for you to find. They are based on real slips:',
+   'Adding when the signs are different: 17 + (−16) is <b>1</b>, not 33.',
+   'Dropping the negative: (−2) + (−12) is <b>−14</b>, not 14.',
+   'Subtracting a negative: 12 − (−5) is <b>17</b>, not 7.',
+   'Sign rule: (−23)(40) is <b>−920</b>; 84 ÷ (−12) is <b>−7</b>; ☐ ÷ (−9) = 6 → ☐ is <b>−54</b>.'],
+   warn:[],
+   ex:[['Before you hand in a test',['Check every sign twice.','Ask: is the answer reasonable?','Check divisions by multiplying back.','In “select all that apply”, test every option.']]],
+   flips:[['17 + (−16) = 33?','No: 1'],['12 − (−5) = 7?','No: 17'],['(−23)(40) = 920?','No: −920'],['☐ ÷ (−9) = 6, ☐ = 54?','No: −54']]}
+};
+
+/* ---------- exams ---------- */
+const EXAMS=[
+  {id:'p1',name:'Practice Exam 1',n:20,lv:[1,1,2],sub:'Warm start'},
+  {id:'p2',name:'Practice Exam 2',n:20,lv:[1,2,2],sub:'Building up'},
+  {id:'p3',name:'Practice Exam 3',n:20,lv:[2,2,3],sub:'Getting serious'},
+  {id:'p4',name:'Practice Exam 4',n:20,lv:[2,3,3],sub:'Test-ready'},
+  {id:'p5',name:'Practice Exam 5',n:20,lv:[3,3,3],sub:'A+ level'},
+  {id:'final',name:'Final Exam',n:30,lv:[3,3,3],sub:'Unit test rehearsal · all six topics'}];
+const PASS={test:80,exam:80,final:90};
+
+/* ---------- state, storage and Quest Log sync ---------- */
+const FKEY='ql-integers-v1';
+let M={sec:{},ex:{},rev:[],xp:0,days:[],badges:{},retired:0};
+try{const r=localStorage.getItem(FKEY);if(r)M=Object.assign(M,JSON.parse(r))}catch(e){}
+function persist(){try{localStorage.setItem(FKEY,JSON.stringify(M))}catch(e){}}
+function save(){persist();if(window.INT_CH)INT_CH.push();syncQuest()}
+const ss=id=>M.sec[id]||(M.sec[id]={read:false,m:[],test:0,tests:0});
+function mast(id){const r=(ss(id).m||[]).slice(-10),n=r.length,c=r.reduce((a,b)=>a+b,0);return {n,c,expert:n>=10&&c>=9,pct:n?c*10:0}}
+function level(id){const r=(ss(id).m||[]).slice(-6);if(r.length<3)return 1;const a=r.reduce((x,y)=>x+y,0)/r.length;return a>=.84?3:a>=.6?2:1}
+const mastered=id=>mast(id).expert&&ss(id).test>=PASS.test;
+const exBest=id=>(M.ex[id]&&M.ex[id].best)||0;
+const exTries=id=>(M.ex[id]&&M.ex[id].tries)||0;
+function unlocked(id){const i=EXAMS.findIndex(e=>e.id===id);if(i===0)return true;if(id==='final')return EXAMS.slice(0,-1).every(e=>exBest(e.id)>=PASS.exam);return exTries(EXAMS[i-1].id)>0}
+function syncQuest(){if(window.QL&&QL.integersProgress)QL.integersProgress([...SECTIONS.map(s=>mastered(s.id)),...EXAMS.slice(0,-1).map(e=>exBest(e.id)>=PASS.exam),exBest('final')>=PASS.final])}
+function markDay(){const t=TODAY();if(!M.days.includes(t)){M.days.push(t);M.days=M.days.slice(-60)}}
+function streak(){let n=0,d=TODAY();if(!M.days.includes(d))d=addDays(d,-1);while(M.days.includes(d)){n++;d=addDays(d,-1)}return n}
+const RANKS=['Rookie','Zero-Pair Pal','Number-Line Navigator','Sign Spotter','Keep-Change-Change Champ','Product Pro','Quotient Quester','BEDMAS Boss','Integer Master','Legend'];
+const rank=()=>{const i=Math.min(RANKS.length-1,Math.floor(M.xp/300));return {name:RANKS[i]}};
+/* spaced review: a missed skill comes back after 1, 3, 7 and 14 days */
+const GAPS=[1,3,7,14];
+function miss(key){const r=M.rev.find(x=>x.k===key);if(r){r.box=0;r.due=addDays(TODAY(),1)}else M.rev.push({k:key,box:0,due:addDays(TODAY(),1)})}
+function reviewHit(key){const r=M.rev.find(x=>x.k===key);if(!r||r.due>TODAY())return false;r.box++;if(r.box>=GAPS.length){M.rev=M.rev.filter(x=>x!==r);M.retired=(M.retired||0)+1}else r.due=addDays(TODAY(),GAPS[r.box]);return true}
+const dueReviews=()=>M.rev.filter(r=>r.due<=TODAY());
+
+const BADGES=[
+  ['🚀','First steps','Finish your first practice round',()=>!!M.badges.first],
+  ['📖','Refreshed','Read all six refreshers',()=>SECTIONS.every(s=>ss(s.id).read)],
+  ['⭐','Section star','Master your first topic',()=>SECTIONS.some(s=>mastered(s.id))],
+  ['🏆','Full house','Master all six topics',()=>SECTIONS.every(s=>mastered(s.id))],
+  ['🔥','On fire','Get 8 in a row in one round',()=>!!M.badges.fire],
+  ['🔁','Comeback','Clear 3 mistakes from your review queue',()=>(M.retired||0)>=3],
+  ['📅','Week streak','Practise 7 days in a row',()=>streak()>=7||!!M.badges.week],
+  ['🎯','Exam ready','Score 80%+ on a practice exam',()=>EXAMS.slice(0,-1).some(e=>exBest(e.id)>=80)],
+  ['🏃','Marathon','Try all five practice exams',()=>EXAMS.slice(0,-1).every(e=>exTries(e.id)>0)],
+  ['🧠','Grade 8 expert','Score 90%+ on the final exam',()=>exBest('final')>=90]];
+
+let S={view:'home'};let timer=null;
+const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
+const lessonName=id=>secOf(id).lesson;
+
+/* ---------- home: tabs (Today · Topics · Exams · Badges) ---------- */
+const TABS=[['today','Today'],['lessons','Topics'],['exams','Exams'],['badges','Badges']];
+function getTab(){try{return localStorage.getItem('in-tab')||'today'}catch(e){return 'today'}}
+function setTab(t){try{localStorage.setItem('in-tab',t)}catch(e){}}
+function nextStep(){
+  const due=dueReviews().length;
+  if(due)return {ico:'🔁',t:'Daily Warm-up',d:`${due} past mistake${due>1?'s are':' is'} due for review. 5 quick questions.`,b:'Start warm-up',act:'warm'};
+  const s=SECTIONS.find(x=>!mastered(x.id));
+  if(s){const st=ss(s.id),m=mast(s.id);
+    if(!st.read)return {ico:'📖',t:`${s.lesson}: read the refresher`,d:esc(s.name),b:'Open topic',sec:s.id};
+    if(!m.expert)return {ico:'🎯',t:`${s.lesson}: practise to Expert`,d:`${esc(s.name)} · ${m.n?m.c+'/'+m.n+' recent':'not started'}`,b:'Practise',go:'practice',sec:s.id};
+    return {ico:'📝',t:`${s.lesson}: topic test`,d:`${esc(s.name)} · pass with 80%`,b:'Take the test',go:'test',sec:s.id}}
+  const e=EXAMS.find(x=>unlocked(x.id)&&exBest(x.id)<(x.id==='final'?PASS.final:PASS.exam));
+  if(e)return {ico:e.id==='final'?'🏁':'🧪',t:e.name,d:`${e.n} questions · ${esc(e.sub)}`,b:'Start exam',exam:e.id};
+  return {ico:'☀️',t:'Daily Warm-up',d:'Everything is mastered. A quick mix keeps it fresh.',b:'Start warm-up',act:'warm'};
+}
+const pip=(on,label)=>`<span class="dot${on?' on':''}" title="${label}">${on?'✓':''}</span>`;
+function home(tab){
+  stopTimer();tab=tab||getTab();setTab(tab);S={view:'home',tab};
+  const rk=rank(),st=streak(),due=dueReviews().length,done=SECTIONS.filter(s=>mastered(s.id)).length,passed=EXAMS.slice(0,-1).filter(e=>exBest(e.id)>=PASS.exam).length;
+  let body='';
+  if(tab==='today'){const n=nextStep();
+    body=`<div class="next">
+      <span class="ico">${n.ico}</span><div><p class="eyebrow">Next step</p><h2>${n.t}</h2><p>${n.d}</p></div>
+      <button class="btn primary" type="button" ${n.act?`data-act="${n.act}"`:n.go?`data-start="${n.go}" data-sid="${n.sec}"`:n.exam?`data-exam="${n.exam}"`:`data-sec="${n.sec}"`}>${n.b} →</button></div>
+    ${n.act!=='warm'?`<button class="row-btn" type="button" data-act="warm"><span>☀️</span><span><b>Daily Warm-up</b><small>5 mixed questions${due?` · ${due} review${due>1?'s':''} due`:''}. Keeps your streak going.</small></span><span class="chev">›</span></button>`:''}
+    <div class="path"><div><b>${done}/6</b><span>topics mastered</span><div class="meter"><i style="width:${done/6*100}%"></i></div></div><div><b>${passed}/5</b><span>practice exams passed</span><div class="meter"><i style="width:${passed/5*100}%"></i></div></div><div><b>${exBest('final')>=PASS.final?'✓':'—'}</b><span>Final Exam</span><div class="meter"><i style="width:${Math.min(100,exBest('final'))}%"></i></div></div></div>`}
+  if(tab==='lessons')body=`<div class="list">${SECTIONS.map(s=>{const m=mast(s.id),x=ss(s.id),ok=mastered(s.id);return `<button class="lrow${ok?' done':''}" type="button" data-sec="${s.id}">
+      <span class="lno">${ok?'✓':s.no}</span><span class="lname"><b>${esc(s.name)}</b><small>${esc(s.lesson)} · ${m.n||x.tests?`${m.n?`Practice ${m.c}/${m.n}`:''}${m.n&&x.tests?' · ':''}${x.tests?`Test best ${x.test}%`:''}`:(x.read?'Refresher read':'Not started')}</small></span>
+      <span class="dots">${pip(x.read,'Refresher')}${pip(m.expert,'Practice Expert')}${pip(x.test>=PASS.test,'Test 80%+')}</span><span class="chev">›</span></button>`}).join('')}</div>
+    <p class="foot">Topics 1–4 follow the four worksheets; 5 adds order of operations; 6 trains you to spot the slips that cost marks. The three dots are the steps for each topic: refresher, practice to Expert, topic test 80%+.</p>`;
+  if(tab==='exams')body=`<div class="list">${EXAMS.map(e=>{const u=unlocked(e.id),b=exBest(e.id),t=exTries(e.id),pass=e.id==='final'?PASS.final:PASS.exam;return `<button class="lrow${b>=pass?' done':''}${e.id==='final'?' final':''}" type="button" data-exam="${e.id}" ${u?'':'disabled'}>
+      <span class="lno">${b>=pass?'✓':e.id==='final'?'🏁':e.id.slice(1)}</span><span class="lname"><b>${esc(e.name)}</b><small>${u?`${e.n} questions · ${esc(e.sub)}${t?` · best ${b}%`:''}`:`🔒 ${e.id==='final'?'Pass all three practice exams (80%+)':'Try the exam before this one first'}`}</small></span><span class="chev">${u?'›':''}</span></button>`}).join('')}</div>`;
+  if(tab==='badges')body=`<div class="badges">${BADGES.map(b=>`<div class="bdg${b[3]()?'':' off'}"><span class="e">${b[0]}</span><b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div>
+    <p class="foot">How it helps you remember: topics start with flip cards you answer from memory, practice gets harder as you improve, and every mistake comes back after 1, 3, 7 and 14 days.</p>`;
+  app.innerHTML=`<div class="topbar"><a class="fr-back" href="#quest">← Quest Log</a><span class="chips"><span class="chipx" title="${M.xp} XP">⭐ ${esc(rk.name)}</span><span class="chipx">🔥 ${st}</span>${due?`<span class="chipx warn">🔁 ${due}</span>`:''}</span></div>
+  <h1 class="fr-title">Integers <span class="hl">Trainer</span></h1>
+  <p class="sub1">Adding, subtracting, multiplying and dividing integers · BEDMAS · aim for A+</p>
+  <div class="mtabs" role="tablist">${TABS.map(([k,l])=>`<button type="button" role="tab" class="mtab" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}</div>
+  <div class="tabbody">${body}</div>`;
+}
+
+/* ---------- topic page: learn first, actions always in reach ---------- */
+function refresherHtml(id,full){
+  const r=REF[id],cards=full?r.flips:r.flips.slice(0,2),ideas=full?r.ideas:r.ideas.slice(0,3);
+  return `<details class="acc" open><summary>🧠 Recall first: flip cards</summary><p class="muted">Answer each one in your head, then tap to check.</p><div class="flips">${cards.map(f=>`<button type="button" class="flip"><span class="q">${f[0]}</span><span class="a">${f[1]}</span><span class="tap">Think, then tap</span></button>`).join('')}</div></details>
+    <details class="acc" open><summary>📌 Key ideas</summary><ul class="ideas">${ideas.map((x,i)=>`<li class="${r.warn.includes(i)?'warn':''}">${x}</li>`).join('')}</ul></details>
+    ${full?`<details class="acc"><summary>✏️ Worked examples</summary>${r.ex.map(e=>`<div class="ex"><span class="t">${e[0]}</span>${e[1].map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</details>`:''}`;
+}
+function section(id){
+  stopTimer();S={view:'section',sec:id};const s=secOf(id),st=ss(id),m=mast(id),testNext=m.expert&&st.test<PASS.test;
+  app.innerHTML=`<div class="topbar"><button class="link" type="button" data-tabgo="lessons">← Topics</button><span class="chips"><span class="chipx">Level ${level(id)}</span></span></div>
+  <p class="eyebrow">${esc(s.lesson)}</p><h1 class="fr-title sm">${esc(s.name)}</h1>
+  <div class="stepline"><span class="${st.read?'ok':''}">1 Refresher</span><span class="${m.expert?'ok':''}">2 Practice ${m.n?m.c+'/'+m.n:''}</span><span class="${st.test>=PASS.test?'ok':''}">3 Test ${st.tests?st.test+'%':''}</span></div>
+  ${refresherHtml(id,true)}
+  <div class="dock"><button class="btn${testNext?'':' primary'}" type="button" data-act="practice">Practise · 10</button><button class="btn${testNext?' primary':''}" type="button" data-act="test">Topic test · 12</button></div>`;
+}
+function intro(mode,arg){
+  stopTimer();
+  if(mode==='practice'||mode==='test'){const id=arg;S={view:'intro',mode,sec:id};
+    app.innerHTML=`<div class="topbar"><button class="link" type="button" data-act="back">← ${esc(lessonName(id))}</button></div>
+    <p class="eyebrow">${mode==='test'?'Topic test':'Practice'} · ${esc(lessonName(id))}</p><h1 class="fr-title sm">Quick refresher</h1>
+    <p class="sub1">${mode==='test'?'12 questions, getting harder. Answers are checked at the end. Pass: 80%.':'10 questions at your level. Wrong answers show you what went wrong and how to fix it.'}</p>
+    ${refresherHtml(id,false)}
+    <div class="dock"><button class="btn primary" type="button" data-go="${mode}">I’m ready →</button></div>`;return}
+  const e=EXAMS.find(x=>x.id===arg);S={view:'intro',mode,exam:arg};
+  app.innerHTML=`<div class="topbar"><button class="link" type="button" data-tabgo="exams">← Exams</button></div>
+    <p class="eyebrow">${esc(e.sub)}</p><h1 class="fr-title sm">${esc(e.name)}</h1>
+    <p class="sub1">${e.n} questions from all six topics, getting harder. Answers are checked at the end, then every mistake is explained. Pass: ${arg==='final'?PASS.final:PASS.exam}%. Use ± for negative answers. Written answers are checked for key ideas.</p>
+    <details class="acc"><summary>📋 Formula sheet (1-minute refresh)</summary><ul class="ideas">
+      <li>÷ a whole number n: multiply by ${fr(1,'n')}. The answer is smaller.</li>
+      <li>÷ a fraction: keep · change · flip (only the second one). Or use a common denominator and divide the numerators.</li>
+      <li>Mixed numbers: change to improper fractions first (whole × denominator + numerator), then flip the whole divisor.</li>
+      <li>Order matters: 4 ÷ ${fr(2,5)} = 10 but ${fr(2,5)} ÷ 4 = ${fr(1,10)}. Check: answer × divisor = first number.</li>
+      <li>Answer in simplest form: a whole number, a proper fraction or a mixed number.</li></ul></details>
+    <div class="dock"><button class="btn primary" type="button" data-go="exam">Start the exam →</button></div>`;
+}
+/* n keys from a topic: every question type appears before any repeats */
+function deal(id,n){let out=[];while(out.length<n)out=out.concat(shuffle(keysOf(id)));return out.slice(0,n)}
+function planFor(mode,arg){
+  if(mode==='practice'){const lv=level(arg);return deal(arg,10).map(k=>({k,l:lv}))}
+  if(mode==='test')return shuffle(deal(arg,12)).map((k,i)=>({k,l:i<4?2:3}));
+  if(mode==='warm'){const p=dueReviews().slice(0,3).map(r=>({k:r.k,l:level(r.k[0]),rev:true}));
+    const started=SECTIONS.filter(s=>ss(s.id).m.length||ss(s.id).read).map(s=>s.id);const pool=(started.length?started:SECTIONS.map(s=>s.id));
+    while(p.length<5){const s=pick(pool);p.push({k:pick(keysOf(s)),l:level(s)})}return shuffle(p)}
+  const e=EXAMS.find(x=>x.id===arg);const per=e.id==='final'?{A:6,B:6,C:6,D:6,E:4,F:2}:{A:4,B:4,C:4,D:4,E:2,F:2};
+  let ks=[];Object.entries(per).forEach(([s,n])=>{ks=ks.concat(deal(s,n))});
+  if(e.id==='final'){['D.missing','C.bigmul','B.equiv','A.reason'].forEach((k,i)=>{if(!ks.includes(k))ks[ks.length-1-i]=k})}
+  ks=shuffle(ks);return ks.map((k,i)=>({k,l:e.lv[Math.min(2,Math.floor(i/(ks.length/3)))]}));
+}
+function start(mode,arg){
+  stopTimer();const plan=planFor(mode,arg);
+  S={view:'quiz',mode,arg,sec:mode==='practice'||mode==='test'?arg:null,plan,i:0,score:0,streak:0,best:0,extra:0,log:[],xp:0,t0:Date.now(),deferred:mode==='test'||mode==='exam'};
+  if(S.deferred)timer=setInterval(()=>{const el=$('#in-timer');if(el)el.textContent=clock()},1000);
+  showQ();
+}
+const clock=()=>{const s=Math.floor((Date.now()-S.t0)/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const titleOf=()=>S.mode==='practice'?`Practice · ${lessonName(S.sec)}`:S.mode==='test'?`Topic test · ${lessonName(S.sec)}`:S.mode==='warm'?'Daily Warm-up':EXAMS.find(e=>e.id===S.arg).name;
+
+/* ---------- question screen ---------- */
+const box=(id,cls,label)=>`<input id="${id}" class="num ${cls||''}" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="${label}">`;
+function showQ(){
+  const e=S.plan[S.i];if(!e.q)e.q=make(e.k,e.l);const q=e.q;S.answered=false;S.sel=null;
+  let area='';
+  if(q.kind==='mc')area=`<div class="choices">${q.choices.map((c,i)=>`<button type="button" class="choice${q.sym?' sym':''}" data-i="${i}">${c}</button>`).join('')}</div>`;
+  if(q.kind==='sint')area=`<div class="ansrow"><span class="nb"><button type="button" class="pm" data-for="in-i" aria-label="Switch between positive and negative">±</button><input id="in-i" class="num" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Your answer"></span></div><p class="foot" style="margin:0">Tap ± (or type −) for a negative answer.</p>`;
+  if(q.kind==='multi')area=`<div class="multi">${q.opts.map((o,i)=>`<button type="button" class="mchip" data-m="${i}" aria-pressed="false">${o}</button>`).join('')}</div><p class="foot" style="margin:0">Select all that apply, then Check.</p>`;
+  if(q.kind==='text')area=`<textarea id="in-t" class="in-text" rows="5" autocomplete="off" placeholder="Write your answer in full sentences…" aria-label="Your answer"></textarea><p class="foot" style="margin:0">Write it like a test answer. It is checked for ${q.need} key ideas, then you see a model answer.</p>`;
+  if(q.kind==='int')area=`<div class="ansrow">${q.pre?`<span class="unit">${esc(q.pre)}</span>`:''}<span class="nb">${box('in-i','','Your answer')}</span></div>`;
+  if(q.kind==='frac'){const noW=q.form==='any';
+    area=`<div class="fin">${noW?'':box('in-w','whole','Whole number part')}<span class="fstack">${box('in-n','','Numerator (top)')}<i></i>${box('in-d','','Denominator (bottom)')}</span></div>
+    <p class="foot" style="margin:0">${noW?'Type the numerator on top and the denominator below.':q.form==='improper'?'Give an improper fraction (top and bottom boxes). A whole number answer goes in the big box.':'Mixed number: whole number in the big box, fraction on the right. A whole number answer: leave the fraction empty.'}</p>`}
+  const tot=S.plan.length;
+  app.innerHTML=`<div class="qbar">
+    <button class="link" type="button" data-act="quit">← Quit</button>
+    <div class="prog"><span>${esc(titleOf())} · ${S.i+1} of ${tot}${S.deferred?` · <span id="in-timer" class="timer">${clock()}</span>`:''}</span><div class="pbar"><i style="width:${S.i/tot*100}%"></i></div></div>
+    ${S.deferred?'':`<div class="score"><b>${S.score}</b>/${S.log.length}${S.streak>=3?` <span class="streak">${S.streak} in a row</span>`:''} · <span class="xpf">+${S.xp} XP</span></div>`}
+  </div>
+  <article class="qcard">
+    <p class="eyebrow">${esc(lessonName(q.sec))} · ${esc(secOf(q.sec).name)}${e.retry?' <span class="tag">Second chance</span>':''}${e.rev?' <span class="tag">Review</span>':''}${q.book?' <span class="tag">From the textbook</span>':''}</p>
+    <div class="prompt">${q.prompt}</div>
+    <div>${area}</div>
+    <p class="msg" id="in-msg"></p>
+    <div class="row" id="in-actions">
+      ${q.kind!=='mc'||S.deferred?`<button class="btn primary" type="button" id="in-check">${S.deferred?(S.i===tot-1?'Finish':'Next →'):'Check'}</button>`:''}
+      ${S.deferred?'':'<button class="btn ghost" type="button" id="in-hintBtn">Hint</button>'}
+    </div>
+    <div class="hint" id="in-hint" hidden>${q.hint||''}</div>
+    <div id="in-fb"></div>
+  </article>`;
+  const f=root.querySelector('.num,.in-text');if(f&&matchMedia('(pointer:fine)').matches)f.focus();
+}
+const val=id=>{const el=$('#'+id);return el?el.value.trim():''};
+function readAnswer(q,choice){
+  if(q.kind==='mc'){const i=choice!=null?choice:S.sel;if(i==null)return {err:'Choose an answer first.'};return {ok:i===q.ans,shown:q.choices[i],ua:i,note:i!==q.ans&&q.diag?q.diag(i):''}}
+  if(q.kind==='int'){const raw=val('in-i').replace(/[\s$,]/g,'');if(!raw)return {err:'Type your answer first.'};if(!/^\d+$/.test(raw))return {err:'Type a whole number.'};
+    return {ok:q.check(raw),shown:(q.pre||'')+raw,note:q.diag(raw)}}
+  if(q.kind==='sint'){const raw=val('in-i').replace(/[\s,]/g,'').replace(/^[−–]/,'-');if(!raw)return {err:'Type your answer first.'};if(!/^[+-]?\d+$/.test(raw))return {err:'Type a whole number, like 14 or −14.'};
+    return {ok:q.check(raw),shown:(+raw<0?'−'+(-raw):String(+raw)),note:q.diag(raw)}}
+  if(q.kind==='multi'){const sel=[...root.querySelectorAll('.mchip[aria-pressed="true"]')].map(x=>+x.dataset.m);if(!sel.length)return {err:'Select at least one answer.'};
+    return {ok:q.check(sel),shown:sel.map(i=>q.opts[i]).join(' · '),note:q.check(sel)?'':q.diag(sel)}}
+  if(q.kind==='text'){const t=val('in-t');if(t.length<8)return {err:'Write your answer in a sentence or two first.'};const got=q.marks(t);
+    return {ok:q.check(t),shown:esc(t),note:q.check(t)?'':q.diag(t)+` (${got.filter(Boolean).length} of ${q.need} key ideas found.)`}}
+  const u={w:val('in-w'),n:val('in-n'),d:val('in-d')},p=parse(u);if(p.err)return {err:p.err};
+  return {ok:q.check(u),shown:userHtml(p),note:q.diag(u)};
+}
+function check(choice){
+  if(S.answered)return;const e=S.plan[S.i],q=e.q,msg=$('#in-msg');const r=readAnswer(q,choice);
+  if(r.err){msg.textContent=r.err;return}
+  msg.textContent='';S.answered=true;
+  const lid=q.sec;if(S.mode==='practice'||S.mode==='warm'){ss(lid).m=(ss(lid).m||[]).concat(r.ok?1:0).slice(-20)}
+  if(r.ok){S.score++;S.streak++;S.best=Math.max(S.best,S.streak);S.xp+=S.deferred?15:10;if(e.rev&&reviewHit(q.key))S.xp+=5}
+  else{S.streak=0;S.xp+=2;miss(q.key)}
+  S.log.push({q,ok:r.ok,shown:r.shown,note:r.note,e});
+  if(S.best>=8)M.badges.fire=true;
+  save();
+  if(S.deferred){next();return}
+  let added=false;
+  if(!r.ok&&S.extra<4){S.plan.push({k:q.key,l:Math.max(1,(e.l||1)),retry:true});S.extra++;added=true}
+  root.querySelectorAll('.choice').forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===r.ua)b.classList.add(r.ok?'picked-ok':'picked-no');else if(i===q.ans)b.classList.add('right')});
+  root.querySelectorAll('.num,.in-text,.pm,.mchip').forEach(x=>x.disabled=true);
+  const hb=$('#in-hintBtn');if(hb)hb.disabled=true;
+  const work=q.explain();
+  $('#in-fb').innerHTML=r.ok?`<div class="fb ok"><p class="fbh">Correct${S.streak>=3?` · ${S.streak} in a row 🔥`:''} <span class="xpf">+${10+(e.rev?5:0)} XP</span></p><details><summary>See why</summary>${work}</details></div>`
+    :`<div class="fb no"><p class="fbh">Not quite</p><p>You answered: <b>${r.shown}</b><br>Correct answer: <b>${q.answerText}</b></p>${r.note?`<p class="watch"><b>What went wrong:</b> ${r.note}</p>`:''}<p style="font-weight:700">How to get there</p>${work}${added?'<p class="added">A similar question has been added to the end of this round. It will also come back in your Daily Warm-up.</p>':'<p class="added">This skill will come back in your Daily Warm-up.</p>'}</div>`;
+  const last=S.i===S.plan.length-1;
+  $('#in-actions').innerHTML=`<button class="btn primary" type="button" id="in-next">${last?'See results':'Next question →'}</button>`;
+  $('#in-next').focus({preventScroll:true});
+  $('#in-fb').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});
+}
+function next(){if(S.i<S.plan.length-1){S.i++;showQ();window.scrollTo(0,0)}else end()}
+
+/* ---------- results ---------- */
+function end(){
+  stopTimer();const total=S.log.length,pct=Math.round(S.score/(S.deferred?S.plan.length:total)*100);
+  let headline='',bonus=0;
+  if(S.mode==='practice'){bonus=20;M.badges.first=true;headline=mast(S.sec).expert?'Expert in this topic! Take the topic test when you’re ready.':pct>=70?'Good round. Another one will push you towards Expert.':'Keep going. Read the “What went wrong” notes, then try again.'}
+  if(S.mode==='warm'){bonus=20;headline=`Warm-up done. Streak: ${streak()+(M.days.includes(TODAY())?0:1)} day${streak()===0?'':'s'} 🔥`}
+  if(S.mode==='test'){const st=ss(S.sec);st.tests=(st.tests||0)+1;const nb=pct>st.test;st.test=Math.max(st.test,pct);bonus=pct>=PASS.test?50:10;
+    headline=pct>=PASS.test?`Passed! ${mastered(S.sec)?'Topic mastered ✓':'Get to Expert in practice to master the topic.'}`:'Not 80% yet. Practise the questions you missed, then try again.';if(nb&&pct>=PASS.test)headline+=' New best!'}
+  if(S.mode==='exam'){const id=S.arg,r=M.ex[id]||{best:0,tries:0};const nb=pct>r.best;M.ex[id]={best:Math.max(r.best,pct),tries:r.tries+1,last:pct};const pass=id==='final'?PASS.final:PASS.exam;bonus=pct>=pass?(id==='final'?300:100):20;
+    headline=pct>=pass?(id==='final'?'🏆 Expert Grade 8 level. Outstanding!':'Passed! On to the next exam.'):`You need ${pass}% to pass. Review every mistake below, then try again: the questions change every time.`;if(nb)headline+=' New best score!'}
+  M.xp+=S.xp+bonus;markDay();if(streak()>=7)M.badges.week=true;save();
+  if((S.mode==='exam'||S.mode==='test')&&pct>=80&&window.boom)boom();
+  const by={};S.log.forEach(r=>{const s=r.q.sec;by[s]=by[s]||{r:0,t:0};by[s].t++;if(r.ok)by[s].r++});
+  const weakest=Object.entries(by).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
+  const rv=(r,i)=>`<div class="rv${r.ok?'':' no'}"><div class="h"><span class="qn">Q${i+1}</span><b>${r.ok?'✓':'✗'}</b><span style="font-size:.85rem;color:var(--muted)">${esc(lessonName(r.q.sec))}</span></div><div>${r.q.prompt}</div>
+    <div>You answered: <b>${r.shown}</b>${r.ok?'':`<br>Correct answer: <b>${r.q.answerText}</b>`}</div>${r.ok?`<details><summary>See why</summary>${r.q.explain()}</details>`:`${r.note?`<p class="watch" style="margin:0"><b>What went wrong:</b> ${r.note}</p>`:''}${r.q.explain()}`}</div>`;
+  const review=S.log.map((r,i)=>S.deferred||!r.ok?rv(r,i):'').join('');
+  app.innerHTML=`<section class="end">
+    <p class="eyebrow">${esc(titleOf())} · complete${S.deferred?' · time '+clock():''}</p>
+    <div class="bigscore">${S.score}<span style="color:var(--muted);font-size:.45em"> / ${S.deferred?S.plan.length:total}${S.deferred?` · ${pct}%`:''}</span></div>
+    <p style="margin:0;max-width:62ch;font-weight:600">${headline}</p>
+    <p style="margin:0" class="xpf">+${S.xp+bonus} XP · ${esc(rank().name)}</p>
+    <div>${Object.entries(by).map(([k,v])=>`<div class="bkrow"><span>${esc(lessonName(k))} · ${esc(secOf(k).name)}</span><span>${v.r}/${v.t}</span></div>`).join('')}</div>
+    <div class="cta">${weakest&&weakest[1].r<weakest[1].t?`<button class="btn primary" type="button" data-sec="${weakest[0]}">Practise ${esc(lessonName(weakest[0]))}</button>`:''}
+      <button class="btn" type="button" data-act="again">Try again (new questions)</button><button class="btn ghost" type="button" data-tabgo="${S.mode==='exam'?'exams':S.mode==='warm'?'today':'lessons'}">Done</button></div>
+    ${review?`<h2 class="sec" style="margin-top:6px">${S.deferred?'Review every question':'Questions to look at again'}</h2><div style="display:grid;gap:8px">${review}</div>`:''}
+  </section>`;
+  S.view='end';window.scrollTo(0,0);
+}
+
+/* ---------- events (scoped to the trainer) ---------- */
+root.addEventListener('click',ev=>{
+  const fl=ev.target.closest('.flip');if(fl&&root.contains(fl)){fl.classList.toggle('open');return}
+  const t=ev.target.closest('button');if(!t||!root.contains(t))return;
+  if(t.classList.contains('pm')){const inp=$('#'+t.dataset.for);const v=inp.value.trim().replace(/^[−–]/,'-');inp.value=v.startsWith('-')?v.slice(1):'-'+v;inp.focus();return}
+  if(t.classList.contains('mchip')){if(!S.answered)t.setAttribute('aria-pressed',String(t.getAttribute('aria-pressed')!=='true'));return}
+  if(t.dataset.tab)return home(t.dataset.tab);
+  if(t.dataset.tabgo)return home(t.dataset.tabgo);
+  if(t.dataset.start){S.sec=t.dataset.sid;ss(S.sec).read=true;save();return intro(t.dataset.start,t.dataset.sid)}
+  if(t.classList.contains('choice')){if(S.deferred){root.querySelectorAll('.choice').forEach(b=>b.classList.toggle('sel',b===t));S.sel=+t.dataset.i;return}return check(+t.dataset.i)}
+  if(t.id==='in-check')return check();
+  if(t.id==='in-next')return next();
+  if(t.id==='in-hintBtn'){$('#in-hint').hidden=false;t.disabled=true;return}
+  if(t.dataset.sec)return section(t.dataset.sec);
+  if(t.dataset.exam)return intro('exam',t.dataset.exam);
+  if(t.dataset.go){const g=t.dataset.go;if(g==='practice'||g==='test'){ss(S.sec).read=true;save();return start(g,S.sec)}return start('exam',S.exam)}
+  const a=t.dataset.act;
+  if(a==='back')return section(S.sec);
+  if(a==='warm')return start('warm');
+  if(a==='practice'){ss(S.sec).read=true;save();return intro('practice',S.sec)}
+  if(a==='test'){ss(S.sec).read=true;save();return intro('test',S.sec)}
+  if(a==='quit'){if(S.log.length===0||confirm('Leave this round? Answers so far are kept in your progress.')){return S.sec?section(S.sec):home(S.mode==='exam'?'exams':'today')}return}
+  if(a==='again')return S.mode==='practice'||S.mode==='test'?intro(S.mode,S.sec):S.mode==='exam'?intro('exam',S.arg):start('warm');
+});
+document.addEventListener('keydown',ev=>{
+  if(root.hidden||ev.key!=='Enter'||S.view!=='quiz'||!(root.contains(ev.target)||ev.target===document.body))return;
+  if(ev.target.classList&&ev.target.classList.contains('num')&&!S.answered){ev.preventDefault();
+    const boxes=[...root.querySelectorAll('.num')],i=boxes.indexOf(ev.target),nxt=boxes.slice(i+1).find(b=>!b.value);
+    if(nxt&&ev.target.value)nxt.focus();else check();return}
+  if(S.answered&&ev.target.id!=='in-next'){ev.preventDefault();next()}
+});
+
+window.INTS={
+  get:()=>M,
+  apply:d=>{M=Object.assign({sec:{},ex:{},rev:[],xp:0,days:[],badges:{},retired:0},d);persist();if(S.view==='home')home();syncQuest()},
+  hasData:()=>M.xp>0||Object.keys(M.sec).length>0,
+  show:()=>{if(S.view!=='quiz')home()},
+  _q:()=>S.view==='quiz'?S.plan[S.i].q:null
+};
+home();
+})();
+
 /* ================= CLIMATE & WEATHER TRAINER · question bank =================
    From the class notes (weather vs climate, heat capacity "buckets", water as a heat sink,
    mixing by wind/waves/currents, coastal vs inland climates) plus the Grade 8 ideas around
@@ -10128,7 +11014,7 @@ home();
    touches are ignored (palm rejection). A new question starts a fresh page; ↶ brings the
    last page back. Strokes are kept as points so the drawing survives resizing. */
 (function(){
-const TRAINERS=['trainerApp','frbApp','frcApp','rootsApp','voiceApp','mathApp','fracApp','frac2App','frac3App','musApp','climApp'];
+const TRAINERS=['trainerApp','frbApp','frcApp','rootsApp','voiceApp','mathApp','fracApp','frac2App','frac3App','musApp','climApp','intApp'];
 const COLORS=[['#1E2332','Black'],['#2447C7','Blue'],['#D6452A','Red']];
 const fab=document.createElement('button');fab.type='button';fab.className='sp-fab';fab.hidden=true;fab.innerHTML='✏️ <span>Scratch pad</span>';fab.setAttribute('aria-label','Open the scratch pad');
 const panel=document.createElement('aside');panel.className='sp-panel';panel.hidden=true;panel.setAttribute('aria-label','Scratch pad');
@@ -10558,6 +11444,7 @@ window.FRAC_CH=channel('progress/fractions', ()=>window.FRAC.get(), d=>window.FR
 window.FRAC2_CH=channel('progress/fractions32', ()=>window.FRAC2.get(), d=>window.FRAC2.apply(d), ()=>window.FRAC2.hasData());
 window.FRAC3_CH=channel('progress/fracnew', ()=>window.FRAC3.get(), d=>window.FRAC3.apply(d), ()=>window.FRAC3.hasData());
 window.CLIM_CH=channel('progress/climate', ()=>window.CLIM.get(), d=>window.CLIM.apply(d), ()=>window.CLIM.hasData());
+window.INT_CH=channel('progress/integers', ()=>window.INTS.get(), d=>window.INTS.apply(d), ()=>window.INTS.hasData());
 window.MUS_CH=channel('progress/music', ()=>window.MUS.get(), d=>window.MUS.apply(d), ()=>window.MUS.hasData());
 window.PLOT_CH=channel('progress/plots', ()=>window.PLOTCALC.get(), d=>window.PLOTCALC.apply(d), ()=>window.PLOTCALC.hasData());
 (async()=>{
@@ -10566,7 +11453,7 @@ window.PLOT_CH=channel('progress/plots', ()=>window.PLOTCALC.get(), d=>window.PL
   SYNC.db=db; setSync('online');
   document.querySelectorAll('.local-only').forEach(el=>el.hidden=true);
   $('#questFoot').textContent='Progress saves online automatically and follows you to any device. Classroom links open with the account that\'s signed in to Google.';
-  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await FRAC3_CH.attach(); await CLIM_CH.attach(); await MUS_CH.attach(); await PLOT_CH.attach();
+  await QUEST_CH.attach(); await FR_CH.attach(); await FRB_CH.attach(); await FRC_CH.attach(); await ROOTS_CH.attach(); await VOICE_CH.attach(); await MATH_CH.attach(); await FRAC_CH.attach(); await FRAC2_CH.attach(); await FRAC3_CH.attach(); await CLIM_CH.attach(); await INT_CH.attach(); await MUS_CH.attach(); await PLOT_CH.attach();
 })();
 if(location.hash==='#french') showScreen('french');
 if(location.hash==='#frenchb') showScreen('frenchb');
@@ -10578,6 +11465,7 @@ if(location.hash==='#fractions') showScreen('fractions');
 if(location.hash==='#fractions32') showScreen('fractions32');
 if(location.hash==='#fracnew') showScreen('fracnew');
 if(location.hash==='#climate') showScreen('climate');
+if(location.hash==='#integers') showScreen('integers');
 if(location.hash==='#music') showScreen('music');
 if(location.hash==='#monster') showScreen('monster');
 if(location.hash==='#plots') showScreen('plots');
