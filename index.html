@@ -3869,7 +3869,7 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
   BUILT_IN.push({
     id:'math-integers', title:'Math · Integers: unit test prep (6 topics, 5 practice exams, final)', subject:'math', teacher:(BUILT_IN.find(t=>t.id==='math-3-2')||BUILT_IN.find(t=>t.id==='math-1-1')||{}).teacher||'', due:null, xp:0,
     turnIn:'Practice in the Integers Trainer',
-    desc:'Built from the four worksheets (adding, subtracting, multiplying and dividing integers) and the class notes on sign rules, plus order of operations. Models with counters, tiles and number lines, select-all questions, reasonableness checks and written explanations, just like the test. Every wrong answer explains what went wrong.',
+    desc:'Built from the four worksheets (adding, subtracting, multiplying and dividing integers) and the class notes on sign rules, plus order of operations. Models with counters, tiles and number lines, select-all questions, reasonableness checks and “pick the right reason” questions, just like the test. Every wrong answer explains what went wrong.',
     steps:['Master: adding integers','Master: subtracting integers','Master: multiplying integers','Master: dividing integers','Master: order of operations (BEDMAS)','Master: spot the mistake','Practice Exam 1: 80%+','Practice Exam 2: 80%+','Practice Exam 3: 80%+','Practice Exam 4: 80%+','Practice Exam 5: 80%+','Final Exam: 90%+ (A+)'],
     links:[{label:'Integers Trainer: unit test prep', url:'#integers', kind:'STUDY'}],
     note:'For an A+: master all six topics, pass all five practice exams, then score 90%+ on the Final. The worksheet slips to fix first: signs when adding (17 + (−16) = 1) and subtracting a negative (12 − (−5) = 17).'
@@ -8609,11 +8609,6 @@ function MULTI(o){const opts=shuffle(o.opts),right=opts.map((x,i)=>x[1]?i:-1).fi
     check:sel=>sel.length===right.length&&sel.every(i=>right.includes(i)),
     diag:sel=>{const wrong=sel.filter(i=>!right.includes(i)).map(i=>`${opts[i][0]}: ${opts[i][2]}`),miss=right.filter(i=>!sel.includes(i)).map(i=>`You missed ${opts[i][0]}: ${opts[i][2]}`);return [...wrong,...miss].join('<br>')},
     explain:()=>ol(o.why)})}
-/* written answer checked for key ideas */
-function TXT(o){const ideas=o.ideas.map(([label,res])=>({label,re:res.map(r=>new RegExp(r,'i'))}));const score=t=>ideas.map(x=>x.re.some(r=>r.test(t)));
-  return {sec:o.sec,kind:'text',prompt:o.q,need:o.need,answerText:o.model,hint:o.h||`A full answer has ${o.need} key ideas.`,check:t=>score(t).filter(Boolean).length>=o.need,marks:score,
-    diag:t=>{const s=score(t),miss=ideas.filter((_,i)=>!s[i]).map(x=>x.label);return miss.length?`Your answer is missing: ${miss.map(m=>'<b>'+m+'</b>').join('; ')}.`:''},
-    explain:()=>ol([`Model answer: ${o.model}`,`Key ideas: ${o.ideas.map(x=>x[0]).join(' · ')}`])}}
 
 /* ---------- pictures: 2-colour counters, tiles and number lines ---------- */
 const ctr=s=>`<span class="ictr ${s>0?'p':'m'}">${s>0?'+':'−'}</span>`;
@@ -8668,9 +8663,22 @@ const A={
       ['A number plus its opposite is always 0.','True','They make zero pairs: (+8) + (−8) = 0.'],
       ['Adding a negative number makes the answer bigger.','False','Adding a negative moves left on the number line, so the answer is smaller.']]);
     return MC({sec:'A',sym:true,prompt:`True or false?<span class="istmt">${it[0]}</span>`,opts:[[it[1],''],[it[1]==='True'?'False':'True',it[2]]],hint:'Try an example with real numbers.',why:[it[2]]})},
-  explain(){return TXT({sec:'A',q:'Alice says: “The sum of 2 negative numbers is always negative.” Is her rule true or false? Explain, using an example.',need:3,
-    ideas:[['says it is true',['true','correct','right','yes']],['both numbers are below zero / move left, so the total is further below zero',['left','below (0|zero)','more negative','further','smaller','add(ing)? the (sizes|numbers|values)','no zero pairs','zero pair']],['an example with numbers',['−\\s*\\d+\\s*\\+|-\\s*\\d+\\s*\\+|\\(-|\\(−']]],
-    model:'True. When you add two negative numbers, both move you left on the number line (there are no positive counters to make zero pairs), so the total is further below zero. Example: (−5) + (−1) = −6.'})}
+  /* explain your reasoning, as multiple choice: pick the right answer AND the right reason */
+  explain(l){return pick([
+    ()=>MC({sec:'A',prompt:'Alice says: “The sum of 2 negative numbers is always negative.” Which answer is correct and explained the right way?',
+      opts:[['<b>True.</b> Both numbers move you left on the number line (there are no positive counters to make zero pairs), so the total is further below zero. Example: (−5) + (−1) = −6.',''],
+        ['<b>False.</b> Two negatives make a positive. Example: (−5) + (−1) = 6.','“Two negatives make a positive” is the rule for <b>multiplying</b>, not adding. Adding two negatives gives a bigger negative: (−5) + (−1) = −6.'],
+        ['<b>False.</b> It depends which number is bigger. Example: (−5) + (−1) = −4.','You subtracted the sizes. That is only for numbers with <b>different</b> signs. (−5) + (−1) = −6.'],
+        ['<b>True,</b> but only when the two numbers are the same. Example: (−3) + (−3) = −6.','It works for <b>any</b> two negatives, not only equal ones: (−5) + (−1) = −6 too.']],
+      hint:'Try it with counters: are there any positive counters to make zero pairs?',why:['Both numbers are negative, so both jumps go left on the number line.','There are no zero pairs, so add the sizes and keep the minus sign: (−5) + (−1) = −6.','So Alice is right: the sum of 2 negatives is always negative.']}),
+    ()=>{const a=-R(6,mag(l)),c=R(1,-a-1),ans=a+c;const big_=Math.abs(a)>Math.abs(c)?a:c;
+      return MC({sec:'A',prompt:`Which answer is correct and explained the right way?${big(`${n(a)} + ${c}`)}`,
+        opts:[[`<b>${n(ans)}</b>. The signs are different, so subtract the sizes (${-a} − ${c} = ${-ans}) and keep the sign of ${n(big_)}, which is further from zero.`,''],
+          [`<b>${n(a-c)}</b>. Add the sizes (${-a} + ${c} = ${c-a}) and keep the minus sign.`,W.addMag],
+          [`<b>${-ans}</b>. Subtract the sizes: ${-a} − ${c} = ${-ans}.`,`The subtraction is right, but you dropped the sign. ${n(a)} is further from zero than ${c}, so the answer is <b>negative</b>.`],
+          [`<b>${c-a}</b>. A negative plus a positive makes a positive.`,`The sign comes from the number that is further from zero, and that is ${n(a)}. Also, the signs are different, so you subtract the sizes, not add them.`]],
+        hint:'Different signs: subtract the sizes, then keep the sign of the number further from zero.',why:[`The signs are different, so subtract the sizes: ${-a} − ${c} = ${-ans}.`,`${n(a)} is further from zero than ${c}, so the answer is negative.`,`${n(a)} + ${c} = ${n(ans)}`]})}
+  ])()}
 };
 
 /* ---------------- B · Subtracting integers ---------------- */
@@ -8701,9 +8709,23 @@ const B={
     ()=>{const m=R(200,2000),s=-R(10,400);return {q:`A mountain peak is ${m} m above sea level. The lowest point of a nearby lake is ${n(s)} m. How much higher is the peak (m)?`,ans:m-s,w:[[m+s,W.subNoChange]],why:[`${m} − ${bp(s)} = ${m} + ${-s} = ${m-s} m`]}},
     ()=>{const a=-R(2,15),c=-R(2,15);return {q:`At 6 a.m. it was ${n(a)} °C. At noon it was ${n(c)} °C. What was the change in temperature (noon − 6 a.m.)?`,ans:c-a,w:[[c+a,W.subNoChange]],why:[`${bp(c)} − ${bp(a)} = ${bp(c)} + ${bp(-a)} = ${n(c-a)} °C`]}}];
     const t=pick(T)();return NUM({sec:'B',prompt:t.q,ans:t.ans,traps:t.w,hint:'Difference / change = later (or higher) − earlier (or lower).',why:t.why})},
-  explain(){return TXT({sec:'B',q:'Calculate 28 − 52 and explain how you know your answer is reasonable.',need:3,
-    ideas:[['the answer −24',['−\\s*24','-\\s*24','negative 24']],['52 is bigger than 28, so the answer is negative',['bigger','larger','more than','greater','negative because','below (0|zero)']],['a check (adding back, number line or estimate)',['check','\\+\\s*52|52\\s*\\+|24\\s*\\+\\s*28|−24\\s*\\+|-24\\s*\\+','number line','estimate','about','round','add (it )?back']]],
-    model:'28 − 52 = −24. It is reasonable because 52 is bigger than 28, so taking 52 away goes past zero and the answer must be negative. Check: −24 + 52 = 28 ✓ (or estimate: 30 − 50 = −20, close to −24).'})}
+  /* explain your reasoning, as multiple choice: pick the right answer AND the right reason */
+  explain(l){return pick([
+    ()=>{const a=R(11,45),c=a+R(12,40),ans=a-c;
+      return MC({sec:'B',prompt:`Calculate ${a} − ${c}. Which answer is correct, with a good reason why it is reasonable?`,
+        opts:[[`<b>${n(ans)}</b>. It makes sense because ${c} is bigger than ${a}, so taking ${c} away goes past zero and the answer must be negative. Check: ${n(ans)} + ${c} = ${a} ✓`,''],
+          [`<b>${-ans}</b>. Subtracting always gives a positive answer, so take the smaller number from the bigger one.`,`${c-a} is the answer to ${c} − ${a}, not ${a} − ${c}. Taking away more than you have goes <b>below zero</b>.`],
+          [`<b>${n(-(a+c))}</b>. Add the sizes and make the answer negative because it is a subtraction.`,`There is nothing negative to add here. Check: ${n(-(a+c))} + ${c} is not ${a}.`],
+          [`<b>${n(ans)}</b>. It makes sense because subtracting always gives a negative answer.`,`The number is right but the reason is wrong: ${c} − ${a} = ${c-a} is positive. ${a} − ${c} is negative only because the number taken away (${c}) is bigger.`]],
+        hint:'Is the number taken away bigger or smaller than the number you start with? Then check by adding back.',why:[`${c} is bigger than ${a}, so the answer must be below zero.`,`${c} − ${a} = ${c-a}, so ${a} − ${c} = ${n(ans)}.`,`Check by adding back: ${n(ans)} + ${c} = ${a} ✓`]})},
+    ()=>{const a=signed(l),c=R(2,mag(l)),ans=a+c;
+      return MC({sec:'B',prompt:`Which answer is correct and explained the right way?${big(`${n(a)} − ${bp(-c)}`)}`,
+        opts:[[`<b>${n(ans)}</b>. Subtracting a negative is the same as adding its opposite (keep · change · change): ${n(a)} + ${c} = ${n(ans)}.`,''],
+          [`<b>${n(a-c)}</b>. Just subtract ${c} from ${n(a)}.`,W.subNoChange],
+          [`<b>${n(-ans)}</b>. Two minus signs make a negative, so change ${n(a)} + ${c} to negative.`,'Keep the first number as it is. Only the subtraction sign and the sign of the second number change: keep · change · change.'],
+          [`<b>${n(-a-c)}</b>. Change all the signs: ${bp(-a)} − ${c}.`,'Keep · change · change: you <b>keep</b> the first number. Only the operation and the second number change.']],
+        hint:'Keep · change · change.',why:[`Keep ${n(a)}, change − to +, change ${bp(-c)} to ${c}.`,`${n(a)} + ${c} = ${n(ans)}`]})}
+  ])()}
 };
 
 /* ---------------- C · Multiplying integers ---------------- */
@@ -8733,9 +8755,24 @@ const C={
     ()=>{const p=R(5,25),k=R(3,8);return {q:`A diver descends ${p} m each minute for ${k} minutes. What is the diver’s change in depth (m)? (Down is negative.)`,ans:-p*k,why:[`${k} × ${bp(-p)} = ${n(-p*k)} m`]}},
     ()=>{const c=R(3,12),k=R(2,7);return {q:`You spend $${c} a week on snacks for ${k} weeks. What is the change in your savings (in dollars)?`,ans:-c*k,why:[`${k} × ${bp(-c)} = ${n(-c*k)} dollars`]}}];
     const t=pick(T)();return NUM({sec:'C',prompt:t.q,ans:t.ans,hint:'Falling, descending or spending → negative.',why:t.why})},
-  explain(){return TXT({sec:'C',q:'Explain your strategy for multiplying two integers, such as (−23)(40). How do you decide the sign?',need:3,
-    ideas:[['multiply the numbers without the signs',['multiply','times','23\\s*[x×*]\\s*40','920']],['same signs give a positive answer',['same sign','both (negative|positive).{0,30}positive','(−|-|negative)\\s*[x×*]?\\s*(−|-|negative)\\s*(=|is|gives|makes)\\s*(\\+|positive)']],['different signs give a negative answer',['different sign','one (is )?negative','(\\+|positive).{0,20}(−|-|negative).{0,20}(=|is|gives|makes).{0,6}(−|-|negative)','−\\s*920','-\\s*920']]],
-    model:'First multiply the numbers without their signs: 23 × 40 = 920. Then decide the sign: same signs give a positive answer, different signs give a negative answer. −23 and 40 have different signs, so (−23)(40) = −920.'})}
+  /* explain your reasoning, as multiple choice: pick the right answer AND the right reason */
+  explain(l){return pick([
+    ()=>{let a=nz(-30,30),c=pick([-50,-40,-30,-20,-10,10,20,30,40,50]);if(Math.abs(a)<11)a=a<0?-R(11,30):R(11,30);
+      const P=Math.abs(a*c),same=(a<0)===(c<0),ans=a*c;
+      return MC({sec:'C',prompt:`What is ${bp(a)}${bp(c)}, and how do you decide the sign?`,
+        opts:[[`<b>${n(ans)}</b>. Multiply the sizes: ${Math.abs(a)} × ${Math.abs(c)} = ${P}. The signs are ${same?'the same':'different'}, so the answer is ${same?'positive':'negative'}.`,''],
+          [`<b>${n(-ans)}</b>. Multiply the sizes: ${Math.abs(a)} × ${Math.abs(c)} = ${P}. The signs are ${same?'the same':'different'}, so the answer is ${same?'negative':'positive'}.`,'The sign rule is backwards: <b>same</b> signs → positive, <b>different</b> signs → negative.'],
+          [`<b>${n(a+c)}</b>. Add the numbers, then keep the sign of the bigger one.`,'That is the rule for <b>adding</b> integers. To multiply, multiply the sizes, then use the sign rule.'],
+          [`<b>${n((Math.abs(a)>Math.abs(c)?Math.sign(a):Math.sign(c))*P)}</b>. Multiply the sizes, then keep the sign of the number that is further from zero.`,'“Keep the sign of the bigger number” is for adding. For multiplying: same signs → positive, different signs → negative.']],
+        hint:'Ignore the signs and multiply. Then: same signs → positive, different signs → negative.',why:[`Multiply the sizes: ${Math.abs(a)} × ${Math.abs(c)} = ${P}.`,`${n(a)} and ${n(c)} have ${same?'the same sign':'different signs'}, so the answer is ${same?'positive':'negative'}.`,`${bp(a)}${bp(c)} = ${n(ans)}`]})},
+    ()=>{const k=R(2,4),f=[];let ans=1;for(let i=0;i<4;i++){const v=i<k?-R(1,5):R(1,5);f.push(v);ans*=v}const fs=shuffle(f),odd=k%2===1,P=Math.abs(ans);
+      return MC({sec:'C',prompt:`Which answer is correct and explained the right way?${big(fs.map(bp).join(' × '))}`,
+        opts:[[`<b>${n(ans)}</b>. There ${k===1?'is':'are'} ${k} negative factor${k>1?'s':''}, an ${odd?'odd':'even'} number, so the answer is ${odd?'negative':'positive'}.`,''],
+          [`<b>${n(-ans)}</b>. There ${k===1?'is':'are'} ${k} negative factor${k>1?'s':''}, an ${odd?'odd':'even'} number, so the answer is ${odd?'positive':'negative'}.`,'Backwards: an <b>even</b> number of negatives gives a positive answer, an <b>odd</b> number gives a negative answer.'],
+          [`<b>${n(odd?P:-P)}</b>. ${odd?'Two negatives make a positive, so the answer is positive.':'There are negatives in it, so the answer is negative.'}`,`Count the negatives: ${k}. Pairs of negatives make positives; ${odd?'one negative is left over, so the answer is negative':'none is left over, so the answer is positive'}.`],
+          [`<b>${n(fs.reduce((s,v)=>s+v,0))}</b>. Add them up and keep the sign.`,'These are multiplied, not added.']],
+        hint:'Count the negative factors: even → positive, odd → negative.',why:[`Multiply the sizes: ${fs.map(v=>Math.abs(v)).join(' × ')} = ${P}.`,`Count the negatives: ${k} (${odd?'odd':'even'}).`,`So the answer is ${n(ans)}.`]})}
+  ])()}
 };
 
 /* ---------------- D · Dividing integers ---------------- */
@@ -8762,9 +8799,23 @@ const D_={
     ()=>{const k=R(2,8),d=R(2,9);return {q:`A hiker’s elevation changed by ${n(-k*d)} m in ${k} equal steps. What was the change in each step (m)?`,ans:-d,why:[`${n(-k*d)} ÷ ${k} = ${n(-d)} m per step`]}},
     ()=>{const k=R(3,6),d=R(5,20);return {q:`A stock lost $${k*d} in ${k} days, the same amount each day. What was the change in value each day (in dollars)?`,ans:-d,why:[`${n(-k*d)} ÷ ${k} = ${n(-d)} dollars per day`]}}];
     const t=pick(T)();return NUM({sec:'D',prompt:t.q,ans:t.ans,hint:'Write it as a division of integers.',fallback:W.divSign,why:t.why})},
-  explain(){return TXT({sec:'D',q:'Find the missing integer: −16 × ☐ = 48. Describe the strategy you used.',need:3,
-    ideas:[['the answer −3',['−\\s*3\\b','-\\s*3\\b','negative 3','negative three']],['divide: 48 ÷ (−16)',['divid','÷','48\\s*/','undo','opposite of multipl','inverse']],['the sign rule (different signs → negative)',['different sign','negative','same sign','sign rule','check']]],
-    model:'☐ = −3. I used the related division: ☐ = 48 ÷ (−16). 48 ÷ 16 = 3, and the signs are different, so the answer is negative: −3. Check: −16 × (−3) = 48 ✓ (same signs give a positive).'})}
+  /* explain your reasoning, as multiple choice: pick the right answer AND the right reason */
+  explain(l){return pick([
+    ()=>{const f=nz(-16,16),m=nz(-9,9),p=f*m,same=(p<0)===(f<0);
+      return MC({sec:'D',prompt:`Find the missing integer. Which answer uses the right strategy?${big(`${n(f)} × ☐ = ${n(p)}`)}`,
+        opts:[[`<b>☐ = ${n(m)}</b>. Use the related division: ☐ = ${n(p)} ÷ ${bp(f)}. ${Math.abs(p)} ÷ ${Math.abs(f)} = ${Math.abs(m)}, and the signs are ${same?'the same, so it is positive':'different, so it is negative'}.`,''],
+          [`<b>☐ = ${n(-m)}</b>. Use the related division: ${Math.abs(p)} ÷ ${Math.abs(f)} = ${Math.abs(m)}, and the signs are ${same?'the same, so it is negative':'different, so it is positive'}.`,`The sign rule is backwards. Check: ${bp(f)} × ${bp(-m)} = ${n(-p)}, not ${n(p)}.`],
+          [`<b>☐ = ${n(p*f)}</b>. Multiply: ${n(p)} × ${bp(f)}.`,`Multiplying makes it bigger. To undo “× ${bp(f)}”, <b>divide</b> by ${bp(f)}.`],
+          [`<b>☐ = ${n(p-f)}</b>. Subtract to undo: ${n(p)} − ${bp(f)}.`,`Subtraction undoes adding, not multiplying. To undo “× ${bp(f)}”, divide.`]],
+        hint:'Division undoes multiplication: ☐ = product ÷ the number you know.',why:[`☐ = ${n(p)} ÷ ${bp(f)}`,`${Math.abs(p)} ÷ ${Math.abs(f)} = ${Math.abs(m)}; signs ${same?'the same → positive':'different → negative'}.`,`Check: ${bp(f)} × ${bp(m)} = ${n(p)} ✓`]})},
+    ()=>{const q=nz(-12,12),d=nz(-12,12),a=q*d;
+      return MC({sec:'D',prompt:`Which is the best way to check that this division is right?${big(`${n(a)} ÷ ${bp(d)} = ${n(q)}`)}`,
+        opts:[[`Multiply back: ${bp(d)} × ${bp(q)} = ${n(a)} ✓. Division undoes multiplication, so the same sign rule works.`,''],
+          [`Add back: ${n(q)} + ${bp(d)} = ${n(q+d)}.`,'Adding undoes subtracting. To check a division, <b>multiply</b> the answer by the divisor.'],
+          [`Divide again: ${n(q)} ÷ ${bp(d)}.`,'That does not undo anything. To check a division, multiply the answer by the divisor.'],
+          [`It must be ${q<0?'negative':'positive'} because ${n(a)} is ${a<0?'negative':'positive'}.`,`The sign depends on <b>both</b> numbers, not just the first one: same signs → positive, different signs → negative.`]],
+        hint:'Which operation undoes division?',why:[`Multiply the answer by the number you divided by: ${bp(d)} × ${bp(q)} = ${n(a)}.`,'It matches, so the division is right.']})}
+  ])()}
 };
 
 /* ---------------- E · Order of operations ---------------- */
@@ -8997,7 +9048,7 @@ function intro(mode,arg){
   const e=EXAMS.find(x=>x.id===arg);S={view:'intro',mode,exam:arg};
   app.innerHTML=`<div class="topbar"><button class="link" type="button" data-tabgo="exams">← Exams</button></div>
     <p class="eyebrow">${esc(e.sub)}</p><h1 class="fr-title sm">${esc(e.name)}</h1>
-    <p class="sub1">${e.n} questions from all six topics, getting harder. Answers are checked at the end, then every mistake is explained. Pass: ${arg==='final'?PASS.final:PASS.exam}%. Use ± for negative answers. Written answers are checked for key ideas.</p>
+    <p class="sub1">${e.n} questions from all six topics, getting harder. Answers are checked at the end, then every mistake is explained. Pass: ${arg==='final'?PASS.final:PASS.exam}%. Use ± for negative answers.</p>
     <details class="acc"><summary>📋 Formula sheet (1-minute refresh)</summary><ul class="ideas">
       <li>÷ a whole number n: multiply by ${fr(1,'n')}. The answer is smaller.</li>
       <li>÷ a fraction: keep · change · flip (only the second one). Or use a common denominator and divide the numerators.</li>
