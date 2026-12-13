@@ -100,6 +100,36 @@ a{color:var(--accent)}
 .chip.done{text-decoration:line-through;opacity:.55}
 .chip.event{background:transparent;border:1px dashed var(--c);border-left-width:1px}
 .chip.late{background:var(--danger-soft);border-left-color:var(--danger)}
+.chip.est{outline:1.5px dashed var(--gold,#C9A227);outline-offset:-1.5px}
+/* estimated due dates (Classroom gave none; the refresh set one 4 school days after posting) */
+.est-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:1px 6px;margin-left:6px;border-radius:99px;background:var(--gold-soft,#FFF1C2);color:var(--ink);border:1px dashed var(--gold,#C9A227);vertical-align:1px}
+.est-note{display:block;margin-top:6px;font-size:13px;padding:6px 10px;border-radius:10px;background:var(--gold-soft,#FFF1C2);border:1px dashed var(--gold,#C9A227);color:var(--ink)}
+/* subject shelf: one textbook per subject in All assignments and Materials */
+.shelf{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;margin-bottom:6px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.book{--c:var(--accent);flex:0 0 auto;width:108px;height:138px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:10px 10px 9px 18px;border-radius:4px 10px 10px 4px;border:0;text-align:left;color:#fff;cursor:pointer;
+  background:linear-gradient(90deg,rgba(0,0,0,.28) 0 8px,rgba(255,255,255,.18) 8px 10px,transparent 10px),linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c));
+  box-shadow:3px 0 0 -1px var(--surface),4px 0 0 -1px var(--line),6px 1px 0 -2px var(--surface),7px 1px 0 -2px var(--line),0 6px 14px rgba(0,0,0,.14);transition:transform .15s}
+.book:hover{transform:translateY(-3px) rotate(-1deg)}
+.book[aria-pressed="true"]{transform:translateY(-4px);outline:3px solid var(--ink);outline-offset:3px}
+.book .bk-ico{font-size:26px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.book .bk-name{font-weight:800;font-size:13.5px;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.book .bk-meta{font-family:var(--mono);font-size:10.5px;line-height:1.35;opacity:.95}
+.book .bk-badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--danger,#D33);color:#fff;font:700 11px/20px var(--mono);text-align:center;box-shadow:0 0 0 2px var(--surface)}
+.subj-wrap{display:grid;gap:18px}
+.subj-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.subj-head h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.subj-head h2 i{width:14px;height:28px;border-radius:3px;background:var(--c)}
+.subj-head .muted{font-size:13px;color:var(--muted)}
+.subj-head .btn{margin-left:auto}
+.subj-sec h3{font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.subj-sec h3 .n{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:1px 8px;border-radius:99px}
+.trainer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.trainer-card{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);border-left:5px solid var(--c);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
+.trainer-card:hover{transform:translateY(-2px);transition:transform .15s}
+.trainer-card .pi{font-size:22px;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.trainer-card b{display:block;font-size:14.5px;line-height:1.2}
+.trainer-card small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.subj-sec details>summary{cursor:pointer;font-weight:700;font-size:14px;margin:10px 0 8px;color:var(--muted)}
 .more{font-size:11px;color:var(--muted);font-weight:600}
 .dots{display:none;gap:3px;flex-wrap:wrap}
 .dots i{width:7px;height:7px;border-radius:50%;background:var(--c)}
@@ -3085,9 +3115,14 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
   </section>
 
   <section id="view-list" class="panel" hidden>
+    <div class="shelf" data-shelf role="toolbar" aria-label="Subjects"></div>
+    <div class="subj-wrap" data-subjwrap hidden></div>
     <div class="groups" id="groups"></div>
   </section>
   <section id="view-materials" class="panel" hidden>
+    <div class="shelf" data-shelf role="toolbar" aria-label="Subjects"></div>
+    <div class="subj-wrap" data-subjwrap hidden></div>
+    <div id="matMain">
     <div class="mat-bar">
       <label>Subject <select id="matSubject"></select></label>
       <span class="mat-count" id="matCount"></span>
@@ -3101,6 +3136,7 @@ html[data-skin="night"] #voiceApp{--vt-accent-ink:#17143F}
       </tr></thead>
       <tbody id="matBody"></tbody>
     </table>
+    </div>
   </section>
 
 
@@ -3993,7 +4029,7 @@ const col=sub=>'var('+(SUBJECTS[sub]||SUBJECTS.home).c+')';
 // Deleting is a soft delete: the task is hidden but its progress is kept, so it can be restored.
 function allTasks(){
   store.deleted=store.deleted||{};
-  return [...BUILT_IN, ...store.custom].map(t=>({...t, due: store.dueOverride[t.id] ?? t.due}));
+  return [...BUILT_IN, ...store.custom].map(t=>{ const o=store.dueOverride[t.id]; return {...t, due: o ?? t.due, dueAuto: !!t.dueAuto && o==null}; });
 }
 // Only assignments added on this page can be deleted; anything from Google Classroom always stays.
 const isDeleted=t=>!!(t.custom&&store.deleted&&store.deleted[t.id]);
@@ -4004,6 +4040,9 @@ function tasks(){
 const st=id=>store.state[id]||(store.state[id]={});
 const isDone=t=>!!(t.turnedIn || (store.state[t.id]&&store.state[t.id].done));
 const isLate=t=>!isDone(t)&&t.due&&daysUntil(t.due)<0;
+// dueAuto: Classroom gave no due date, so the refresh set one 4 school days after it was posted
+const isEst=t=>!!(t&&t.dueAuto&&t.due&&!isDone(t));
+const estTag=t=>isEst(t)?'<span class="est-tag" title="Estimated: Classroom has no due date">est.</span>':'';
 
 function countdown(t){
   if(isDone(t)) return {txt:'Done ✓', cls:'ok'};
@@ -4067,7 +4106,7 @@ function itemButton(t, isEvent){
   let meta, right='';
   if(isEvent){ meta=(t.time||'')+' · '+fmt(t.date); right='<span class="count">Event</span>'; }
   else { const c=countdown(t); meta=(SUBJECTS[t.subject]||SUBJECTS.home).name+(t.due?' · '+fmt(t.due):''); right='<span class="count '+c.cls+'">'+esc(c.txt)+'</span>'; }
-  b.innerHTML='<span class="sw"></span><span><span class="t">'+esc(t.title)+'</span><br><span class="m">'+esc(meta)+'</span></span>'+right;
+  b.innerHTML='<span class="sw"></span><span><span class="t">'+esc(t.title)+'</span><br><span class="m">'+esc(meta)+'</span>'+(isEvent?'':estTag(t))+'</span>'+right;
   b.onclick=()=> isEvent?openEvent(t):openTask(t.id);
   return b;
 }
@@ -4080,7 +4119,7 @@ function renderNext(){
     const c=countdown(t), steps=t.steps||[], ck=(st(t.id).steps||[]).filter(Boolean).length;
     const b=document.createElement('button'); b.type='button'; b.className='ncard'; b.style.setProperty('--c',col(t.subject));
     b.innerHTML='<div class="nrow"><h3>'+esc(t.title)+'</h3><span class="count '+c.cls+'">'+esc(c.txt)+'</span></div>'+
-      '<div class="when">'+esc((SUBJECTS[t.subject]||SUBJECTS.home).name)+' · '+esc(fmt(t.due))+(t.time?' · '+esc(t.time):'')+(steps.length?' · '+ck+'/'+steps.length+' steps':'')+'</div>';
+      '<div class="when"><span>'+esc((SUBJECTS[t.subject]||SUBJECTS.home).name)+' · '+esc(fmt(t.due))+estTag(t)+(t.time?' · '+esc(t.time):'')+(steps.length?' · '+ck+'/'+steps.length+' steps':'')+'</span></div>';
     b.onclick=()=>openTask(t.id);
     box.appendChild(b);
   });
@@ -4103,8 +4142,8 @@ function renderCalendar(){
     let html='<span class="num">'+d.getDate()+'</span>';
     const entries=[...dayTasks.map(t=>({t,ev:false})), ...dayEv.map(t=>({t,ev:true}))];
     entries.slice(0,3).forEach(({t,ev})=>{
-      const cls='chip'+(ev?' event':'')+(!ev&&isDone(t)?' done':'')+(!ev&&isLate(t)?' late':'');
-      html+='<span class="'+cls+'" style="--c:'+(ev?col('event'):col(t.subject))+'">'+esc(t.title)+'</span>';
+      const cls='chip'+(ev?' event':'')+(!ev&&isDone(t)?' done':'')+(!ev&&isLate(t)?' late':'')+(!ev&&isEst(t)?' est':'');
+      html+='<span class="'+cls+'" style="--c:'+(ev?col('event'):col(t.subject))+'">'+esc(t.title)+(!ev&&isEst(t)?' (est.)':'')+'</span>';
     });
     if(entries.length>3) html+='<span class="more">+'+(entries.length-3)+' more</span>';
     if(entries.length) html+='<span class="dots">'+entries.map(({t,ev})=>'<i style="--c:'+(ev?col('event'):(isLate(t)?'var(--danger)':col(t.subject)))+'"></i>').join('')+'</span>';
@@ -4168,12 +4207,7 @@ function renderMaterials(){
   if(matPref.subject!=='all' && !counts[matPref.subject]) matPref.subject='all';
   sel.innerHTML='<option value="all">All subjects ('+all.length+')</option>'+subs.map(k=>'<option value="'+esc(k)+'">'+esc(name(k))+' ('+counts[k]+')</option>').join('');
   sel.value=matPref.subject;
-  const list=tasks();
-  const rows=all.filter(m=>matPref.subject==='all'||m.subject===matPref.subject).map(m=>{
-    const t=m.task?list.find(x=>x.id===m.task):m.series?nextInSeries(list,m.series):null;
-    const e=!t&&m.event&&typeof EVENTS!=='undefined'?EVENTS.find(x=>x.id===m.event):null;
-    return {m,t,e,when:t?t.due:(e?e.date:null)};
-  });
+  const rows=matRows(m=>matPref.subject==='all'||m.subject===matPref.subject);
   const k=matPref.sort, d=matPref.dir;
   const newest=(a,b)=>(b.m.posted||'').localeCompare(a.m.posted||'')||a.m.title.localeCompare(b.m.title);
   const by={posted:(a,b)=>(a.m.posted||'').localeCompare(b.m.posted||''),
@@ -4191,11 +4225,24 @@ function renderMaterials(){
   });
   $('#matCount').textContent=rows.length+(rows.length===1?' item':' items')+' · tap a column to sort';
   if(!rows.length){ body.innerHTML='<tr><td colspan="4" class="empty">No materials yet.</td></tr>'; return; }
-  body.innerHTML=rows.map(({m,t,e})=>{
+  body.innerHTML=matRowsHtml(rows);
+  bindMatRows(body);
+}
+function matRows(keep){
+  const list=tasks();
+  return materials().filter(keep).map(m=>{
+    const t=m.task?list.find(x=>x.id===m.task):m.series?nextInSeries(list,m.series):null;
+    const e=!t&&m.event&&typeof EVENTS!=='undefined'?EVENTS.find(x=>x.id===m.event):null;
+    return {m,t,e,when:t?t.due:(e?e.date:null)};
+  });
+}
+function matRowsHtml(rows){
+  const name=s=>(SUBJECTS[s]||{name:s}).name;
+  return rows.map(({m,t,e})=>{
     const files=(m.files||[]).map(f=>'<a class="mat-file" href="'+esc(f.url)+'" target="_blank" rel="noopener"><span class="kind">'+esc(f.kind||'LINK')+'</span><span>'+esc(f.label)+'</span></a>').join('');
     let forHtml='<span class="mat-none">—</span>';
     if(t){ const c=countdown(t);
-      forHtml='<button type="button" class="mat-link" data-task="'+esc(t.id)+'">'+esc(t.title)+'</button><span class="mat-due">'+(t.due?'Due '+esc(fmt(t.due)):'No due date')+'</span>'+((t.due||isDone(t))?'<span class="count '+c.cls+'">'+esc(c.txt)+'</span>':''); }
+      forHtml='<button type="button" class="mat-link" data-task="'+esc(t.id)+'">'+esc(t.title)+'</button><span class="mat-due">'+(t.due?'Due '+esc(fmt(t.due))+estTag(t):'No due date')+'</span>'+((t.due||isDone(t))?'<span class="count '+c.cls+'">'+esc(c.txt)+'</span>':''); }
     else if(e){ const n=daysUntil(e.date);
       forHtml='<button type="button" class="mat-link" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button><span class="mat-due">Event · '+esc(fmt(e.date))+'</span>'+(n<0?'<span class="count">Past</span>':n<=7?'<span class="count soon">'+(n===0?'Today':n===1?'Tomorrow':n+' days')+'</span>':''); }
     return '<tr style="--c:'+col(m.subject)+'"><td class="mat-posted">'+esc(fmt(m.posted,{month:'short',day:'numeric'}))+'</td>'+
@@ -4203,8 +4250,73 @@ function renderMaterials(){
       '<td><span class="mat-subj"><i></i>'+esc(name(m.subject))+'</span>'+(m.teacher?'<div class="mat-teacher">'+esc(m.teacher)+'</div>':'')+'</td>'+
       '<td><div class="mat-for">'+forHtml+'</div></td></tr>';
   }).join('');
+}
+function bindMatRows(body){
   body.querySelectorAll('[data-task]').forEach(b=>b.onclick=()=>openTask(b.dataset.task));
   body.querySelectorAll('[data-event]').forEach(b=>b.onclick=()=>{ const ev=EVENTS.find(x=>x.id===b.dataset.event); if(ev) openEvent(ev); });
+}
+
+/* ---------- Subject shelf: a textbook per subject wraps its trainers, assignments and materials ---------- */
+const SUBJ_ICON={social:'🌎',arts:'🎨',music:'🎵',math:'➗',science:'🔬',french:'🇫🇷',lang:'📖',home:'🏫',pe:'🏐'};
+// Practice-menu trainers by subject (labels and icons are read from the Practice menu so they stay in sync)
+const TRAINER_SUBJ={'#math':'math','#fractions':'math','#integers':'math','#fracnew':'math','#fractions32':'math','#roots':'math',
+  '#climate':'science','#music':'music','#monster':'lang','#voice':'lang','#french':'french','#frenchb':'french','#frenchc':'french'};
+let subjPick=null;
+function subjTrainers(k){
+  const out=[], seen=new Set();
+  document.querySelectorAll('#practiceMenu a[href^="#"]').forEach(a=>{
+    const h=a.getAttribute('href'); if(TRAINER_SUBJ[h]!==k||seen.has(h)) return; seen.add(h);
+    const sm=a.querySelector('small'), sp=a.querySelector('span:not(.pi)');
+    out.push({url:h, icon:(a.querySelector('.pi')||{}).textContent||'📚', name:sp?sp.firstChild.textContent.trim():a.textContent.trim(), sub:sm?sm.textContent:''});
+  });
+  tasks().filter(t=>t.subject===k).forEach(t=>(t.links||[]).forEach(l=>{
+    if(l.kind==='STUDY'&&/^#/.test(l.url)&&!seen.has(l.url)){ seen.add(l.url); out.push({url:l.url, icon:'📚', name:l.label.split(':')[0], sub:l.label.split(':').slice(1).join(':').trim()}); }
+  }));
+  return out;
+}
+function subjStats(k){
+  const ts=tasks().filter(t=>t.subject===k), open=ts.filter(t=>!isDone(t));
+  return {tasks:ts, open, late:open.filter(isLate).length, mats:materials().filter(m=>m.subject===k).length, trainers:subjTrainers(k)};
+}
+function shelfSubjects(){
+  return Object.keys(SUBJECTS).filter(k=>k!=='event').filter(k=>{ const s=subjStats(k); return s.tasks.length||s.mats||s.trainers.length; });
+}
+function renderShelves(){
+  const subs=shelfSubjects();
+  if(subjPick && !subs.includes(subjPick)) subjPick=null;
+  document.querySelectorAll('[data-shelf]').forEach(box=>{
+    box.innerHTML=subs.map(k=>{
+      const s=subjStats(k), parts=[];
+      parts.push(s.open.length+' to do'); if(s.mats) parts.push(s.mats+' material'+(s.mats>1?'s':'')); if(s.trainers.length) parts.push(s.trainers.length+' trainer'+(s.trainers.length>1?'s':''));
+      return '<button type="button" class="book" data-subj="'+esc(k)+'" aria-pressed="'+(subjPick===k)+'" style="--c:'+col(k)+'" title="Open '+esc(SUBJECTS[k].name)+'">'+
+        (s.late?'<span class="bk-badge" title="Overdue">'+s.late+'</span>':'')+
+        '<span class="bk-ico" aria-hidden="true">'+(SUBJ_ICON[k]||'📘')+'</span><span><span class="bk-name">'+esc(SUBJECTS[k].name)+'</span><br><span class="bk-meta">'+parts.join('<br>')+'</span></span></button>';
+    }).join('');
+    box.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{ const panel=b.closest('.panel'); subjPick=subjPick===b.dataset.subj?null:b.dataset.subj; renderAll(); if(subjPick&&panel) panel.scrollTop=0; });
+  });
+  const on=!!subjPick;
+  document.querySelectorAll('[data-subjwrap]').forEach(w=>w.hidden=!on);
+  $('#groups').hidden=on; $('#matMain').hidden=on;
+  if(on) renderSubject(subjPick);
+}
+function renderSubject(k){
+  const s=subjStats(k), name=SUBJECTS[k].name;
+  const byDue=(a,b)=>(a.due||'9999').localeCompare(b.due||'9999');
+  const open=s.open.slice().sort((a,b)=>isLate(b)-isLate(a)||byDue(a,b));
+  const done=s.tasks.filter(isDone).sort((a,b)=>(b.due||'').localeCompare(a.due||''));
+  const rows=matRows(m=>m.subject===k).sort((a,b)=>(b.m.posted||'').localeCompare(a.m.posted||''));
+  let h='<div class="subj-head" style="--c:'+col(k)+'"><h2><i></i>'+(SUBJ_ICON[k]||'📘')+' '+esc(name)+'</h2><span class="muted">'+s.open.length+' to do · '+done.length+' done · '+s.mats+' materials</span><button class="btn small" type="button" data-allsubj>← All subjects</button></div>';
+  if(s.trainers.length) h+='<div class="subj-sec"><h3>Trainers <span class="n">'+s.trainers.length+'</span></h3><div class="trainer-grid">'+s.trainers.map(x=>'<a class="trainer-card" style="--c:'+col(k)+'" href="'+esc(x.url)+'"><span class="pi" aria-hidden="true">'+esc(x.icon)+'</span><span><b>'+esc(x.name)+'</b>'+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+'</span></a>').join('')+'</div></div>';
+  h+='<div class="subj-sec"><h3>Assignments <span class="n">'+s.tasks.length+'</span></h3><div class="items" data-open></div>'+(done.length?'<details><summary>Completed ('+done.length+')</summary><div class="items" data-done></div></details>':'')+'</div>';
+  h+='<div class="subj-sec"><h3>Materials <span class="n">'+rows.length+'</span></h3>'+(rows.length?'<table class="mat-table"><thead><tr><th scope="col">Posted</th><th scope="col">Material</th><th scope="col">Subject</th><th scope="col">For · due</th></tr></thead><tbody data-mats></tbody></table>':'<div class="empty">No materials posted for '+esc(name)+' yet.</div>')+'</div>';
+  document.querySelectorAll('[data-subjwrap]').forEach(w=>{
+    if(w.closest('section').hidden) return;
+    w.innerHTML=h;
+    const ob=w.querySelector('[data-open]'); if(!open.length) ob.innerHTML='<div class="empty">Nothing to do in '+esc(name)+'. Nice!</div>'; open.forEach(t=>ob.appendChild(itemButton(t,false)));
+    const db=w.querySelector('[data-done]'); if(db) done.forEach(t=>db.appendChild(itemButton(t,false)));
+    const mb=w.querySelector('[data-mats]'); if(mb){ mb.innerHTML=matRowsHtml(rows); bindMatRows(mb); }
+    w.querySelector('[data-allsubj]').onclick=()=>{ subjPick=null; renderAll(); };
+  });
 }
 function saveMatPref(){ try{ localStorage.setItem(MAT_KEY, JSON.stringify(matPref)); }catch(e){} }
 $('#matSubject').onchange=e=>{ matPref.subject=e.target.value; saveMatPref(); renderMaterials(); };
@@ -4223,6 +4335,7 @@ function renderAll(){
   if(view==='calendar'){renderCalendar(); renderDay();}
   if(view==='list') renderList();
   if(view==='materials') renderMaterials();
+  if(view==='list'||view==='materials') renderShelves();
 }
 
 /* ---------- Modal ---------- */
@@ -4243,7 +4356,7 @@ function openTask(id){
   let h='<div class="m-head" style="--c:'+col(t.subject)+'"><button class="close" type="button" data-close aria-label="Close">×</button>'+
     '<div class="tags"><span class="tag subj" style="--c:'+col(t.subject)+'">'+esc((SUBJECTS[t.subject]||SUBJECTS.home).name)+'</span>'+(t.teacher?'<span class="tag">'+esc(t.teacher)+'</span>':'')+'<span class="count '+c.cls+'">'+esc(c.txt)+'</span></div>'+
     '<h2 id="mTitle">'+esc(t.title)+'</h2>'+
-    '<div class="sub">'+(t.due?'Due '+esc(fmt(t.due,{weekday:'long',month:'long',day:'numeric'}))+(t.time?' at '+esc(t.time):''):'No due date yet')+(t.turnIn?' · '+esc(t.turnIn):'')+'</div></div>';
+    '<div class="sub">'+(t.due?'Due '+esc(fmt(t.due,{weekday:'long',month:'long',day:'numeric'}))+(t.time?' at '+esc(t.time):''):'No due date yet')+estTag(t)+(t.turnIn?' · '+esc(t.turnIn):'')+'</div>'+(isEst(t)?'<span class="est-note">Estimated date: Classroom has no due date, so the Quest Log set it 4 school days after the teacher posted it. Change it below if the teacher gives a real date.</span>':'')+'</div>';
   h+='<div class="m-body">';
   if(t.wip) h+='<a class="wip" href="'+esc(t.wip.url)+'" target="_blank" rel="noopener"><span class="wip-tag">Work in progress</span><span class="wip-name">'+esc(t.wip.label)+'</span><span class="wip-go">Open ↗</span></a>';
   h+=linksHtml(t.links);
@@ -4346,11 +4459,13 @@ function applySkin(s){
 })();
 
 /* ---------- What's new pop-up ---------- */
-const NEWS_DAYS = 3;
+const NEWS_DAYS = 3, NEWS_MIN = 5;
 const NEWS_ICON = {announcement:'📣', assignment:'📝', material:'📎', event:'📅', done:'✅'};
 function newsList(){
   const items = (typeof NEWS!=='undefined' && Array.isArray(NEWS)) ? NEWS : [];
-  return items.filter(n=>n.date && daysUntil(n.date) > -NEWS_DAYS && daysUntil(n.date) <= 0).sort((a,b)=>b.date.localeCompare(a.date));
+  const all = items.filter(n=>n.date && daysUntil(n.date) <= 0).sort((a,b)=>b.date.localeCompare(a.date));
+  const recent = all.filter(n=>daysUntil(n.date) > -NEWS_DAYS);
+  return recent.length >= NEWS_MIN ? recent : all.slice(0, NEWS_MIN); // quiet days still show the 5 latest updates
 }
 const newsSeen = () => store.newsSeen || '';
 function newsUnseen(){ return newsList().filter(n=>n.date > newsSeen() || !(store.newsIds||[]).includes(n.id)); }
@@ -4373,7 +4488,7 @@ function openNews(){
   const byDay={}; list.forEach(n=>{ (byDay[n.date]=byDay[n.date]||[]).push(n); });
   const dayName=d=>{ const k=daysUntil(d); return k===0?'Today':k===-1?'Yesterday':fmt(d,{weekday:'long',month:'short',day:'numeric'}); };
   let h='';
-  if(!list.length) h='<div class="news-empty">Nothing new in the last 3 days. You’re all caught up!</div>';
+  if(!list.length) h='<div class="news-empty">No updates yet.</div>';
   Object.keys(byDay).sort().reverse().forEach(d=>{
     h+='<div class="news-sec"><div class="label">'+esc(dayName(d))+'</div>'+byDay[d].map(n=>
       '<button type="button" class="news-item k-'+esc(n.kind)+'" data-news="'+esc(n.id)+'"><span class="news-ico" aria-hidden="true">'+(NEWS_ICON[n.kind]||'•')+'</span><span><span class="nt">'+esc(n.title)+(unseen.has(n.id)?'<span class="news-new">NEW</span>':'')+'</span><div class="nd">'+esc(n.detail||'')+'</div></span><span class="nw">'+(n.open?'Open ›':'')+'</span></button>').join('')+'</div>';
